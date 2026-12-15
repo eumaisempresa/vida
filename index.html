@@ -8,8 +8,14 @@
   <title>EU+ Vida — Mais clareza. Mais espaço. Mais vida.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="integrada/euplus-sync-ui.css">
   <script src="progress.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="euplus-mf-config.js" defer></script>
+  <script src="integrada/euplus-course-client.js" defer></script>
+  <script src="integrada/euplus-course-progress.js" defer></script>
+  <script src="integrada/euplus-sync-ui.js" defer></script>
+  <script src="euplus-sync-adapter.js" data-front-id="vida" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#app">Pular para o conteúdo</a>
@@ -22,6 +28,7 @@
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#trilha" data-nav="trilha">Trilha</a>
       <a href="#volume" data-nav="volume">Meu volume</a>
+      <a href="#euplus-sync-root" data-nav="sync">Cadastrar/sincronizar</a>
     </nav>
   </header>
   <div class="save-strip">
@@ -34,7 +41,8 @@
       </div>
     </details>
   </div>
-  <aside class="google-account-note" aria-label="Cadastro e sincronização">Cadastro e sincronização ainda não estão disponíveis. Quando forem liberados, será necessário estar conectado a uma Conta Google. Por enquanto, seu progresso, seus Books e suas respostas permanecem salvos neste navegador.</aside>
+  <aside class="google-account-note" aria-label="Cadastro e sincronização">A conexão é opcional. Para cadastrar e sincronizar o progresso, é necessário estar conectado a uma Conta Google. O perfil e os marcadores só são transmitidos após seu consentimento; Books, respostas e textos livres permanecem neste navegador.</aside>
+  <section id="euplus-sync-root" aria-label="Cadastro e sincronização"></section>
   <main id="app" tabindex="-1">
     <section class="loading-panel" aria-live="polite">
       <p class="eyebrow">EU+ VIDA</p>

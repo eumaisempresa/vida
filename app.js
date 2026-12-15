@@ -856,6 +856,16 @@
         return { ...course, modules };
       }));
       render();
+      const syncCourses = courses.map((course) => ({
+        course_id: course.course_id,
+        modules: (Array.isArray(course.modules) ? course.modules : []).map((module) => ({ number: module.number, leadership_profile_tool: module.leadership_profile_tool === true })),
+        final_assessment: { rubric: Array.isArray(course.final_assessment && course.final_assessment.rubric) ? course.final_assessment.rubric.map(() => true) : [] }
+      }));
+      window.EUPlusFrontStagingBridge = {
+        getCourses: function () { return syncCourses; },
+        getProgress: function (course) { return window.EUPlusCourseSyncProgress.deriveCourseMarkers(course, state, 'vida'); }
+      };
+      window.dispatchEvent(new CustomEvent('euplus:front-ready'));
     })
     .catch((error) => {
       const panel = el('section', 'loading-panel');

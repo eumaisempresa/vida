@@ -50,7 +50,7 @@
 
   if (!ready) {
     button.disabled = true;
-    status.textContent = 'Antes de publicar, configure a origem exata do iframe do Apps Script em euplus-mf-config.js. Nenhuma consulta foi enviada.';
+    status.textContent = 'A consulta pública permanece publicada, mas está sem conexão à ponte multifrente. Nenhuma consulta foi enviada.';
   } else {
     status.textContent = 'Informe o código e consulte o registro público.';
   }
