@@ -9,12 +9,12 @@
     "question": "O que caracteriza um plano de recuperação bem desenhado?",
     "options": [
       "Exigir a mesma versão da rotina para provar que o compromisso permanece forte.",
-      "Ignorar a interrupção e recomeçar somente quando o dia voltar ao normal.",
       "Prever versões menores, apoio acionável, pausa legítima e um ponto de retorno.",
+      "Ignorar a interrupção e recomeçar somente quando o dia voltar ao normal.",
       "Compensar o que não foi feito com uma carga maior assim que houver oportunidade."
     ],
     "answer_index": 1,
-    "explanation": "A terceira alternativa trata a dificuldade como condição do sistema e oferece escolhas concretas, inclusive pausar. As outras punem, adiam indefinidamente ou aumentam a carga, o que pode tornar o retorno menos sustentável."
+    "explanation": "Versões menores, apoio acionável, pausa legítima e retorno definido permitem adaptar a rotina sem punição. As demais insistem na mesma carga, adiam o retorno indefinidamente ou compensam com esforço excessivo."
   },
   "course_id": "curso-06",
   "course_title": "Hábitos e Rotina Sustentável"

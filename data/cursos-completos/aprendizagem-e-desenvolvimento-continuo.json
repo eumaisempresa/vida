@@ -22,7 +22,7 @@
           "Quero explicar um tema em três minutos, com estrutura e exemplo, numa reunião."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa define uma ação, um contexto e sinais observáveis de qualidade, permitindo escolher prática e evidência. As demais expressam identidade ampla, consumo sem critério ou preparação indefinida; podem indicar interesse, mas não orientam um ciclo verificável."
+        "explanation": "A formulação define uma ação observável, um contexto e sinais concretos de qualidade, permitindo escolher prática e evidência. As propostas amplas sobre identidade, consumo ocasional ou preparação indefinida não delimitam um resultado verificável nem orientam claramente o próximo exercício."
       }
     },
     {
@@ -41,7 +41,7 @@
           "Uma lista extensa de conteúdos que ainda precisam ser estudados antes da prática."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa mostra o que foi feito e em que condições, oferecendo informação para decidir o próximo exercício. A nota isolada, o rótulo de personalidade e a lista de conteúdos não mostram suficientemente a situação nem as condições que influenciam a prática."
+        "explanation": "Uma amostra datada, descrita junto do contexto, da ação, dos apoios e das limitações, mostra o ponto de partida e orienta a escolha do próximo exercício. Uma nota isolada, um rótulo de personalidade ou uma lista de conteúdos não explicam suficientemente as condições reais nem o desempenho observado."
       }
     },
     {
@@ -60,7 +60,7 @@
           "Comparar seu resultado com um modelo avançado e copiar todos os seus procedimentos."
         ],
         "answer_index": 1,
-        "explanation": "A terceira alternativa cria um ciclo de foco, tentativa, observação e ajuste em uma parte delimitada. Repetição ampla, consumo sem prática e cópia de um modelo não garantem que a pessoa saiba o que está treinando ou como adaptar a próxima tentativa."
+        "explanation": "Escolher uma parte específica, realizar uma tentativa, observar critérios e ajustar a próxima tentativa cria um ciclo de prática deliberada com informação útil. Repetir tudo sem foco, apenas consumir aulas ou copiar um modelo avançado não esclarece o que está sendo treinado nem como adaptar o exercício."
       }
     },
     {
@@ -79,7 +79,7 @@
           "Pedir opiniões amplas de muitas pessoas antes de fazer nova tentativa."
         ],
         "answer_index": 2,
-        "explanation": "A quarta alternativa trata feedback como informação situada: relaciona retorno e critério, preserva a decisão da pessoa e cria uma tentativa comparável. Aceitar tudo, ignorar tudo ou acumular opiniões não mostra quais mudanças produziram efeito."
+        "explanation": "Relacionar um retorno específico a um critério, testar um ajuste e observar seu efeito trata o feedback como informação situada e preserva a autonomia de quem aprende. Aceitar toda sugestão, ignorar críticas ou acumular opiniões não permite identificar qual mudança produziu resultado."
       }
     },
     {
@@ -110,7 +110,7 @@
           "Definir a pergunta, verificar origem e finalidade, conferir a fonte original e registrar limites."
         ],
         "answer_index": 3,
-        "explanation": "A segunda alternativa liga a fonte à pergunta, verifica sua procedência e escopo e mantém limites visíveis. Acumular confirmações, aceitar texto bem escrito ou priorizar apenas recência pode ocultar erro, finalidade inadequada e falta de contexto."
+        "explanation": "Definir a pergunta, verificar origem e finalidade, conferir a fonte original e registrar limites combina organização com avaliação crítica e uso responsável de ferramentas digitais. Acumular links confirmatórios, aceitar texto de IA como autoridade ou priorizar apenas recência pode ocultar erro, escopo inadequado e falta de contexto."
       }
     },
     {
@@ -129,7 +129,7 @@
           "Cancelar a prática até surgir uma semana sem interrupções ou restrições."
         ],
         "answer_index": 0,
-        "explanation": "A quarta alternativa reduz escopo sem perder a direção nem esconder a condição real, permitindo ajustar o próximo passo com evidência. Compensar, trocar de tema ou esperar condições perfeitas torna o plano dependente de um cenário improvável."
+        "explanation": "Usar uma versão mínima que preserve o critério central mantém a direção da aprendizagem e registra a condição real, permitindo ajustar o próximo passo com evidência. Compensar depois, trocar de competência ou esperar condições perfeitas torna a continuidade dependente de um cenário improvável."
       }
     },
     {
@@ -148,7 +148,7 @@
           "Recebi elogios, portanto não preciso de outro feedback nem de um novo teste."
         ],
         "answer_index": 1,
-        "explanation": "A terceira alternativa conecta evidência, critério, contexto e limite a uma decisão revisável. Sensação, uma comparação isolada ou elogios podem ser sinais úteis, mas não sustentam sozinhos uma conclusão ampla nem indicam como continuar."
+        "explanation": "Comparar amostras com critérios iguais, registrar contexto e limites e definir uma revisão conecta evidências a uma decisão verificável para o próximo ciclo. Sensação de evolução, uma comparação isolada ou elogios podem ser sinais úteis, mas não sustentam sozinhos uma conclusão ampla nem orientam a continuidade."
       }
     }
   ],

@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual redesenho usa o ambiente como apoio sem depender de cobrança constante?",
     "options": [
-      "Deixar o material necessário preparado e combinar um apoio discreto, com consentimento.",
+      "Manter tudo igual e esperar que a intenção supere qualquer barreira do contexto.",
       "Pedir que outra pessoa fiscalize diariamente cada etapa até o hábito ficar perfeito.",
       "Comprar vários recursos novos antes de observar onde a rotina realmente trava.",
-      "Manter tudo igual e esperar que a intenção supere qualquer barreira do contexto."
+      "Deixar o material necessário preparado e combinar um apoio discreto, com consentimento."
     ],
     "answer_index": 3,
-    "explanation": "A primeira alternativa reduz passos e combina apoio respeitoso, mantendo a pessoa no comando. As demais usam vigilância, consumo sem hipótese ou uma visão de força de vontade que ignora o contexto."
+    "explanation": "Preparar o material e combinar apoio discreto reduz passos sem retirar autonomia, especialmente com consentimento. As demais dependem de vigilância, compram recursos sem hipótese ou ignoram as barreiras do contexto."
   },
   "course_id": "curso-06",
   "course_title": "Hábitos e Rotina Sustentável"

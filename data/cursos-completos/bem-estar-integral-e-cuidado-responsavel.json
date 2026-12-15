@@ -22,7 +22,7 @@
           "O aplicativo diz que meu nível de estresse está alto e confirma a causa."
         ],
         "answer_index": 0,
-        "explanation": "A primeira opção descreve fatos situados e verificáveis sem concluir uma condição. As demais transformam sensação ou dado isolado em diagnóstico, julgamento pessoal ou certeza causal."
+        "explanation": "A descrição situada de sono e pausas registra fatos verificáveis sem transformar experiências em diagnóstico. As demais opções fazem autodiagnóstico, julgamento moral da personalidade ou tratam um aplicativo isolado como prova de causa e gravidade."
       },
       "references": [
         {
@@ -48,7 +48,7 @@
           "Substituir conversas e serviços de apoio por uma planilha detalhada de autocontrole."
         ],
         "answer_index": 1,
-        "explanation": "A segunda opção combina ações proporcionais, condições reais e versões mínimas, tornando o mapa utilizável sem punição. As demais ampliam rigidez, confundem cuidado com desempenho ou substituem apoio por controle."
+        "explanation": "A proposta responsável adapta ações às condições concretas e prevê uma versão mínima para imprevistos, favorecendo continuidade sem punição. As demais acumulam hábitos, impõem rigidez ou substituem apoio e negociação por autocontrole."
       },
       "references": []
     },
@@ -68,7 +68,7 @@
           "Transformá-la em pontuação diária para definir se alguém está saudável ou disciplinado."
         ],
         "answer_index": 2,
-        "explanation": "A terceira opção respeita o caráter populacional das diretrizes e reconhece contexto, adaptação e necessidade de avaliação. As outras confundem orientação pública com prescrição, competição ou diagnóstico.",
+        "explanation": "A diretriz serve como orientação populacional, não como receita universal; adaptar o teste e buscar avaliação quando necessário respeita contexto e segurança. As demais ignoram diferenças, incentivam intensidade sem critério ou convertem orientação em pontuação e julgamento.",
         "_note": "A alternativa correta está no índice 2 conforme a sequência canônica."
       },
       "references": [
@@ -100,7 +100,7 @@
           "Usá-los para comparar sua intensidade de sofrimento com a de outras pessoas antes de pedir ajuda."
         ],
         "answer_index": 3,
-        "explanation": "A quarta opção usa critérios como apoio à decisão de cuidado, sem diagnóstico e sem comparação. As demais atrasam atendimento, incentivam autodiagnóstico ou criam um limiar indevido de merecimento.",
+        "explanation": "Critérios de persistência, piora, prejuízo e risco ajudam a escolher o canal de cuidado sem declarar uma causa. As demais incentivam autodiagnóstico e tratamento por conta própria, adiam ajuda ou criam comparação indevida para decidir se alguém merece atendimento.",
         "_note": "A alternativa correta está no índice 3 conforme a sequência canônica."
       },
       "references": [
@@ -132,7 +132,7 @@
           "Interpretar sinais, nomear uma condição e insistir em uma solução específica."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa combina consentimento, escuta, ajuda concreta e conexão com recursos, preservando autonomia e limites. As demais controlam, isolam ou transformam apoio em diagnóstico e prescrição."
+        "explanation": "Escuta com consentimento, pedido concreto e conexão com apoio adequado preservam autonomia, segurança e limites de quem ajuda. As demais controlam a vida alheia, prometem sigilo imprudente ou transformam observações em diagnóstico e solução imposta."
       },
       "references": [
         {
@@ -163,7 +163,7 @@
           "Observei irritação e concluí que preciso iniciar uma intervenção específica."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa descreve observações situadas sem afirmar causa ou tratamento. As demais transformam aplicativo, nota ou sensação em prova diagnóstica ou prescrição."
+        "explanation": "O registro de noites, horários, contexto e efeitos descreve uma experiência delimitada sem afirmar sua causa. As demais tratam aplicativo, pontuação ou irritação como prova diagnóstica ou justificativa suficiente para prescrever uma intervenção."
       },
       "references": [
         {
@@ -189,7 +189,7 @@
           "Monitoramento contínuo e privado, sem canais de atendimento para evitar dependência externa."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa combina poucas ações, apoio, limites e revisão contextual, sem transformar o plano em diagnóstico ou obrigação. As demais usam rigidez, explicação única ou isolamento."
+        "explanation": "Um plano responsável escolhe poucas ações viáveis, reconhece apoio e limites e prevê revisão conforme o contexto, mantendo flexibilidade e segurança. As demais impõem rigidez, inventam uma causa única ou isolam a pessoa de canais de atendimento."
       },
       "references": [
         {
@@ -208,7 +208,7 @@
   "final_assessment": {
     "title": "Mini-prova: plano pessoal de cuidado responsável",
     "challenge": "Integre os sete registros do Book em um plano pessoal aplicável por duas semanas. Use contexto e evidências para escolher prioridades de cuidado, conecte mapa cotidiano, movimento, descanso, rede de apoio, critérios de atendimento e acompanhamento de sinais. Distinga fato, hipótese, preferência e lacuna; explicite limites de autoajuda, privacidade e segurança; e defina quando revisar ou buscar canal oficial. A entrega deve ser própria, realista e não diagnóstica.",
-    "deliverable": "Entregue um plano pessoal editável de 3 a 5 páginas ou equivalente em quadro digital, com no mínimo 150 caracteres. Inclua: síntese dos sete Book entries; contexto e sobrecargas/apoios; três ações para duas semanas com versões mínimas; movimento, descanso e fonte oficial; conversa e rede de cuidado; registro protegido de sinais; critérios de revisão e escalonamento; distinção entre fatos e hipóteses; limites, barreiras, privacidade e próximo passo. Acrescente justificativa de no mínimo 80 caracteres explicando por que o plano é aplicável e como será revisado.",
+    "deliverable": "Entregue um plano pessoal editável de 3 a 5 páginas ou equivalente em quadro digital, com no mínimo 150 caracteres. Inclua: síntese dos sete registros do Book; contexto e sobrecargas/apoios; três ações para duas semanas com versões mínimas; movimento, descanso e fonte oficial; conversa e rede de cuidado; registro protegido de sinais; critérios de revisão e escalonamento; distinção entre fatos e hipóteses; limites, barreiras, privacidade e próximo passo. Acrescente justificativa de no mínimo 80 caracteres explicando por que o plano é aplicável e como será revisado.",
     "rubric": [
       "Integração e evidências: conecta os sete registros, distingue fato, hipótese, preferência e lacuna e cita fontes oficiais quando faz afirmações sensíveis.",
       "Aplicabilidade e cuidado: apresenta ações proporcionais, versões mínimas, rede de apoio, proteção de dados e limites explícitos para não diagnosticar ou prescrever.",

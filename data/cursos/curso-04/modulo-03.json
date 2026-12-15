@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual é uma função adequada de organizar ações por contexto?",
     "options": [
-      "Permitir escolher uma ação compatível com o local, tempo e recursos disponíveis.",
       "Determinar automaticamente quais compromissos têm maior valor pessoal.",
+      "Permitir escolher uma ação compatível com o local, tempo e recursos disponíveis.",
       "Garantir que todas as ações de um mesmo contexto sejam feitas juntas.",
       "Substituir a revisão periódica por agrupamentos permanentes."
     ],
     "answer_index": 1,
-    "explanation": "A primeira alternativa descreve o uso contextual como apoio à escolha situada. Ele não cria uma hierarquia de valor, não obriga a concluir um grupo inteiro e não elimina a necessidade de revisão."
+    "explanation": "Organizar por contexto serve para escolher uma ação compatível com local, tempo, energia e recursos disponíveis, sem transformar o agrupamento em prioridade. Contexto não determina valor pessoal, não exige concluir todas as ações juntas e não substitui revisões periódicas, pois condições e utilidade podem mudar."
   },
   "references": [],
   "course_id": "curso-04",

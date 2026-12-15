@@ -10,11 +10,11 @@
     "options": [
       "Mudar de área imediatamente para descobrir se a nova escolha combina comigo.",
       "Esperar ter certeza completa antes de realizar qualquer exploração prática.",
-      "Adotar a rotina mais exigente disponível para acelerar todos os resultados.",
-      "Testar uma atividade por duas semanas, observar sinais e revisar antes de ampliar."
+      "Testar uma atividade por duas semanas, observar sinais e revisar antes de ampliar.",
+      "Adotar a rotina mais exigente disponível para acelerar todos os resultados."
     ],
     "answer_index": 2,
-    "explanation": "A quarta alternativa liga ação curta, observação e revisão antes de ampliar o compromisso. As demais envolvem salto amplo, espera por certeza ou intensidade sem critério, reduzindo aprendizado e reversibilidade."
+    "explanation": "A opção propõe uma atividade curta, com observação e revisão antes de ampliar o compromisso, preservando aprendizado e reversibilidade. As demais exigem um salto amplo, esperam certeza completa ou aumentam a intensidade sem definir sinais e critério de ajuste."
   },
   "references": [],
   "course_id": "curso-03",

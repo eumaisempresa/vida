@@ -2,6 +2,16 @@
   'use strict';
 
   const STORAGE_KEY = 'euplus.vida.progress.v1';
+  const QUIZ_REORDER = {
+    'curso-01': { '4': [3, 0, 1, 2], '7': [0, 2, 1, 3] },
+    'curso-02': { '4': [1, 0, 2, 3] },
+    'curso-03': { '5': [0, 1, 3, 2], '6': [0, 1, 3, 2] },
+    'curso-04': { '2': [1, 0, 2, 3], '3': [1, 0, 2, 3], '5': [0, 3, 1, 2] },
+    'curso-05': { '5': [1, 0, 2, 3], '6': [1, 0, 2, 3] },
+    'curso-06': { '3': [3, 1, 2, 0], '4': [1, 0, 2, 3], '5': [0, 2, 1, 3] },
+    'curso-07': { '1': [0, 2, 1, 3], '2': [0, 1, 3, 2], '3': [1, 2, 3, 0] },
+    'curso-10': { '2': [0, 2, 1, 3], '3': [0, 1, 3, 2], '4': [1, 2, 3, 0] },
+  };
   const MIN_BOOK_CHARS = EUPlusProgress.MIN_BOOK_CHARS;
   const MIN_ASSESSMENT_CHARS = EUPlusProgress.MIN_ASSESSMENT_CHARS;
   const app = document.getElementById('app');
@@ -10,13 +20,18 @@
   let state = loadState();
 
   function emptyState() {
-    return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+    return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {}, quizRevision: 2 };
   }
 
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      return saved && typeof saved === 'object' ? { ...emptyState(), ...saved } : emptyState();
+      if (!saved || typeof saved !== 'object') return emptyState();
+      const migrated = EUPlusProgress.migrateQuizState(saved, QUIZ_REORDER);
+      if (migrated !== saved) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated)); } catch (error) { /* keep the loaded state in memory */ }
+      }
+      return { ...emptyState(), ...migrated };
     } catch (error) {
       return emptyState();
     }

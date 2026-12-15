@@ -14,7 +14,7 @@
       "Memória do dia inteiro, sem lacunas, para evitar que estimativas contaminem o resultado."
     ],
     "answer_index": 0,
-    "explanation": "A primeira opção usa uma amostra contextualizada e admite incerteza, tornando o registro útil sem transformar estimativas em fatos. As demais buscam completude, comparação ou causas únicas que o registro não consegue sustentar."
+    "explanation": "A opção que combina blocos aproximados, contexto, interrupções e distinção entre fato e hipótese produz uma amostra útil sem falsa precisão. As demais exigem minutagem ou memória completas, impõem comparação moral, inventam causas únicas ou tratam estimativas como fatos."
   },
   "course_id": "curso-05",
   "course_title": "Tempo, Atenção e Limites Digitais"

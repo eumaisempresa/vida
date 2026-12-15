@@ -14,7 +14,7 @@
       "Meu comportamento mostra um traço de ansiedade que precisa ser corrigido."
     ],
     "answer_index": 2,
-    "explanation": "A terceira opção liga uma condição observável, uma resposta e uma consequência delimitada, sem diagnóstico ou identidade fixa. As demais usam explicações amplas ou rótulos que exigiriam investigação diferente e não descrevem a sequência concreta."
+    "explanation": "Essa formulação organiza antecedente, resposta e consequência em uma sequência observável, permitindo investigar quando o adiamento ocorre e qual efeito produz. As demais usam identidade, generalização ou rótulo clínico, sem delimitar suficientemente a situação concreta."
   },
   "references": [],
   "course_id": "curso-01",

@@ -25,13 +25,13 @@
   "quiz": {
     "question": "Qual prática reduz exposição de dados sem prometer segurança absoluta?",
     "options": [
-      "Publicar menos informações, revisar permissões e usar fontes oficiais para decidir próximos passos.",
       "Instalar qualquer aplicativo de segurança, pois ferramentas automáticas eliminam todos os riscos.",
+      "Publicar menos informações, revisar permissões e usar fontes oficiais para decidir próximos passos.",
       "Compartilhar uma senha de recuperação com pessoas próximas para facilitar o acesso em emergências.",
       "Apagar todas as contas imediatamente, porque privacidade só existe sem presença digital."
     ],
     "answer_index": 1,
-    "explanation": "A opção correta é a primeira: reduz dados expostos, revisa acessos e usa orientação confiável, sem alegar risco zero. As outras alternativas criam novos riscos ou apresentam soluções absolutas e impraticáveis."
+    "explanation": "A opção que reduz informações expostas, revisa permissões e consulta fontes oficiais diminui riscos sem prometer segurança absoluta. As demais oferecem falsa garantia, criam risco ao compartilhar credenciais ou propõem uma solução extrema e impraticável."
   },
   "course_id": "curso-05",
   "course_title": "Tempo, Atenção e Limites Digitais"

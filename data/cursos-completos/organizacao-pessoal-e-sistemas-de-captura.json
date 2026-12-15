@@ -22,7 +22,7 @@
           "Registrar assuntos reconhecíveis em um ponto de entrada antes de decidir a ordem."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa separa captura de decisão: primeiro torna os compromissos reconhecíveis e confiáveis; depois será possível esclarecer e organizar. A primeira prioriza cedo, a segunda confunde sistema com ferramenta e a terceira mistura captura com execução."
+        "explanation": "A prática correta registra assuntos reconhecíveis em um ponto de entrada antes de decidir sua ordem, porque separa captura de triagem e reduz a dependência da memória. Ordenar tudo cedo pode distorcer o inventário, configurar categorias definitivas confunde método com ferramenta, e executar tarefas mistura registro com resolução."
       },
       "references": []
     },
@@ -36,13 +36,13 @@
       "quiz": {
         "question": "Qual formulação oferece melhor suporte para começar um compromisso?",
         "options": [
+          "Abrir os dados e rascunhar uma conclusão inicial.",
           "Preparar o relatório do trimestre.",
-          "Abrir os dados, escolher três números e rascunhar a primeira conclusão.",
           "Cuidar da documentação quando houver tempo.",
           "Resolver a conversa difícil com a equipe."
         ],
         "answer_index": 0,
-        "explanation": "A primeira opção transforma o assunto em um resultado e uma ação observável, reduzindo a interpretação necessária para começar. As demais continuam amplas ou dependem de uma decisão que não foi explicitada."
+        "explanation": "A formulação correta torna o início observável ao indicar abrir os dados e rascunhar uma conclusão inicial; isso reduz a interpretação necessária para agir. Preparar genericamente um relatório, cuidar da documentação sem condição e resolver uma conversa ampla não deixam um próximo movimento claro nem um critério de começo."
       },
       "references": []
     },
@@ -56,13 +56,13 @@
       "quiz": {
         "question": "Qual é uma função adequada de organizar ações por contexto?",
         "options": [
-          "Permitir escolher uma ação compatível com o local, tempo e recursos disponíveis.",
           "Determinar automaticamente quais compromissos têm maior valor pessoal.",
+          "Permitir escolher uma ação compatível com o local, tempo e recursos disponíveis.",
           "Garantir que todas as ações de um mesmo contexto sejam feitas juntas.",
           "Substituir a revisão periódica por agrupamentos permanentes."
         ],
         "answer_index": 1,
-        "explanation": "A primeira alternativa descreve o uso contextual como apoio à escolha situada. Ele não cria uma hierarquia de valor, não obriga a concluir um grupo inteiro e não elimina a necessidade de revisão."
+        "explanation": "Organizar por contexto serve para escolher uma ação compatível com local, tempo, energia e recursos disponíveis, sem transformar o agrupamento em prioridade. Contexto não determina valor pessoal, não exige concluir todas as ações juntas e não substitui revisões periódicas, pois condições e utilidade podem mudar."
       },
       "references": []
     },
@@ -82,7 +82,7 @@
           "Aguardar retorno de uma pessoa sobre uma proposta."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa tem data e horário definidos, portanto precisa ocupar uma janela no calendário. Ideias são referência, a compra é uma ação contextual e o retorno é uma espera que pode ganhar acompanhamento próprio."
+        "explanation": "A consulta marcada para terça-feira às 10h pertence ao calendário porque tem data e horário que precisam ocupar uma janela real. Ideias de livros são referência, comprar lâmpadas é uma ação flexível condicionada a uma oportunidade, e aguardar retorno é uma espera que merece acompanhamento próprio."
       },
       "references": []
     },
@@ -97,12 +97,12 @@
         "question": "Qual resultado indica que uma revisão semanal cumpriu seu papel?",
         "options": [
           "Todas as tarefas antigas foram concluídas, sem nenhuma mudança de plano.",
-          "O sistema está atualizado e alguns compromissos receberam decisão ou próximo passo.",
           "A agenda ficou preenchida com atividades para aproveitar cada intervalo.",
-          "Novas categorias foram criadas para representar todas as exceções."
+          "Novas categorias foram criadas para representar todas as exceções.",
+          "O sistema está atualizado e alguns compromissos receberam decisão ou próximo passo."
         ],
         "answer_index": 3,
-        "explanation": "A segunda alternativa aponta para confiança e atualização: compromissos foram vistos e receberam ação, espera, adiamento ou descarte. Revisão não exige concluir tudo, lotar a agenda nem multiplicar categorias."
+        "explanation": "Uma revisão semanal cumpre seu papel quando atualiza o sistema e dá decisão ou próximo passo a alguns compromissos, inclusive adiar, renegociar ou descartar. Concluir tudo é irrealista, preencher cada intervalo ignora capacidade e criar categorias para toda exceção aumenta complexidade sem recuperar confiança."
       },
       "references": []
     },
@@ -122,7 +122,7 @@
           "Adicionar lembretes e categorias sempre que uma ação não for concluída."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa combina limite, margem e renegociação, representando a capacidade real sem abandonar compromissos. As outras aumentam lotação, adiam decisões ou acrescentam controle sem tratar a causa da fricção."
+        "explanation": "Planejar menos focos, reservar margem e definir quando renegociar protege a capacidade porque reconhece limites, imprevistos e mudanças de energia sem abandonar a organização. Lotar intervalos, manter todas as prioridades abertas ou adicionar controles não reduz a sobrecarga nem cria um critério realista de ajuste."
       },
       "references": []
     },
@@ -142,7 +142,7 @@
           "Copiar o método de outra pessoa e medir apenas quantas tarefas foram feitas."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa trata o sistema como hipótese testável e permite aprender com evidências sem aumentar o risco da mudança. As outras ignoram contexto, preservam falhas ou medem apenas volume de tarefas."
+        "explanation": "Ajustar com base em evidências, hipótese e teste pequeno permite aprender sem desestabilizar todo o sistema e inclui uma revisão para decidir o que manter. Trocar tudo de uma vez aumenta o risco, preservar algo que falha ignora evidências, e copiar outra pessoa mede volume sem considerar contexto ou sustentabilidade."
       },
       "references": []
     }
@@ -150,7 +150,7 @@
   "final_assessment": {
     "title": "Mini-prova: sistema pessoal leve em contexto real",
     "challenge": "Integre os sete registros do Book em um sistema pessoal aplicável a uma semana real. Parta de um contexto concreto, reúna evidências sobre capturas e compromissos, esclareça resultados e próximas ações, organize por contexto e destino, faça uma revisão semanal curta, proteja capacidade e proponha uma auditoria com ajuste testável. Distinga fatos observados de hipóteses, reconheça limites e escolha um critério explícito para revisar o desenho. A entrega deve ser própria, não uma cópia de método ou ferramenta de outra pessoa.",
-    "deliverable": "Entregue em 1 a 2 horas um documento ou quadro editável de pelo menos 150 caracteres, com: (1) contexto e inventário de capturas; (2) exemplos antes/depois de esclarecimento; (3) mapa de contextos e distinção entre calendário, lista, espera, decisão e referência; (4) roteiro e evidência de uma revisão semanal; (5) limite de capacidade, margem e experimento de redução de fricção; (6) auditoria baseada nos sete Book entries; e (7) versão atual do sistema, ajuste proposto, hipótese, próximo passo, data e critério de revisão. Inclua uma justificativa de pelo menos 80 caracteres explicando por que o desenho cabe no contexto escolhido, separando fatos de hipóteses e indicando seus limites.",
+    "deliverable": "Entregue em 1 a 2 horas um documento ou quadro editável de pelo menos 150 caracteres, com: (1) contexto e inventário de capturas; (2) exemplos antes/depois de esclarecimento; (3) mapa de contextos e distinção entre calendário, lista, espera, decisão e referência; (4) roteiro e evidência de uma revisão semanal; (5) limite de capacidade, margem e experimento de redução de fricção; (6) auditoria baseada nos sete registros do Book; e (7) versão atual do sistema, ajuste proposto, hipótese, próximo passo, data e critério de revisão. Inclua uma justificativa de pelo menos 80 caracteres explicando por que o desenho cabe no contexto escolhido, separando fatos de hipóteses e indicando seus limites.",
     "rubric": [
       "Integração e clareza: conecta os sete registros em um sistema coerente, com capturas reconhecíveis, próximas ações, contextos e destinos distintos.",
       "Realismo e cuidado com capacidade: adapta o desenho ao contexto, explicita limites, margem, dependências e riscos de transformar organização em cobrança.",

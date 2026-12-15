@@ -9,12 +9,12 @@
     "question": "Qual resultado indica que uma revisão semanal cumpriu seu papel?",
     "options": [
       "Todas as tarefas antigas foram concluídas, sem nenhuma mudança de plano.",
-      "O sistema está atualizado e alguns compromissos receberam decisão ou próximo passo.",
       "A agenda ficou preenchida com atividades para aproveitar cada intervalo.",
-      "Novas categorias foram criadas para representar todas as exceções."
+      "Novas categorias foram criadas para representar todas as exceções.",
+      "O sistema está atualizado e alguns compromissos receberam decisão ou próximo passo."
     ],
     "answer_index": 3,
-    "explanation": "A segunda alternativa aponta para confiança e atualização: compromissos foram vistos e receberam ação, espera, adiamento ou descarte. Revisão não exige concluir tudo, lotar a agenda nem multiplicar categorias."
+    "explanation": "Uma revisão semanal cumpre seu papel quando atualiza o sistema e dá decisão ou próximo passo a alguns compromissos, inclusive adiar, renegociar ou descartar. Concluir tudo é irrealista, preencher cada intervalo ignora capacidade e criar categorias para toda exceção aumenta complexidade sem recuperar confiança."
   },
   "references": [],
   "course_id": "curso-04",

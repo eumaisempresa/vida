@@ -17,12 +17,12 @@
         "question": "Qual abertura demonstra escuta sem transformar uma interpretação em fato?",
         "options": [
           "Você está distante porque claramente não se importa comigo.",
-          "Imagino que esteja irritado; pode me dizer como está vendo isso?",
           "Sei exatamente o que você quis dizer e vou responder agora.",
+          "Imagino que esteja irritado; pode me dizer como está vendo isso?",
           "Você precisa explicar tudo antes que eu consiga continuar."
         ],
         "answer_index": 2,
-        "explanation": "A alternativa correta apresenta a leitura como hipótese e convida a outra pessoa a confirmar ou corrigir. As demais afirmam uma intenção sem checar, encerram a possibilidade de escuta ou pressionam por exposição total."
+        "explanation": "Essa formulação apresenta a irritação como hipótese e convida a pessoa a confirmar ou corrigir sua experiência. As outras tratam uma interpretação como fato, presumem compreensão total ou pressionam por explicações, reduzindo a escuta e a autonomia."
       }
     },
     {
@@ -37,11 +37,11 @@
         "options": [
           "Você poderia demonstrar mais consideração a partir de agora?",
           "Se realmente se importasse, saberia o que fazer sem eu pedir.",
-          "Quando a mudança atrasar, avise até 18h; pode fazer assim ou sugerir outra forma?",
-          "Pare de me decepcionar e cumpra suas responsabilidades corretamente."
+          "Pare de me decepcionar e cumpra suas responsabilidades corretamente.",
+          "Quando a mudança atrasar, avise até 18h; pode fazer assim ou sugerir outra forma?"
         ],
         "answer_index": 3,
-        "explanation": "A terceira alternativa é específica sobre situação e ação, além de abrir espaço para contraproposta. As outras permanecem vagas, atribuem intenção ou misturam pedido com julgamento, dificultando uma resposta concreta."
+        "explanation": "Essa formulação descreve uma situação, uma ação observável, um prazo e espaço para contraproposta, tornando a necessidade negociável. As outras são vagas, atribuem falta de cuidado ou usam julgamento, sem oferecer uma resposta concreta e autônoma."
       }
     },
     {
@@ -54,13 +54,13 @@
       "quiz": {
         "question": "Qual frase expressa um limite próprio sem controlar a discordância da outra pessoa?",
         "options": [
+          "Se houver gritos, vou pausar e retomar quando houver condições.",
           "Você não pode discordar de mim quando estivermos conversando.",
           "Se você sair, vou divulgar o que me contou para aprender.",
-          "Só continuarei se você concordar imediatamente com meu ponto.",
-          "Se houver gritos, vou pausar e retomar quando houver condições."
+          "Só continuarei se você concordar imediatamente com meu ponto."
         ],
         "answer_index": 0,
-        "explanation": "A quarta alternativa descreve uma ação sob controle da própria pessoa e uma condição de retomada. As outras tentam governar a fala, punem a autonomia ou impõem concordância, confundindo limite com controle."
+        "explanation": "Essa frase define uma ação que depende de quem fala e uma condição segura para retomar, sem controlar a opinião alheia. As outras tentam impor concordância, governar a discordância ou punir escolhas, confundindo limite próprio com controle."
       }
     },
     {
@@ -79,7 +79,7 @@
           "Encerrar a relação no calor da emoção para impedir nova divergência."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa torna a pausa previsível e responsável, sem prometer uma retomada insegura. As demais usam silêncio punitivo, insistência ou decisão irreversível antes de a ativação baixar."
+        "explanation": "Essa conduta interrompe a escalada com clareza, preserva responsabilidade sobre o retorno e reconhece que a retomada depende de condições adequadas. As outras usam desaparecimento punitivo, insistência desgastante ou decisões irreversíveis tomadas sob forte emoção."
       }
     },
     {
@@ -98,7 +98,7 @@
           "Prometer que nunca mais haverá conflito para encerrar a conversa."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa conecta reconhecimento, escuta e mudança possível. As demais priorizam defesa, apagam o impacto ou fazem promessas absolutas que não constituem reparação confiável."
+        "explanation": "Essa atitude começa a reparação ao reconhecer a própria conduta, escutar o impacto sem se defender e assumir uma mudança observável. As outras priorizam justificativas, tentam apagar o ocorrido ou fazem promessa absoluta, sem corrigir o dano de modo confiável."
       }
     },
     {
@@ -134,7 +134,7 @@
           "Priorizar segurança, perguntar o que é seguro e indicar apoio oficial."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa reconhece que segurança vem antes da mediação e combina escuta da pessoa afetada com apoio qualificado. As demais podem aumentar exposição, isolamento ou perigo e tratam risco como mero mal-entendido."
+        "explanation": "Essa conduta coloca a segurança e a autonomia da pessoa afetada antes de qualquer mediação, além de oferecer apoio qualificado sem impor uma decisão. As outras podem aumentar exposição, isolamento ou perigo e tratam coerção como simples mal-entendido."
       }
     },
     {
@@ -153,14 +153,14 @@
           "Medir apenas se a outra pessoa cumpriu, sem avaliar custos ou segurança."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa cria condições para observar e renegociar o acordo com contexto. As demais tornam a combinação rígida, desigual ou cega a custos, autonomia e segurança."
+        "explanation": "Esses elementos tornam o acordo compreensível, observável e ajustável quando surgem custos, exceções ou mudanças de contexto. As outras incentivam rigidez, concentram poder ou avaliam apenas cumprimento, ignorando equidade, autonomia e segurança."
       }
     }
   ],
   "final_assessment": {
     "title": "Mini-prova: mapa pessoal de conversa e acordos revisáveis",
     "challenge": "Integre os sete registros do Book em um artefato pessoal aplicável a uma relação cotidiana escolhida, sem expor dados identificáveis nem tentar resolver por conta própria uma situação insegura. Conecte contexto e escuta, pedido, limite e consentimento, pausa, reparação, mapa de apoio e acordo revisável. Diferencie fatos observados, hipóteses e lacunas; explicite limites do curso e defina quando buscar orientação profissional ou canal oficial. O artefato deve orientar um teste pequeno e revisável, não prometer mudar a outra pessoa.",
-    "deliverable": "Entregue uma carta de decisão ou plano integrado de 3 a 5 páginas, com no mínimo 150 caracteres, contendo: contexto e objetivo da relação; evidências dos sete Book entries; distinção visível entre fato, hipótese e pergunta; roteiro de abertura, pedido, limite, consentimento e pausa; proposta de reparação; mapa de segurança e apoio externo quando aplicável; acordo com responsabilidades, exceções e privacidade; teste de 7 a 14 dias; critério de revisão e próximo passo. Na justificativa escrita no portal, com no mínimo 80 caracteres, explique por que escolheu esse teste, quais limites reconhece e que evidência faria mudar sua decisão.",
+    "deliverable": "Entregue uma carta de decisão ou plano integrado de 3 a 5 páginas, com no mínimo 150 caracteres, contendo: contexto e objetivo da relação; evidências dos sete registros do Book; distinção visível entre fato, hipótese e pergunta; roteiro de abertura, pedido, limite, consentimento e pausa; proposta de reparação; mapa de segurança e apoio externo quando aplicável; acordo com responsabilidades, exceções e privacidade; teste de 7 a 14 dias; critério de revisão e próximo passo. Na justificativa escrita no portal, com no mínimo 80 caracteres, explique por que escolheu esse teste, quais limites reconhece e que evidência faria mudar sua decisão.",
     "rubric": [
       "Integração e evidências: conecta os sete registros, distingue fatos de hipóteses e lacunas e usa exemplos concretos sem expor dados desnecessários.",
       "Cuidado relacional e segurança: formula pedidos, limites, consentimento, pausas e reparação com respeito à autonomia, reconhecendo quando apoio externo é necessário.",

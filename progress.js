@@ -32,6 +32,27 @@
       .map((originalIndex) => ({ text: options[originalIndex], originalIndex }));
   }
 
+  // Preserve the selected option and display order when editorial fixes reorder a quiz.
+  function migrateQuizState(state, mappings, targetRevision = 2) {
+    if ((state.quizRevision || 0) >= targetRevision) return state;
+    const modules = { ...(state.modules || {}) };
+    for (const [courseId, courseMap] of Object.entries(mappings)) {
+      if (!modules[courseId]) continue;
+      modules[courseId] = { ...modules[courseId] };
+      for (const [number, mapping] of Object.entries(courseMap)) {
+        const saved = modules[courseId][number];
+        if (!saved || !isValidOptionOrder(mapping, 4)) continue;
+        const migrated = { ...saved };
+        if (Number.isInteger(Number(saved.selected)) && saved.selected !== null && saved.selected !== undefined && Number(saved.selected) >= 0 && Number(saved.selected) < 4) {
+          migrated.selected = mapping[Number(saved.selected)];
+        }
+        if (isValidOptionOrder(saved.order, 4)) migrated.order = saved.order.map((index) => mapping[index]);
+        modules[courseId][number] = migrated;
+      }
+    }
+    return { ...state, modules, quizRevision: targetRevision };
+  }
+
   function courseProgress(course, state = {}) {
     const modules = Array.isArray(course.modules) ? course.modules : [];
     const courseId = course.course_id;
@@ -65,6 +86,7 @@
     shuffleOptionOrder,
     isValidOptionOrder,
     shuffleQuizOptions,
+    migrateQuizState,
     courseProgress,
   };
 });

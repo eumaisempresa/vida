@@ -22,7 +22,7 @@
           "Memória do dia inteiro, sem lacunas, para evitar que estimativas contaminem o resultado."
         ],
         "answer_index": 0,
-        "explanation": "A primeira opção usa uma amostra contextualizada e admite incerteza, tornando o registro útil sem transformar estimativas em fatos. As demais buscam completude, comparação ou causas únicas que o registro não consegue sustentar."
+        "explanation": "A opção que combina blocos aproximados, contexto, interrupções e distinção entre fato e hipótese produz uma amostra útil sem falsa precisão. As demais exigem minutagem ou memória completas, impõem comparação moral, inventam causas únicas ou tratam estimativas como fatos."
       }
     },
     {
@@ -41,7 +41,7 @@
           "O tempo de retorno explica sozinho a causa e permite generalizar para todos os dias."
         ],
         "answer_index": 1,
-        "explanation": "A segunda opção trata interrupção como evento situado e observa também a retomada, sem culpa nem generalização. As outras reduzem o fenômeno a caráter, tecnologia ou uma única medida."
+        "explanation": "A opção que registra a interrupção como evento contextual, incluindo gatilho, tarefa deixada, retomada e hipótese provisória, permite um teste cuidadoso. As demais culpam a pessoa, restringem o fenômeno a alertas digitais ou generalizam a partir de uma única medida."
       }
     },
     {
@@ -60,7 +60,7 @@
           "Uma meta de ocupar todos os horários livres para aumentar o aproveitamento do dia."
         ],
         "answer_index": 2,
-        "explanation": "A terceira opção conecta a janela à tarefa e inclui limites ajustáveis, pausas e contingência. As demais confundem compatibilidade com rigidez, ausência de descanso ou ocupação total do tempo."
+        "explanation": "A opção que vincula a janela à tarefa e prevê entrada, saída, pausa e alternativa ajustáveis respeita energia, acessibilidade e imprevistos. As demais impõem rigidez, eliminam descanso ou tentam ocupar todo o tempo, contrariando um planejamento sustentável."
       }
     },
     {
@@ -79,7 +79,7 @@
           "Separar urgências, programar consultas e manter exceções e canal alternativo claros."
         ],
         "answer_index": 3,
-        "explanation": "A quarta opção combina filtragem, consultas e caminhos de exceção, preservando disponibilidade necessária sem impor alerta contínuo. As demais são absolutas ou deixam o acordo implícito."
+        "explanation": "A opção que separa urgências, agenda consultas e define exceções e canal alternativo cria um limite reversível sem ignorar necessidades legítimas. As demais desligam tudo, mantêm alerta contínuo ou aplicam uma regra idêntica a contextos diferentes."
       }
     },
     {
@@ -92,13 +92,13 @@
       "quiz": {
         "question": "Qual elemento torna um acordo de disponibilidade mais aplicável e revisável?",
         "options": [
-          "Uma promessa ampla de responder sempre, para evitar qualquer mal-entendido.",
           "Horários, canais, urgência, prazo, exceções e modo de revisar com as pessoas envolvidas.",
+          "Uma promessa ampla de responder sempre, para evitar qualquer mal-entendido.",
           "Um limite unilateral sem explicação, pois explicar necessidades enfraquece a decisão.",
           "A regra de usar um único canal, independentemente de acessibilidade ou contexto."
         ],
         "answer_index": 0,
-        "explanation": "A alternativa correta é a primeira: um compromisso amplo de resposta permanente é menos realista e não define revisão. As demais opções não atendem ao desenho pedido; um bom acordo explicita condições e pode ser revisto."
+        "explanation": "A opção que explicita horários, canais, urgência, prazo, exceções e revisão transforma expectativas implícitas em um acordo aplicável e negociável. As demais prometem disponibilidade irreal, isolam a decisão ou ignoram acessibilidade e diferenças de contexto."
       }
     },
     {
@@ -128,13 +128,13 @@
       "quiz": {
         "question": "Qual prática reduz exposição de dados sem prometer segurança absoluta?",
         "options": [
-          "Publicar menos informações, revisar permissões e usar fontes oficiais para decidir próximos passos.",
           "Instalar qualquer aplicativo de segurança, pois ferramentas automáticas eliminam todos os riscos.",
+          "Publicar menos informações, revisar permissões e usar fontes oficiais para decidir próximos passos.",
           "Compartilhar uma senha de recuperação com pessoas próximas para facilitar o acesso em emergências.",
           "Apagar todas as contas imediatamente, porque privacidade só existe sem presença digital."
         ],
         "answer_index": 1,
-        "explanation": "A opção correta é a primeira: reduz dados expostos, revisa acessos e usa orientação confiável, sem alegar risco zero. As outras alternativas criam novos riscos ou apresentam soluções absolutas e impraticáveis."
+        "explanation": "A opção que reduz informações expostas, revisa permissões e consulta fontes oficiais diminui riscos sem prometer segurança absoluta. As demais oferecem falsa garantia, criam risco ao compartilhar credenciais ou propõem uma solução extrema e impraticável."
       }
     },
     {
@@ -160,14 +160,14 @@
           "Manter a regra até funcionar perfeitamente, sem alterar o plano diante de semanas diferentes."
         ],
         "answer_index": 2,
-        "explanation": "A terceira opção combina evidência situada, bem-estar, contexto e revisão, sem transformar o resultado em diagnóstico ou padrão universal. As demais excluem informações relevantes, dependem de comparação ou tratam a regra como absoluta."
+        "explanation": "A opção que combina poucos indicadores situados, fatores externos, hipótese e data de revisão permite avaliar funcionamento e bem-estar sem diagnóstico ou regra universal. As demais excluem dimensões relevantes, dependem de comparação social ou tratam a regra como absoluta."
       }
     }
   ],
   "final_assessment": {
     "title": "Mini-prova: mapa pessoal de atenção, limites e privacidade",
     "challenge": "Integre os sete registros do Book em um plano pessoal aplicável a uma semana real. Conecte a amostra de tempo, os ciclos de interrupção, as janelas de foco e pausa, a política de notificações, o acordo de disponibilidade, o checklist de higiene digital e o painel de revisão. Explique o contexto em que o plano vale, diferencie fato observado de hipótese, reconheça limites e riscos, e defina um critério de revisão. Não apresente um método universal, diagnóstico ou promessa de desempenho; entregue uma proposta flexível, reversível e compatível com suas necessidades.",
-    "deliverable": "Entregue um artefato pessoal de 3 a 5 páginas, quadro digital equivalente ou documento acessível, com no mínimo 150 caracteres, contendo: síntese dos sete Book entries; mapa de tempo e atenção com amostra e lacunas; duas janelas de foco e pausa; política de notificações; acordo de disponibilidade; checklist de privacidade e higiene digital sem credenciais; painel com até quatro indicadores; distinção explícita entre fatos e hipóteses; limites, fatores externos, risco remanescente e critério de revisão. Inclua uma justificativa de no mínimo 80 caracteres explicando por que o plano é compatível com suas necessidades, qual próximo passo será testado e em que data será revisto.",
+    "deliverable": "Entregue um artefato pessoal de 3 a 5 páginas, quadro digital equivalente ou documento acessível, com no mínimo 150 caracteres, contendo: síntese dos sete registros do Book; mapa de tempo e atenção com amostra e lacunas; duas janelas de foco e pausa; política de notificações; acordo de disponibilidade; checklist de privacidade e higiene digital sem credenciais; painel com até quatro indicadores; distinção explícita entre fatos e hipóteses; limites, fatores externos, risco remanescente e critério de revisão. Inclua uma justificativa de no mínimo 80 caracteres explicando por que o plano é compatível com suas necessidades, qual próximo passo será testado e em que data será revisto.",
     "rubric": [
       "Evidência e discernimento: integra os sete registros, separa observação, estimativa e hipótese, explicita lacunas, fontes, limites e riscos sem alegações clínicas.",
       "Aplicabilidade inclusiva: propõe janelas, notificações, acordo e higiene digital ajustados ao contexto, com alternativas, acessibilidade, reversibilidade e respeito às necessidades envolvidas.",

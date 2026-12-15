@@ -22,7 +22,7 @@
           "Se eu tivesse mais disciplina, todas as áreas importantes funcionariam melhor."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa traz uma observação situada e verificável, sem convertê-la em julgamento ou explicação total. As demais misturam solução, generalização ou culpa com poucos dados; podem virar hipóteses depois, mas não são uma fotografia suficientemente precisa do presente."
+        "explanation": "A opção descreve um fato datado e verificável sobre a rotina, sem convertê-lo em culpa ou diagnóstico. As demais apresentam julgamento, promessa de mudança total ou uma explicação baseada em disciplina, portanto não oferecem uma fotografia concreta e revisável do presente."
       },
       "references": []
     },
@@ -42,7 +42,7 @@
           "Quero testar uma rotina com mais autonomia e observar custos, energia e interesse."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa transforma uma qualidade desejada em direção explorável e inclui observação de custos e interesse. As outras apresentam certeza total, escolha definitiva ou uma promessa de controle que ignora contingências e revisões."
+        "explanation": "A opção transforma autonomia em uma direção que pode ser experimentada e observada, incluindo custos e interesse sem prometer resultado. As demais tratam o futuro como certeza, exigem uma escolha definitiva ou pressupõem controle total sobre acontecimentos contingentes."
       },
       "references": []
     },
@@ -62,7 +62,7 @@
           "Concluir que a direção escolhida é impossível sempre que surgir uma barreira."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa torna a restrição concreta e revisável, distinguindo duração e margem de negociação. As demais moralizam, ignoram o terreno ou transformam uma barreira localizada em conclusão definitiva sobre todo o futuro."
+        "explanation": "A opção registra a restrição com evidência, duração provável e margem de negociação, tornando o limite concreto e revisável. As demais moralizam a barreira, ignoram condições reais ou concluem que uma dificuldade localizada torna todo o futuro impossível."
       },
       "references": []
     },
@@ -82,7 +82,7 @@
           "Uma descrição ideal da vida que deve ser protegida contra qualquer mudança."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa usa cenários para explorar condições e escolhas sem fingir certeza, mantendo sinais e opções abertas. As outras confundem cenário com previsão, precisão sem base ou imagem ideal imutável."
+        "explanation": "A opção combina condições plausíveis, sinais observáveis, riscos e alternativas que continuam abertas, permitindo aprender sem fingir previsão. As demais confundem cenário com certeza, precisão sem base ou imagem ideal rígida que não admite revisão."
       },
       "references": []
     },
@@ -98,11 +98,11 @@
         "options": [
           "Mudar de área imediatamente para descobrir se a nova escolha combina comigo.",
           "Esperar ter certeza completa antes de realizar qualquer exploração prática.",
-          "Adotar a rotina mais exigente disponível para acelerar todos os resultados.",
-          "Testar uma atividade por duas semanas, observar sinais e revisar antes de ampliar."
+          "Testar uma atividade por duas semanas, observar sinais e revisar antes de ampliar.",
+          "Adotar a rotina mais exigente disponível para acelerar todos os resultados."
         ],
         "answer_index": 2,
-        "explanation": "A quarta alternativa liga ação curta, observação e revisão antes de ampliar o compromisso. As demais envolvem salto amplo, espera por certeza ou intensidade sem critério, reduzindo aprendizado e reversibilidade."
+        "explanation": "A opção propõe uma atividade curta, com observação e revisão antes de ampliar o compromisso, preservando aprendizado e reversibilidade. As demais exigem um salto amplo, esperam certeza completa ou aumentam a intensidade sem definir sinais e critério de ajuste."
       },
       "references": []
     },
@@ -118,11 +118,11 @@
         "options": [
           "Ser reconhecido por todos como uma pessoa mais equilibrada neste semestre.",
           "Eliminar toda incerteza antes de escolher qualquer próximo passo pessoal.",
-          "Fazer duas conversas exploratórias em três semanas e registrar o que aprendi.",
-          "Garantir que a nova rotina produza satisfação constante a partir de segunda-feira."
+          "Garantir que a nova rotina produza satisfação constante a partir de segunda-feira.",
+          "Fazer duas conversas exploratórias em três semanas e registrar o que aprendi."
         ],
         "answer_index": 3,
-        "explanation": "A terceira alternativa define ação, prazo e aprendizagem, elementos que podem ser acompanhados sem prometer reação alheia ou estado emocional constante. As demais dependem de reconhecimento, certeza total ou garantia de resultado."
+        "explanation": "A opção define uma ação observável, prazo e registro do aprendizado, elementos acompanháveis sem prometer reconhecimento ou satisfação constante. As demais dependem da reação de outras pessoas, da eliminação da incerteza ou de um resultado emocional fora de controle."
       },
       "references": []
     },
@@ -142,7 +142,7 @@
           "Ele depende de motivação constante e mede o valor pessoal pelo cumprimento integral."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa transforma o plano em documento vivo: conecta contexto, decisão e evidência, e prevê ajuste. As demais tratam o plano como roteiro rígido, lista excessiva ou medida moral de valor, o que reduz agência diante de mudanças."
+        "explanation": "A opção conecta evidências e hipóteses a próximos passos, sinais, limites e uma data de revisão, fazendo do plano uma ferramenta viva. As demais impõem rigidez, acumulam metas sem critério ou transformam cumprimento integral em medida do valor pessoal."
       },
       "references": []
     }

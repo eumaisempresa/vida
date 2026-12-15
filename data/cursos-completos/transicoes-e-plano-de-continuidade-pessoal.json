@@ -22,7 +22,7 @@
           "O principal é escolher uma rotina perfeita antes de começar a mudança."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa delimita período, mudança observável e impacto cotidiano, criando um objeto que pode ser acompanhado. A primeira amplia o problema sem evidência; a terceira terceiriza a adaptação; e a quarta tenta resolver a incerteza com perfeição antes de observar o contexto."
+        "explanation": "A alternativa correta delimita período, mudança observável e impacto cotidiano, convertendo uma sensação ampla em um ponto que pode ser acompanhado. As demais ampliam o problema sem evidência, presumem adaptação automática ou exigem perfeição antes de observar a realidade."
       },
       "references": []
     },
@@ -37,12 +37,12 @@
         "question": "Qual exemplo usa corretamente a distinção entre controle, influência e fatores externos?",
         "options": [
           "Controlar a resposta de outra pessoa ao pedido feito sobre a nova rotina.",
-          "Influenciar um acordo de tarefas por meio de conversa e alternativas claras.",
           "Tratar um prazo externo como controlável para manter motivação pessoal.",
+          "Influenciar um acordo de tarefas por meio de conversa e alternativas claras.",
           "Ignorar fatores externos porque planejar já resolve toda incerteza."
         ],
         "answer_index": 2,
-        "explanation": "A distinção correta reconhece que você pode influenciar um acordo, mas não controlar a resposta nem transformar um prazo externo em escolha pessoal. A primeira exagera o controle; a terceira confunde motivação com poder real; a quarta abandona uma parte relevante do planejamento."
+        "explanation": "A alternativa correta reconhece que uma conversa com pedido específico e alternativas pode influenciar um acordo, sem garantir a resposta alheia. As demais confundem influência ou fatores externos com controle, ou abandonam variáveis relevantes para o planejamento."
       },
       "references": []
     },
@@ -58,11 +58,11 @@
         "options": [
           "Exigir que a prática mantenha exatamente a forma da rotina anterior.",
           "Escolher a prática mais ambiciosa para compensar todas as perdas.",
-          "Definir uma versão significativa, pequena e adaptável ao contexto real.",
-          "Concentrar toda a continuidade em uma única pessoa de confiança."
+          "Concentrar toda a continuidade em uma única pessoa de confiança.",
+          "Definir uma versão significativa, pequena e adaptável ao contexto real."
         ],
         "answer_index": 3,
-        "explanation": "Uma âncora sustentável preserva função e significado em uma escala possível, podendo mudar de forma. A primeira confunde continuidade com repetição; a segunda aumenta pressão; e a quarta cria dependência excessiva e deixa o plano frágil se essa pessoa não estiver disponível."
+        "explanation": "A alternativa correta preserva a função e o significado da âncora em uma escala pequena, possível e adaptável ao contexto. As demais confundem continuidade com repetição rígida, aumentam a pressão ou tornam o suporte dependente de uma única pessoa."
       },
       "references": []
     },
@@ -76,13 +76,13 @@
       "quiz": {
         "question": "Qual formulação expressa um limite temporário de modo mais claro e revisável?",
         "options": [
+          "Até o fim do mês, não assumirei noites novas e revisarei o acordo.",
           "Nunca mais aceitarei qualquer compromisso que altere minha rotina.",
           "Vou tentar fazer menos coisas quando perceber que estou cansado.",
-          "Todos precisam entender que minha fase atual é mais importante.",
-          "Até o fim do mês, não assumirei noites novas e revisarei o acordo."
+          "Todos precisam entender que minha fase atual é mais importante."
         ],
         "answer_index": 0,
-        "explanation": "A quarta alternativa define comportamento, período e revisão, tornando o limite comunicável sem pretender controlar outras pessoas. A primeira é definitiva e ampla; a segunda depende de um sinal vago; a terceira expressa uma expectativa sobre os demais, mas não informa uma ação própria."
+        "explanation": "A alternativa correta informa uma ação própria, um prazo definido e uma revisão, tornando o limite temporário, comunicável e ajustável. As demais são absolutas, dependem de um critério vago ou tentam impor às outras pessoas uma interpretação da situação."
       },
       "references": []
     },
@@ -102,7 +102,7 @@
           "Avaliar somente no último dia, evitando que observações intermediárias influenciem."
         ],
         "answer_index": 1,
-        "explanation": "Uma pergunta delimitada, ação mínima, poucos sinais e revisões intermediárias tornam possível observar condições e ajustar sem confundir tudo. A primeira impede atribuir efeitos; a terceira protege a hipótese em vez de aprender; a quarta perde oportunidades de correção durante o percurso."
+        "explanation": "A alternativa correta delimita a pergunta, reduz a ação ao mínimo viável, usa poucos sinais e prevê revisões para aprender e ajustar. As demais misturam variáveis, protegem a hipótese contra evidências ou adiam observações que poderiam orientar mudanças."
       },
       "references": []
     },
@@ -122,7 +122,7 @@
           "Depender de uma única pessoa para decidir o que todos os sinais significam."
         ],
         "answer_index": 2,
-        "explanation": "Sinais observáveis e ligados a respostas proporcionais permitem ajustar antes de transformar uma dificuldade em julgamento pessoal. A primeira é vaga e moralizante; a segunda cria alarmes excessivos; a quarta concentra interpretação e apoio em uma única fonte."
+        "explanation": "A alternativa correta descreve algo observável e o conecta a uma resposta proporcional, permitindo agir antes que a tensão se agrave. As demais são moralizantes ou vagas, transformam qualquer variação em crise ou concentram indevidamente apoio e interpretação."
       },
       "references": []
     },
@@ -142,7 +142,7 @@
           "Decisões datadas, sinais observáveis e critérios para manter ou ajustar."
         ],
         "answer_index": 3,
-        "explanation": "Datas, sinais e critérios transformam o plano em um acordo provisório que pode produzir aprendizagem e orientar decisões. A primeira inspira, mas não orienta revisão; a segunda aumenta complexidade; a terceira trata adaptação como desvio, justamente o que um plano de transição precisa acolher."
+        "explanation": "A alternativa correta reúne decisões datadas, sinais observáveis e critérios explícitos, permitindo revisar o plano diante de evidências e mudanças de contexto. As demais inspiram sem orientar, aumentam complexidade ou tratam adaptação como falha."
       },
       "references": []
     }

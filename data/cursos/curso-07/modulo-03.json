@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual frase expressa um limite próprio sem controlar a discordância da outra pessoa?",
     "options": [
+      "Se houver gritos, vou pausar e retomar quando houver condições.",
       "Você não pode discordar de mim quando estivermos conversando.",
       "Se você sair, vou divulgar o que me contou para aprender.",
-      "Só continuarei se você concordar imediatamente com meu ponto.",
-      "Se houver gritos, vou pausar e retomar quando houver condições."
+      "Só continuarei se você concordar imediatamente com meu ponto."
     ],
     "answer_index": 0,
-    "explanation": "A quarta alternativa descreve uma ação sob controle da própria pessoa e uma condição de retomada. As outras tentam governar a fala, punem a autonomia ou impõem concordância, confundindo limite com controle."
+    "explanation": "Essa frase define uma ação que depende de quem fala e uma condição segura para retomar, sem controlar a opinião alheia. As outras tentam impor concordância, governar a discordância ou punir escolhas, confundindo limite próprio com controle."
   },
   "course_id": "curso-07",
   "course_title": "Comunicação, Vínculos e Acordos Cotidianos"

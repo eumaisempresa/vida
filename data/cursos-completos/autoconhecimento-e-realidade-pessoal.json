@@ -22,7 +22,7 @@
           "Minha dificuldade de organização explica meus atrasos recentes."
         ],
         "answer_index": 0,
-        "explanation": "A primeira opção registra contexto, ação e momento, permitindo verificar o que ocorreu. As demais ampliam uma situação para uma característica geral ou apresentam uma explicação ainda não testada; podem virar hipóteses, mas não são observações suficientes por si só."
+        "explanation": "Essa anotação delimita data, situação, ação e resultado verificável, permitindo comparar o episódio com outros contextos sem transformar uma ocorrência em identidade. As demais apresentam traços gerais, explicações não testadas ou conclusões amplas que exigiriam evidências adicionais."
       },
       "references": []
     },
@@ -42,7 +42,7 @@
           "Quando falho em uma tarefa, isso mostra que não tenho disciplina."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa combina situações observadas, interrupções e uma consequência delimitada, permitindo uma hipótese sem generalizar. As outras transformam poucos dados em explicação ampla, regra fixa ou julgamento moral; podem ser perguntas, não conclusões."
+        "explanation": "Esse registro reúne duas ocorrências, uma condição observável e um efeito delimitado, sustentando uma hipótese cautelosa sobre atenção sem afirmar causalidade. As demais generalizam poucos dados, criam uma regra fixa ou convertem desempenho pontual em julgamento sobre disciplina."
       },
       "references": []
     },
@@ -62,7 +62,7 @@
           "Meu comportamento mostra um traço de ansiedade que precisa ser corrigido."
         ],
         "answer_index": 2,
-        "explanation": "A terceira opção liga uma condição observável, uma resposta e uma consequência delimitada, sem diagnóstico ou identidade fixa. As demais usam explicações amplas ou rótulos que exigiriam investigação diferente e não descrevem a sequência concreta."
+        "explanation": "Essa formulação organiza antecedente, resposta e consequência em uma sequência observável, permitindo investigar quando o adiamento ocorre e qual efeito produz. As demais usam identidade, generalização ou rótulo clínico, sem delimitar suficientemente a situação concreta."
       },
       "references": []
     },
@@ -76,13 +76,13 @@
       "quiz": {
         "question": "Qual registro sustenta uma força sem transformá-la em característica permanente?",
         "options": [
-          "Em uma reunião de terça, preparei perguntas, ouvi duas posições e registrei um acordo.",
           "Sou excelente em conversas porque tenho facilidade natural com pessoas.",
           "Minha principal força é liderar, mesmo quando não há resultado observável.",
-          "Consigo resolver qualquer conflito quando decido usar minha competência."
+          "Consigo resolver qualquer conflito quando decido usar minha competência.",
+          "Em uma reunião de terça, preparei perguntas, ouvi duas posições e registrei um acordo."
         ],
         "answer_index": 3,
-        "explanation": "A quarta opção apresenta situação, ações específicas e um resultado verificável, permitindo reconhecer uma capacidade contextual. As outras fazem afirmações gerais, apelam a uma característica natural ou prometem alcance ilimitado sem evidência suficiente."
+        "explanation": "Esse episódio informa situação, ações específicas e resultado observável, além de permitir reconhecer recursos e limites do desempenho naquele contexto. As demais fazem afirmações gerais, atribuem a capacidade a uma característica natural ou prometem alcance ilimitado sem evidência."
       },
       "references": []
     },
@@ -102,7 +102,7 @@
           "Se a situação continuar, vou decidir sozinho como todos devem trabalhar."
         ],
         "answer_index": 0,
-        "explanation": "A primeira alternativa descreve situação e impacto, explicita uma necessidade e faz um pedido específico, sem afirmar controle sobre a outra pessoa. As demais usam generalizações, exigências amplas ou ameaça, dificultando uma negociação concreta e segura."
+        "explanation": "Essa formulação descreve a condição concreta, informa o impacto na contribuição e faz um pedido específico que pode ser negociado, mantendo a consequência sob controle próprio. As demais generalizam, impõem indisponibilidade absoluta ou ameaçam controlar o trabalho alheio."
       },
       "references": []
     },
@@ -122,7 +122,7 @@
           "Pedir a mesma opinião até obter uma resposta unânime entre os participantes."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa preserva a divergência como informação contextual e propõe investigar antes de concluir. A primeira e a terceira transformam uma fonte em autoridade automática; a última confunde unanimidade com evidência e pode pressionar participantes."
+        "explanation": "Essa abordagem conserva contexto, exemplos e perspectivas divergentes como dados a interpretar, e propõe testar uma hipótese antes de concluir. As demais tratam uma fonte como autoridade automática, descartam informação relevante ou buscam unanimidade por pressão."
       },
       "references": []
     },
@@ -131,25 +131,25 @@
       "title": "Um retrato pessoal revisável",
       "outcome": "Síntese integrada dos seis registros anteriores, com hipóteses delimitadas, recursos, limites, decisões e critério explícito de revisão.",
       "lesson": "Um retrato pessoal revisável é uma síntese de observações, não uma sentença sobre quem você é. Ele reúne papéis e contextos, condições de energia e atenção, sequências recorrentes, forças demonstradas, limites, necessidades e perspectivas complementares. A integração procura relações específicas: “quando exerço este papel, em tal condição, noto este padrão; um recurso que ajudou foi este; preciso deste limite; vou testar este próximo passo”. Quanto mais concreta a frase, mais fácil será atualizá-la.\n\nOrganize o retrato em quatro camadas: fatos e exemplos; hipóteses sobre relações; recursos e condições que favorecem seu funcionamento; decisões e perguntas abertas. Indique o período coberto e o que ficou fora. Não force coerência entre registros: diferenças podem apontar para contextos distintos. Inclua uma seção “o que faria mudar de ideia”, com nova evidência, alteração de contexto ou feedback relevante. Essa cláusula impede que a narrativa se torne uma identidade fechada.\n\nO risco final é transformar a síntese em instrumento de vigilância ou usar o documento para justificar decisões que afetam outras pessoas sem conversa. Revise em um intervalo combinado, por exemplo, após duas semanas ou três situações comparáveis, e altere apenas o que novas evidências sustentarem. O retrato não é diagnóstico, teste psicológico, prescrição clínica ou método universal de produtividade. Seu valor está em apoiar uma decisão pequena e consciente, mantendo espaço para incerteza, ajuda profissional quando necessária e revisão contínua.\n\nA síntese pode conter frases como “até aqui” e “neste contexto”. Esses qualificadores não enfraquecem o retrato; mostram que ele respeita o alcance das evidências e pode acompanhar mudanças reais na rotina, nos vínculos e nas condições disponíveis.",
-      "activity": "Em 35 minutos, reúna os seis Book entries anteriores e escreva uma síntese em quatro blocos: fatos, hipóteses, recursos/limites e próxima decisão. Conecte cada hipótese a pelo menos dois registros, marque lacunas e escreva o que faria você revisá-la. Produto observável: uma página de retrato pessoal com data, período de observação e critério de revisão.",
+      "activity": "Em 35 minutos, reúna os seis registros do Book anteriores e escreva uma síntese em quatro blocos: fatos, hipóteses, recursos/limites e próxima decisão. Conecte cada hipótese a pelo menos dois registros, marque lacunas e escreva o que faria você revisá-la. Produto observável: uma página de retrato pessoal com data, período de observação e critério de revisão.",
       "book_prompt": "No registro 7 do seu Book, integre os seis registros anteriores em um retrato pessoal datado: reúna fatos e exemplos, hipóteses delimitadas, condições de energia e atenção, padrões descritos sem rótulos, recursos demonstrados, limites, necessidades e perspectivas complementares. Para cada hipótese, indique evidências, lacunas e o que faria você mudar de ideia. Feche com uma decisão aplicável, próximo passo, contexto de teste e data ou critério de revisão.",
       "quiz": {
         "question": "O que torna um retrato pessoal realmente revisável?",
         "options": [
           "Uma descrição definitiva que reúna todos os traços mais marcantes da pessoa.",
-          "Uma síntese baseada em fatos, hipóteses delimitadas, lacunas e critérios de mudança.",
           "Um resultado de teste que classifique capacidades e indique a rotina ideal.",
+          "Uma síntese baseada em fatos, hipóteses delimitadas, lacunas e critérios de mudança.",
           "Uma narrativa positiva que elimine contradições e mantenha a motivação."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa mantém separadas observações e hipóteses, explicita o que falta saber e define que evidência pode alterar a síntese. As demais fecham a identidade, dependem de classificação ou eliminam diferenças importantes em favor de uma narrativa única."
+        "explanation": "Essa síntese separa fatos de hipóteses, reconhece lacunas e define quais evidências poderiam alterá-la, mantendo o retrato provisório e útil para decisões. As demais fecham a identidade, reduzem a pessoa a uma classificação ou eliminam contradições importantes."
       },
       "references": []
     }
   ],
   "final_assessment": {
     "title": "Mini-prova: retrato pessoal aplicado e revisável",
-    "challenge": "Use os sete Book entries para produzir um retrato pessoal integrado e aplicável à sua realidade. Conecte papéis, energia e atenção, padrões cotidianos, forças, limites, necessidades e perspectivas complementares; diferencie fatos de hipóteses, reconheça lacunas e escolha uma decisão pequena para testar em contexto real. A entrega deve preservar a possibilidade de revisão e não pode se apresentar como diagnóstico, teste psicológico ou aconselhamento clínico.",
+    "challenge": "Use os sete registros do Book para produzir um retrato pessoal integrado e aplicável à sua realidade. Conecte papéis, energia e atenção, padrões cotidianos, forças, limites, necessidades e perspectivas complementares; diferencie fatos de hipóteses, reconheça lacunas e escolha uma decisão pequena para testar em contexto real. A entrega deve preservar a possibilidade de revisão e não pode se apresentar como diagnóstico, teste psicológico ou aconselhamento clínico.",
     "deliverable": "Entregue no portal um retrato pessoal datado de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres, integrando os sete registros: (1) papéis e contextos; (2) mapa de energia e atenção; (3) dois padrões em sequência antecedente–resposta–consequência; (4) forças e recursos com evidências; (5) limites, necessidades e pedido comunicável; (6) feedback ou perspectiva complementar; e (7) síntese final. Inclua contexto e período observado, pelo menos quatro fatos concretos, hipóteses explicitamente marcadas, lacunas, privacidade considerada, uma decisão aplicável, próximo passo, critério de revisão e o que faria você mudar de ideia. Escreva uma justificativa separada de no mínimo 80 caracteres explicando por que o próximo passo é proporcional às evidências e aos limites encontrados.",
     "rubric": [
       "Evidência e distinção: integra os sete registros com datas ou contextos, separa fatos de interpretações e hipóteses e explicita lacunas sem usar diagnóstico ou rótulo clínico.",

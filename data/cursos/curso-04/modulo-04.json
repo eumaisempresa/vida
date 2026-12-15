@@ -14,7 +14,7 @@
       "Aguardar retorno de uma pessoa sobre uma proposta."
     ],
     "answer_index": 2,
-    "explanation": "A terceira alternativa tem data e horário definidos, portanto precisa ocupar uma janela no calendário. Ideias são referência, a compra é uma ação contextual e o retorno é uma espera que pode ganhar acompanhamento próprio."
+    "explanation": "A consulta marcada para terça-feira às 10h pertence ao calendário porque tem data e horário que precisam ocupar uma janela real. Ideias de livros são referência, comprar lâmpadas é uma ação flexível condicionada a uma oportunidade, e aguardar retorno é uma espera que merece acompanhamento próprio."
   },
   "references": [],
   "course_id": "curso-04",

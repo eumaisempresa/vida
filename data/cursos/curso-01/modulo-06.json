@@ -14,7 +14,7 @@
       "Pedir a mesma opinião até obter uma resposta unânime entre os participantes."
     ],
     "answer_index": 1,
-    "explanation": "A segunda alternativa preserva a divergência como informação contextual e propõe investigar antes de concluir. A primeira e a terceira transformam uma fonte em autoridade automática; a última confunde unanimidade com evidência e pode pressionar participantes."
+    "explanation": "Essa abordagem conserva contexto, exemplos e perspectivas divergentes como dados a interpretar, e propõe testar uma hipótese antes de concluir. As demais tratam uma fonte como autoridade automática, descartam informação relevante ou buscam unanimidade por pressão."
   },
   "references": [],
   "course_id": "curso-01",

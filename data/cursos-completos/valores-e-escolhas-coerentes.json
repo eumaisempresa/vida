@@ -22,7 +22,7 @@
           "Ajudar colegas é sempre uma obrigação, enquanto colaboração é apenas uma preferência passageira."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa separa uma qualidade de direção (aprender), um resultado delimitado (concluir) e uma expectativa social (aprovação). As demais trocam categorias ou tratam comportamentos como obrigações universais."
+        "explanation": "Aprender continuamente descreve uma direção que pode orientar escolhas; concluir a formação é um resultado delimitado, e aprovação é uma expectativa social. A formulação que mistura esses papéis não distingue valor, meta e expectativa, enquanto tratar ajuda ou colaboração como obrigação universal ignora contexto e acordo."
       }
     },
     {
@@ -41,7 +41,7 @@
           "Perguntar a outras pessoas qual valor elas enxergam e aceitar a resposta como prova."
         ],
         "answer_index": 2,
-        "explanation": "Comparar episódios e contextos produz pistas mais robustas sem transformar memória ou opinião alheia em prova definitiva. Um único caso, um julgamento fixo ou uma leitura externa isolada simplificam demais a decisão."
+        "explanation": "Comparar vários episódios, contextos, custos aceitos, consequências e informações ausentes produz pistas contextualizadas e revisáveis. Um episódio marcante não define a pessoa, um julgamento fixo transforma investigação em tribunal, e a opinião de terceiros é uma perspectiva limitada, não prova conclusiva do valor."
       }
     },
     {
@@ -60,7 +60,7 @@
           "Aceitar urgência limitada com compensação e negociar previamente novos prazos semelhantes."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa transforma a tensão em condição verificável: delimita a urgência, prevê compensação e cria uma regra de negociação. As outras absolutizam um valor, ignoram contexto ou deixam o critério vago."
+        "explanation": "Aceitar uma urgência limitada, prever compensação e negociar prazos futuros transforma a tensão em um critério observável e revisável. Escolher colaboração sempre ignora descanso e contexto; escolher descanso sem considerar acordos ou impacto omite responsabilidades; e falar em equilíbrio sem prioridade não orienta uma ação concreta."
       }
     },
     {
@@ -73,13 +73,13 @@
       "quiz": {
         "question": "O que torna um valor útil como critério para uma decisão recorrente?",
         "options": [
-          "Uma frase inspiradora que indique a identidade desejada sem orientar comportamentos específicos.",
           "Um gatilho observável, perguntas de triagem, resposta possível e regra para exceções.",
+          "Uma frase inspiradora que indique a identidade desejada sem orientar comportamentos específicos.",
           "Uma pontuação fixa que determine automaticamente a escolha em qualquer contexto semelhante.",
           "Uma promessa de nunca aceitar custos, conflitos ou mudanças depois de escolher um valor."
         ],
         "answer_index": 0,
-        "explanation": "Um critério precisa ligar sinais e perguntas a uma ação revisável, mantendo espaço para exceções. Frases vagas, automação rígida e promessas absolutas não traduzem bem um valor em decisão prática."
+        "explanation": "Um critério útil liga um gatilho observável a perguntas, respostas possíveis e uma regra para exceções, permitindo ação e revisão. Uma frase inspiradora não orienta comportamento específico; uma pontuação automática ignora contexto; e prometer nunca aceitar custos ou mudanças torna o valor rígido e impraticável."
       }
     },
     {
@@ -105,7 +105,7 @@
           "Vou exigir que todos assinem minha regra antes de qualquer conversa futura."
         ],
         "answer_index": 1,
-        "explanation": "A segunda frase define a ação da própria pessoa e um horário observável. As demais tentam impor comportamento, dependem de leitura de intenção ou ampliam a regra sem negociação. Em situação de risco, é importante buscar apoio especializado."
+        "explanation": "Responder no próximo período útil após mensagens recebidas fora do horário define uma ação sob controle próprio e um limite sustentável. Proibir a outra pessoa de escrever tenta controlar sua conduta; esperar que ela adivinhe regras depende de suposição; e exigir assinatura de todos amplia uma imposição sem garantir acordo ou segurança."
       }
     },
     {
@@ -124,7 +124,7 @@
           "Qual valor universal deveria ter sido seguido para eliminar qualquer possibilidade de erro?"
         ],
         "answer_index": 2,
-        "explanation": "A terceira pergunta combina fatos, informação disponível, impacto e ação de ajuste. As demais buscam uma identidade definitiva, evitam a aprendizagem ou inventam uma regra universal para eliminar a complexidade."
+        "explanation": "Perguntar o que ocorreu, o que era conhecido, qual impacto apareceu e o que será ajustado combina fatos, contexto, responsabilidade prática e aprendizagem. Procurar uma definição sobre o caráter transforma episódio em identidade; evitar desconforto impede revisão; e invocar valor universal apaga contexto e não elimina erros."
       }
     },
     {
@@ -143,7 +143,7 @@
           "Valores escolhidos, evidências, critérios, limites, contexto de uso e revisão prevista."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa integra direção, evidência e comportamento observável, mantendo contexto e revisão. As outras reduzem valores a slogans, controle moral sobre terceiros ou desempenho mensurável."
+        "explanation": "Valores escolhidos, evidências, critérios, limites, contexto de uso e revisão prevista conectam direção a ações observáveis sem transformar o guia em regra para terceiros. Uma lista sem aplicação é apenas slogan; um código para julgar outras pessoas extrapola seu propósito; e metas pontuadas reduzem coerência a desempenho."
       }
     }
   ],

@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual registro sustenta uma força sem transformá-la em característica permanente?",
     "options": [
-      "Em uma reunião de terça, preparei perguntas, ouvi duas posições e registrei um acordo.",
       "Sou excelente em conversas porque tenho facilidade natural com pessoas.",
       "Minha principal força é liderar, mesmo quando não há resultado observável.",
-      "Consigo resolver qualquer conflito quando decido usar minha competência."
+      "Consigo resolver qualquer conflito quando decido usar minha competência.",
+      "Em uma reunião de terça, preparei perguntas, ouvi duas posições e registrei um acordo."
     ],
     "answer_index": 3,
-    "explanation": "A quarta opção apresenta situação, ações específicas e um resultado verificável, permitindo reconhecer uma capacidade contextual. As outras fazem afirmações gerais, apelam a uma característica natural ou prometem alcance ilimitado sem evidência suficiente."
+    "explanation": "Esse episódio informa situação, ações específicas e resultado observável, além de permitir reconhecer recursos e limites do desempenho naquele contexto. As demais fazem afirmações gerais, atribuem a capacidade a uma característica natural ou prometem alcance ilimitado sem evidência."
   },
   "references": [],
   "course_id": "curso-01",

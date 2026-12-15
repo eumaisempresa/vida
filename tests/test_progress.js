@@ -7,6 +7,7 @@ const {
   shuffleOptionOrder,
   shuffleQuizOptions,
   isValidOptionOrder,
+  migrateQuizState,
   courseProgress,
 } = require('../progress.js');
 
@@ -98,4 +99,15 @@ test('embaralhamento mantém cada alternativa associada ao seu índice original'
     { text: 'D', originalIndex: 3 },
     { text: 'A', originalIndex: 0 },
   ]);
+});
+
+test('migração mantém seleção, ordem visual, conclusão e dados dos Books', () => {
+  const state = fullState();
+  state.modules['curso-01']['4'] = { selected: 0, order: [0, 2, 3, 1], passed: true };
+  const migrated = migrateQuizState(state, { 'curso-01': { '4': [3, 0, 1, 2] } });
+  assert.deepEqual(migrated.modules['curso-01']['4'], { selected: 3, order: [3, 1, 2, 0], passed: true });
+  assert.equal(migrated.books['curso-01']['4'], state.books['curso-01']['4']);
+  assert.equal(courseProgress(course, migrated).complete, true);
+  assert.equal(migrated.quizRevision, 2);
+  assert.equal(migrateQuizState(migrated, { 'curso-01': { '4': [3, 0, 1, 2] } }), migrated);
 });

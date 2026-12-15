@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual regra combina consistência e adaptação de modo mais verificável?",
     "options": [
-      "Fazer a versão completa no mesmo horário, independentemente das condições do dia.",
       "Manter um mínimo claro, escolher uma versão maior quando couber e observar a janela combinada.",
+      "Fazer a versão completa no mesmo horário, independentemente das condições do dia.",
       "Considerar qualquer intenção como realização, mesmo sem uma ação identificável.",
       "Compensar cada oportunidade perdida com o dobro da tarefa na próxima ocasião."
     ],
     "answer_index": 0,
-    "explanation": "A segunda alternativa preserva um núcleo observável e permite adaptação de tamanho e horário. As demais confundem consistência com rigidez, intenção sem evidência ou compensação que pode elevar o custo."
+    "explanation": "Um mínimo claro, uma versão maior opcional e uma janela observável preservam continuidade sem rigidez. As demais exigem condições invariáveis, confundem intenção com ação ou aumentam o custo por compensação."
   },
   "course_id": "curso-06",
   "course_title": "Hábitos e Rotina Sustentável"

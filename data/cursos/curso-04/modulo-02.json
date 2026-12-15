@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual formulação oferece melhor suporte para começar um compromisso?",
     "options": [
+      "Abrir os dados e rascunhar uma conclusão inicial.",
       "Preparar o relatório do trimestre.",
-      "Abrir os dados, escolher três números e rascunhar a primeira conclusão.",
       "Cuidar da documentação quando houver tempo.",
       "Resolver a conversa difícil com a equipe."
     ],
     "answer_index": 0,
-    "explanation": "A primeira opção transforma o assunto em um resultado e uma ação observável, reduzindo a interpretação necessária para começar. As demais continuam amplas ou dependem de uma decisão que não foi explicitada."
+    "explanation": "A formulação correta torna o início observável ao indicar abrir os dados e rascunhar uma conclusão inicial; isso reduz a interpretação necessária para agir. Preparar genericamente um relatório, cuidar da documentação sem condição e resolver uma conversa ampla não deixam um próximo movimento claro nem um critério de começo."
   },
   "references": [],
   "course_id": "curso-04",

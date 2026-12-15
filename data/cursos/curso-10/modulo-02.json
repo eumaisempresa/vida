@@ -9,12 +9,12 @@
     "question": "Qual exemplo usa corretamente a distinção entre controle, influência e fatores externos?",
     "options": [
       "Controlar a resposta de outra pessoa ao pedido feito sobre a nova rotina.",
-      "Influenciar um acordo de tarefas por meio de conversa e alternativas claras.",
       "Tratar um prazo externo como controlável para manter motivação pessoal.",
+      "Influenciar um acordo de tarefas por meio de conversa e alternativas claras.",
       "Ignorar fatores externos porque planejar já resolve toda incerteza."
     ],
     "answer_index": 2,
-    "explanation": "A distinção correta reconhece que você pode influenciar um acordo, mas não controlar a resposta nem transformar um prazo externo em escolha pessoal. A primeira exagera o controle; a terceira confunde motivação com poder real; a quarta abandona uma parte relevante do planejamento."
+    "explanation": "A alternativa correta reconhece que uma conversa com pedido específico e alternativas pode influenciar um acordo, sem garantir a resposta alheia. As demais confundem influência ou fatores externos com controle, ou abandonam variáveis relevantes para o planejamento."
   },
   "references": [],
   "course_id": "curso-10",

@@ -9,12 +9,12 @@
     "question": "Qual abertura demonstra escuta sem transformar uma interpretação em fato?",
     "options": [
       "Você está distante porque claramente não se importa comigo.",
-      "Imagino que esteja irritado; pode me dizer como está vendo isso?",
       "Sei exatamente o que você quis dizer e vou responder agora.",
+      "Imagino que esteja irritado; pode me dizer como está vendo isso?",
       "Você precisa explicar tudo antes que eu consiga continuar."
     ],
     "answer_index": 2,
-    "explanation": "A alternativa correta apresenta a leitura como hipótese e convida a outra pessoa a confirmar ou corrigir. As demais afirmam uma intenção sem checar, encerram a possibilidade de escuta ou pressionam por exposição total."
+    "explanation": "Essa formulação apresenta a irritação como hipótese e convida a pessoa a confirmar ou corrigir sua experiência. As outras tratam uma interpretação como fato, presumem compreensão total ou pressionam por explicações, reduzindo a escuta e a autonomia."
   },
   "course_id": "curso-07",
   "course_title": "Comunicação, Vínculos e Acordos Cotidianos"

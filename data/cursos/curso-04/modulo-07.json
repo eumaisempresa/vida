@@ -14,7 +14,7 @@
       "Copiar o método de outra pessoa e medir apenas quantas tarefas foram feitas."
     ],
     "answer_index": 1,
-    "explanation": "A segunda alternativa trata o sistema como hipótese testável e permite aprender com evidências sem aumentar o risco da mudança. As outras ignoram contexto, preservam falhas ou medem apenas volume de tarefas."
+    "explanation": "Ajustar com base em evidências, hipótese e teste pequeno permite aprender sem desestabilizar todo o sistema e inclui uma revisão para decidir o que manter. Trocar tudo de uma vez aumenta o risco, preservar algo que falha ignora evidências, e copiar outra pessoa mede volume sem considerar contexto ou sustentabilidade."
   },
   "references": [],
   "course_id": "curso-04",

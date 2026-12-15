@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual formulação expressa um limite temporário de modo mais claro e revisável?",
     "options": [
+      "Até o fim do mês, não assumirei noites novas e revisarei o acordo.",
       "Nunca mais aceitarei qualquer compromisso que altere minha rotina.",
       "Vou tentar fazer menos coisas quando perceber que estou cansado.",
-      "Todos precisam entender que minha fase atual é mais importante.",
-      "Até o fim do mês, não assumirei noites novas e revisarei o acordo."
+      "Todos precisam entender que minha fase atual é mais importante."
     ],
     "answer_index": 0,
-    "explanation": "A quarta alternativa define comportamento, período e revisão, tornando o limite comunicável sem pretender controlar outras pessoas. A primeira é definitiva e ampla; a segunda depende de um sinal vago; a terceira expressa uma expectativa sobre os demais, mas não informa uma ação própria."
+    "explanation": "A alternativa correta informa uma ação própria, um prazo definido e uma revisão, tornando o limite temporário, comunicável e ajustável. As demais são absolutas, dependem de um critério vago ou tentam impor às outras pessoas uma interpretação da situação."
   },
   "references": [],
   "course_id": "curso-10",

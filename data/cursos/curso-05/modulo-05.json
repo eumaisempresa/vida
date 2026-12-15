@@ -8,13 +8,13 @@
   "quiz": {
     "question": "Qual elemento torna um acordo de disponibilidade mais aplicável e revisável?",
     "options": [
-      "Uma promessa ampla de responder sempre, para evitar qualquer mal-entendido.",
       "Horários, canais, urgência, prazo, exceções e modo de revisar com as pessoas envolvidas.",
+      "Uma promessa ampla de responder sempre, para evitar qualquer mal-entendido.",
       "Um limite unilateral sem explicação, pois explicar necessidades enfraquece a decisão.",
       "A regra de usar um único canal, independentemente de acessibilidade ou contexto."
     ],
     "answer_index": 0,
-    "explanation": "A alternativa correta é a primeira: um compromisso amplo de resposta permanente é menos realista e não define revisão. As demais opções não atendem ao desenho pedido; um bom acordo explicita condições e pode ser revisto."
+    "explanation": "A opção que explicita horários, canais, urgência, prazo, exceções e revisão transforma expectativas implícitas em um acordo aplicável e negociável. As demais prometem disponibilidade irreal, isolam a decisão ou ignoram acessibilidade e diferenças de contexto."
   },
   "course_id": "curso-05",
   "course_title": "Tempo, Atenção e Limites Digitais"

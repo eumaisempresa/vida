@@ -60,6 +60,7 @@ class VidaCurriculumTests(unittest.TestCase):
                     self.assertEqual(quiz["answer_index"], (course_index + number - 1) % 4)
                     counts[quiz["answer_index"]] += 1
                     self.assertGreaterEqual(len(quiz["explanation"].strip()), 80)
+                    self.assertNotRegex(quiz["explanation"].lower(), r"\b(?:primeira|segunda|terceira|quarta)\s+(?:opção|alternativa|resposta)\b")
                     lengths = [len(option.strip()) for option in quiz["options"]]
                     correct = lengths[quiz["answer_index"]]
                     longest_distractor = max(length for i, length in enumerate(lengths) if i != quiz["answer_index"])

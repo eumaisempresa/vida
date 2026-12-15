@@ -14,7 +14,7 @@
       "Minha dificuldade de organização explica meus atrasos recentes."
     ],
     "answer_index": 0,
-    "explanation": "A primeira opção registra contexto, ação e momento, permitindo verificar o que ocorreu. As demais ampliam uma situação para uma característica geral ou apresentam uma explicação ainda não testada; podem virar hipóteses, mas não são observações suficientes por si só."
+    "explanation": "Essa anotação delimita data, situação, ação e resultado verificável, permitindo comparar o episódio com outros contextos sem transformar uma ocorrência em identidade. As demais apresentam traços gerais, explicações não testadas ou conclusões amplas que exigiriam evidências adicionais."
   },
   "references": [],
   "course_id": "curso-01",

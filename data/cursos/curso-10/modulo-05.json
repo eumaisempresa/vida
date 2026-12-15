@@ -14,7 +14,7 @@
       "Avaliar somente no último dia, evitando que observações intermediárias influenciem."
     ],
     "answer_index": 1,
-    "explanation": "Uma pergunta delimitada, ação mínima, poucos sinais e revisões intermediárias tornam possível observar condições e ajustar sem confundir tudo. A primeira impede atribuir efeitos; a terceira protege a hipótese em vez de aprender; a quarta perde oportunidades de correção durante o percurso."
+    "explanation": "A alternativa correta delimita a pergunta, reduz a ação ao mínimo viável, usa poucos sinais e prevê revisões para aprender e ajustar. As demais misturam variáveis, protegem a hipótese contra evidências ou adiam observações que poderiam orientar mudanças."
   },
   "references": [],
   "course_id": "curso-10",

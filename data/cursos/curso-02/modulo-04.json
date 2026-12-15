@@ -8,13 +8,13 @@
   "quiz": {
     "question": "O que torna um valor útil como critério para uma decisão recorrente?",
     "options": [
-      "Uma frase inspiradora que indique a identidade desejada sem orientar comportamentos específicos.",
       "Um gatilho observável, perguntas de triagem, resposta possível e regra para exceções.",
+      "Uma frase inspiradora que indique a identidade desejada sem orientar comportamentos específicos.",
       "Uma pontuação fixa que determine automaticamente a escolha em qualquer contexto semelhante.",
       "Uma promessa de nunca aceitar custos, conflitos ou mudanças depois de escolher um valor."
     ],
     "answer_index": 0,
-    "explanation": "Um critério precisa ligar sinais e perguntas a uma ação revisável, mantendo espaço para exceções. Frases vagas, automação rígida e promessas absolutas não traduzem bem um valor em decisão prática."
+    "explanation": "Um critério útil liga um gatilho observável a perguntas, respostas possíveis e uma regra para exceções, permitindo ação e revisão. Uma frase inspiradora não orienta comportamento específico; uma pontuação automática ignora contexto; e prometer nunca aceitar custos ou mudanças torna o valor rígido e impraticável."
   },
   "course_id": "curso-02",
   "course_title": "Valores e Escolhas Coerentes"

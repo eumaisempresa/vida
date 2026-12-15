@@ -22,7 +22,7 @@
           "Se a intenção fosse forte, a interrupção não teria alterado a sequência."
         ],
         "answer_index": 1,
-        "explanation": "A segunda alternativa descreve contexto, sinal, ação e consequência observáveis, sem transformar um episódio em traço pessoal. As demais introduzem julgamento, ideal universal ou uma explicação sem evidência."
+        "explanation": "A opção que registra telefone visível, mensagens abertas e adiamento descreve contexto, sinal, ação e consequência observáveis. As demais culpam a pessoa, impõem um ideal ou afirmam uma causa sem evidência."
       }
     },
     {
@@ -41,7 +41,7 @@
           "Quando eu estiver motivado, cumprir a rotina completa sem adaptar nenhuma etapa."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa conecta um sinal observável a duas ações pequenas, em contexto definido e com começo claro. As outras dependem de estados vagos, ampliam demais a tarefa ou eliminam adaptação."
+        "explanation": "A opção que liga fechar o notebook a guardar um item e anotar a próxima ação cria um teste específico, pequeno e observável. As demais usam sinais vagos, ampliam excessivamente a tarefa ou recusam adaptação."
       }
     },
     {
@@ -54,13 +54,13 @@
       "quiz": {
         "question": "Qual redesenho usa o ambiente como apoio sem depender de cobrança constante?",
         "options": [
-          "Deixar o material necessário preparado e combinar um apoio discreto, com consentimento.",
+          "Manter tudo igual e esperar que a intenção supere qualquer barreira do contexto.",
           "Pedir que outra pessoa fiscalize diariamente cada etapa até o hábito ficar perfeito.",
           "Comprar vários recursos novos antes de observar onde a rotina realmente trava.",
-          "Manter tudo igual e esperar que a intenção supere qualquer barreira do contexto."
+          "Deixar o material necessário preparado e combinar um apoio discreto, com consentimento."
         ],
         "answer_index": 3,
-        "explanation": "A primeira alternativa reduz passos e combina apoio respeitoso, mantendo a pessoa no comando. As demais usam vigilância, consumo sem hipótese ou uma visão de força de vontade que ignora o contexto."
+        "explanation": "Preparar o material e combinar apoio discreto reduz passos sem retirar autonomia, especialmente com consentimento. As demais dependem de vigilância, compram recursos sem hipótese ou ignoram as barreiras do contexto."
       }
     },
     {
@@ -73,13 +73,13 @@
       "quiz": {
         "question": "Qual regra combina consistência e adaptação de modo mais verificável?",
         "options": [
-          "Fazer a versão completa no mesmo horário, independentemente das condições do dia.",
           "Manter um mínimo claro, escolher uma versão maior quando couber e observar a janela combinada.",
+          "Fazer a versão completa no mesmo horário, independentemente das condições do dia.",
           "Considerar qualquer intenção como realização, mesmo sem uma ação identificável.",
           "Compensar cada oportunidade perdida com o dobro da tarefa na próxima ocasião."
         ],
         "answer_index": 0,
-        "explanation": "A segunda alternativa preserva um núcleo observável e permite adaptação de tamanho e horário. As demais confundem consistência com rigidez, intenção sem evidência ou compensação que pode elevar o custo."
+        "explanation": "Um mínimo claro, uma versão maior opcional e uma janela observável preservam continuidade sem rigidez. As demais exigem condições invariáveis, confundem intenção com ação ou aumentam o custo por compensação."
       }
     },
     {
@@ -93,12 +93,12 @@
         "question": "O que caracteriza um plano de recuperação bem desenhado?",
         "options": [
           "Exigir a mesma versão da rotina para provar que o compromisso permanece forte.",
-          "Ignorar a interrupção e recomeçar somente quando o dia voltar ao normal.",
           "Prever versões menores, apoio acionável, pausa legítima e um ponto de retorno.",
+          "Ignorar a interrupção e recomeçar somente quando o dia voltar ao normal.",
           "Compensar o que não foi feito com uma carga maior assim que houver oportunidade."
         ],
         "answer_index": 1,
-        "explanation": "A terceira alternativa trata a dificuldade como condição do sistema e oferece escolhas concretas, inclusive pausar. As outras punem, adiam indefinidamente ou aumentam a carga, o que pode tornar o retorno menos sustentável."
+        "explanation": "Versões menores, apoio acionável, pausa legítima e retorno definido permitem adaptar a rotina sem punição. As demais insistem na mesma carga, adiam o retorno indefinidamente ou compensam com esforço excessivo."
       }
     },
     {
@@ -117,7 +117,7 @@
           "A sensação geral foi boa, portanto nenhuma variável precisa ser observada novamente."
         ],
         "answer_index": 2,
-        "explanation": "A terceira alternativa informa amostra, sinal e barreira observável, permitindo ajustar uma hipótese sem generalizar. As demais tiram conclusões amplas, culpam a pessoa ou encerram a investigação cedo demais."
+        "explanation": "Registrar quando o sinal ocorreu e qual barreira apareceu em cinco oportunidades permite revisar a hipótese com contexto. As demais generalizam, culpam a pessoa ou encerram a investigação sem observar variáveis."
       }
     },
     {
@@ -136,14 +136,14 @@
           "Um acordo com núcleo claro, margens, apoio, evidências e revisão prevista."
         ],
         "answer_index": 3,
-        "explanation": "A quarta alternativa integra clareza e adaptação: há um núcleo observável, mas também margens, apoio e revisão baseados em evidências. As demais confundem sustentabilidade com rigidez, vagueza ou dependência de motivação."
+        "explanation": "Um acordo com núcleo claro, margens, apoio, evidências e revisão prevista combina direção com adaptação responsável. As demais congelam a rotina, deixam decisões sem critério ou dependem de motivação alta."
       }
     }
   ],
   "final_assessment": {
     "title": "Mini-prova: desenho pessoal de rotina sustentável",
     "challenge": "Use os sete registros do Book para transformar uma rotina real, escolhida por você, em um plano integrado de teste e revisão. Conecte observação, sinal, ação pequena, ambiente, fricção, apoio, consistência flexível, recuperação, acompanhamento e margens. Apresente contexto, decisões e evidências; diferencie fatos de hipóteses, reconheça limites e defina como saberá se deve continuar, adaptar ou pausar. Não faça diagnóstico, não prometa resultado de saúde e não trate seu desenho como regra para outras pessoas.",
-    "deliverable": "Entregue um documento pessoal aplicável de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres: contexto e objetivo da rotina; síntese dos sete Book entries; mapa de sinais e ações; redesenho de ambiente e fricção; regra mínimo-padrão-expansão; plano para um dia difícil; tabela de cinco oportunidades ou plano de acompanhamento; margens, apoio, privacidade e data de revisão. Inclua uma justificativa final de no mínimo 80 caracteres explicando por que a proposta cabe na sua realidade e qual evidência poderá levar a uma mudança. Identifique fatos, hipóteses, limites e critério de pausa ou redesenho.",
+    "deliverable": "Entregue um documento pessoal aplicável de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres: contexto e objetivo da rotina; síntese dos sete registros do Book; mapa de sinais e ações; redesenho de ambiente e fricção; regra mínimo-padrão-expansão; plano para um dia difícil; tabela de cinco oportunidades ou plano de acompanhamento; margens, apoio, privacidade e data de revisão. Inclua uma justificativa final de no mínimo 80 caracteres explicando por que a proposta cabe na sua realidade e qual evidência poderá levar a uma mudança. Identifique fatos, hipóteses, limites e critério de pausa ou redesenho.",
     "rubric": [
       "Integração e aplicabilidade: conecta os sete registros em um plano coerente, específico para um contexto real, com sinais, ações pequenas, ambiente, apoio, alternativas e margens observáveis.",
       "Evidências e limites: distingue fatos de hipóteses, documenta contexto e acompanhamento, reconhece incertezas, privacidade, impacto e limites sem fazer diagnóstico ou promessas indevidas.",
