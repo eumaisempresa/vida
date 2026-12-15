@@ -125,3 +125,4 @@
   .certificate-wrap>.panel,.certificate-wrap>form,.certificate-wrap>.no-print{display:none!important}
   .site-footer{display:none!important}
 }
+.google-account-note { padding: .7rem 1rem; text-align: center; font-size: .9rem; line-height: 1.45; color: #20364a; background: #f4ecd8; }
