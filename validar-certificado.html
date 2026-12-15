@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1b2a">
+  <meta name="description" content="Consulte o registro de conclusão de cursos das Trilhas EU+.">
+  <title>Validar certificado · Trilhas EU+</title>
+  <link rel="stylesheet" href="validacao/validar-certificado.css">
+  <script src="euplus-mf-config.js" defer></script>
+  <script src="validacao/euplus-course-client.js" defer></script>
+  <script src="validacao/validar-certificado.js" defer></script>
+</head>
+<body>
+  <main class="validation-shell">
+    <a class="brand" href="/" aria-label="Voltar ao Ecossistema EU+">EU<span>+</span> <small>TRILHAS DE FORMAÇÃO</small></a>
+    <section class="validation-card" aria-labelledby="page-title">
+      <p class="eyebrow">CONSULTA PÚBLICA</p>
+      <h1 id="page-title">Validar registro de conclusão</h1>
+      <p>Informe o código impresso no certificado para consultar o registro da trilha.</p>
+      <form id="validation-form">
+        <label for="serial">Código de validação</label>
+        <input id="serial" name="serial" type="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="EU-GES01-…" required>
+        <button id="validate-button" type="submit">Consultar registro</button>
+      </form>
+      <div id="validation-status" class="status" role="status" aria-live="polite">A consulta pública está aguardando a configuração segura da ponte.</div>
+      <section id="validation-result" class="result" aria-live="polite" hidden></section>
+      <p class="notice">Esta página consulta apenas o registro interno de conclusão da trilha. Ele não é diploma oficial nem credencial oficial.</p>
+    </section>
+    <footer>Ecossistema EU+ · <a href="https://www.eumaisempresa.com.br">eumaisempresa.com.br</a></footer>
+  </main>
+</body>
+</html>
