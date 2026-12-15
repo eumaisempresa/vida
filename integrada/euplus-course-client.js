@@ -9,6 +9,7 @@
   const FRONTS = new Set(['empreender', 'negocio', 'gestor', 'vida', 'missao']);
   // Exact HTTPS origins accepted by the deployed Google Apps Script bridge.
   const DEFAULT_BRIDGE_ORIGIN = 'https://script.google.com';
+  const AUTH_ACTIONS = new Set(['mfCreateAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode']);
   const PROFILE_KEYS = ['firstName', 'currentRole', 'desiredRole', 'email', 'whatsapp'];
   const PROGRESS_KEYS = ['modules', 'books', 'miniProva'];
   const DELETE_CONFIRMATION = 'APAGAR MULTIFRENTE';
@@ -94,7 +95,7 @@
   }
 
   function createTransport(options) {
-    const settings = Object.assign({ enabled: false, bridgeUrl: '', bridgeOrigin: '', timeoutMs: 12000, window: null, document: null }, options || {});
+    const settings = Object.assign({ enabled: false, bridgeUrl: '', bridgeOrigin: '', timeoutMs: 12000, authTimeoutMs: 60000, window: null, document: null }, options || {});
     const hostWindow = settings.window || (typeof window !== 'undefined' ? window : null);
     const doc = settings.document || (typeof document !== 'undefined' ? document : null);
     const configuredOrigin = exactOrigin(settings.bridgeOrigin || settings.bridgeUrl, hostWindow && hostWindow.location && hostWindow.location.href);
@@ -152,12 +153,13 @@
       if (!ACTIONS.has(action)) return Promise.reject(new Error('Ação não permitida.'));
       if (!hostWindow || !doc || typeof hostWindow.addEventListener !== 'function') return Promise.reject(new Error('Ambiente de ponte indisponível.'));
       const requestId = 'mf-' + (++sequence) + '-' + Date.now();
+      const requestTimeoutMs = Math.max(1, Number(AUTH_ACTIONS.has(action) ? settings.authTimeoutMs : settings.timeoutMs) || (AUTH_ACTIONS.has(action) ? 60000 : 12000));
       return new Promise((resolve, reject) => {
         const timer = setTimeout(() => {
           const error = new Error('Tempo esgotado na ponte EU+.');
           if (readyState === 'pending') failReady(error);
           else { pending.delete(requestId); reject(error); }
-        }, Math.max(1, Number(settings.timeoutMs) || 12000));
+        }, requestTimeoutMs);
         pending.set(requestId, { resolve, reject, timer });
         ensureReady().then((targetOrigin) => {
           const item = pending.get(requestId);
