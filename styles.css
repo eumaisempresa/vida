@@ -62,3 +62,66 @@
 .contribution-actions .button:disabled:hover{background:var(--gold)}
 .contribution-link-note{margin:.55rem 0 0;color:var(--muted);font-size:.82rem}
 @media(max-width:560px){.contribution-actions{grid-template-columns:1fr}}
+
+/* Certificado de Formação da Vida — versão aprovada */
+.certificate-paper{position:relative;overflow:hidden;border:2px solid #c4974a;background:radial-gradient(ellipse at top,#fff 0,#fffdf8 72%);color:var(--ink)}
+.certificate-paper:before{content:'';position:absolute;inset:12px;border:1px solid #c4974a77;pointer-events:none}
+.certificate-paper>*:not(.certificate-watermark){position:relative;z-index:1}
+.certificate-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;pointer-events:none;user-select:none;opacity:.1;color:#0a1b2a;font:600 clamp(9rem,22vw,14rem)/.8 Georgia,serif;letter-spacing:-.08em}
+.certificate-watermark sup{color:#c4974a;font-size:.42em;line-height:0;vertical-align:super;letter-spacing:0}
+.certificate-title{color:#795b27}
+.certificate-track,.certificate-workload,.certificate-date{color:var(--muted);font-size:.9rem}
+.certificate-signature{display:grid;gap:.2rem;justify-items:center;min-width:min(100%,320px);margin:1.4rem auto .5rem;padding-top:.5rem;border-top:1px solid #9d8b69;color:var(--ink)}
+.certificate-signature .signature-image{display:block;width:min(280px,100%);height:74px;object-fit:contain;margin:-.9rem auto .1rem;mix-blend-mode:multiply}
+.certificate-signature strong{font:700 1rem Georgia,serif}
+.certificate-signature span{font-size:.8rem;color:var(--muted)}
+.certificate-verification{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;max-width:640px;margin:1.1rem auto .6rem;text-align:left;color:var(--muted);font-size:.76rem}
+.certificate-verification div{padding:.55rem .7rem;border:1px solid #e0d4b5;border-radius:6px;background:#fff}
+.certificate-legal{margin:1rem 0 .25rem;color:#3d4c59;font-size:.73rem;font-weight:700}
+.certificate-footnote{max-width:710px;margin:.3rem auto 0;color:#67727c;font-size:.72rem}
+.learning-record{margin-top:1rem;padding:clamp(1.5rem,4vw,2.5rem);border:1px solid #c4974a;border-radius:2px;background:#fffdf8}
+.learning-record h2{margin:.3rem 0 .5rem;color:var(--navy)}
+.learning-record>p{color:var(--muted);font-size:.88rem}
+.learning-list{display:grid;gap:.55rem;margin:1rem 0}
+.learning-row{display:grid;grid-template-columns:38px 1fr;gap:.7rem;padding:.65rem .7rem;border:1px solid #e4dccb;border-radius:8px;background:#fff}
+.learning-number{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy-2);color:#e2c37e;font-size:.75rem;font-weight:700}
+.learning-row h3{margin:0 0 .15rem;color:#16314a;font-size:.95rem}
+.learning-row p{margin:0;color:#475663;font-size:.8rem;line-height:1.45}
+.learning-note{border-top:1px solid #d9c89e;padding-top:.65rem}
+@media(max-width:600px){.certificate-verification{grid-template-columns:1fr}.certificate-paper{padding:2rem 1.1rem}.learning-record{padding:1.1rem .8rem}}
+@media print{.certificate-paper{min-height:8.5in;padding:14mm 13mm;box-shadow:none}.certificate-paper:before{inset:5mm}.learning-record{break-before:page;border:1px solid #999;box-shadow:none}.learning-row{break-inside:avoid;padding:.45rem .55rem}.learning-row p{font-size:9pt}.certificate-verification{gap:6mm}.certificate-footnote{font-size:8pt}.contribution-panel{break-inside:avoid}.contribution-actions .button{font-size:9pt}}
+
+/* Certificado de Formação: marca d'água e convites também no PDF impresso */
+.certificate-paper{isolation:isolate;position:relative}
+.certificate-watermark{z-index:0;display:grid;place-items:center;opacity:.09;color:#0a1b2a;font-family:Georgia,serif;font-weight:600;letter-spacing:-.055em}
+.certificate-watermark .watermark-eu{display:inline-block;white-space:nowrap}
+.certificate-watermark .watermark-plus,.certificate-watermark sup{position:relative;top:-.38em;margin-left:.03em;color:#c4974a!important;font-size:.42em;line-height:0;vertical-align:baseline;letter-spacing:0}
+@media print{
+  .certificate-paper{break-inside:auto;page-break-inside:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .certificate-learning{break-before:page;page-break-before:always;break-inside:auto}
+  .certificate-learning .certificate-learning-item,.certificate-learning .certificate-learning-row{break-inside:avoid}
+  .certificate-learning .contribution-panel{display:block!important;break-inside:avoid}
+  .certificate-learning .contribution-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;break-inside:avoid}
+  .certificate-learning .contribution-actions>*{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:.55rem .65rem;border:1px solid #c4974a;border-radius:8px;background:#c4974a;color:#0a1b2a!important;text-decoration:none!important;font-size:9pt;font-weight:700}
+  .certificate-learning .contribution-actions .button{display:inline-flex!important}
+  .certificate-learning .contribution-actions button{appearance:none;cursor:default}
+  .certificate-learning .learning-contribution-message,.certificate-learning .contribution-message{break-inside:avoid}
+  .certificate-learning .contribution-panel .status-line{display:none!important}
+}
+
+/* Registro de aprendizados da Vida: manter ambas as ações no PDF */
+@media print{
+  .learning-record{break-before:page;page-break-before:always;break-inside:auto}
+  .learning-row{break-inside:avoid}
+  .learning-record .contribution-panel{display:block!important;break-inside:avoid}
+  .learning-record .contribution-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;break-inside:avoid}
+  .learning-record .contribution-actions>*{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;padding:.55rem .65rem;border:1px solid #c4974a;border-radius:8px;background:#c4974a;color:#0a1b2a!important;text-decoration:none!important;font-size:9pt;font-weight:700}
+  .learning-record .contribution-actions .button{display:inline-flex!important}
+  .learning-record .contribution-actions button{appearance:none;cursor:default}
+  .learning-record .contribution-panel .status-line{display:none!important}
+}
+
+@media print{
+  .certificate-wrap>.panel,.certificate-wrap>form,.certificate-wrap>.no-print{display:none!important}
+  .site-footer{display:none!important}
+}

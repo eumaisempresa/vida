@@ -105,15 +105,16 @@ class VidaCurriculumTests(unittest.TestCase):
         self.assertIn("window.print()", app)
         self.assertIn("print.classList.add('hidden')", app)
         self.assertIn("savedCertificate?.prepared", app)
-        self.assertIn("EU+ Empresa", app)
-        self.assertIn("Bruno Vieira · Administrador", app)
-        self.assertIn("CRA: número a preencher", app)
-        self.assertIn("Não é diploma, credencial ou certificação oficial", app)
+        self.assertIn("Certificado de Formação da Vida", app)
+        self.assertIn("Bruno Vieira", app)
+        self.assertIn("Administrador · CRA-ES 28692", app)
+        self.assertIn("Não é credencial acadêmica oficial", app)
         self.assertIn("BOOK_MIN_CHARS = 80", progress)
         self.assertIn("ASSESSMENT_MIN_CHARS = 150", progress)
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)
         self.assertIn("if (saved.passed) return;", app)
-        self.assertIn("Sem cadastro", index)
+        self.assertIn("Seu progresso e os Books ficam salvos neste navegador.", index)
+        self.assertNotIn("Sem cadastro", index)
 
     def test_footer_links_ecosystem_and_all_published_tracks(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -122,14 +123,17 @@ class VidaCurriculumTests(unittest.TestCase):
             "https://eumaisempresa.github.io/empreender/",
             "https://eumaisempresa.github.io/negocio/",
             "https://eumaisempresa.github.io/gestor/",
+            "https://eumaisempresa.github.io/vida/",
             "https://eumaisempresa.github.io/missao/",
         ]
         for link in expected:
             with self.subTest(link=link):
                 self.assertIn(link, index)
-        self.assertIn("EU+ Empresa", index)
-        self.assertIn("Bruno Vieira, Administrador", index)
-        self.assertIn("CRA: número a preencher", index)
+        self.assertIn("Responsável pela formação: Bruno Vieira", index)
+        self.assertIn("CRA-ES 28692", index)
+        self.assertIn("registro em 22/09/2020", index)
+        self.assertNotIn("EU+ Empresa ·", index)
+        self.assertNotIn("número a preencher", index)
         self.assertIn("EU+ VIDA", index)
         for marker in ("TODO", "INTERNAL NOTE", "desenvolvimento interno"):
             self.assertNotIn(marker, index)
