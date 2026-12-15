@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Consolidar com margens",
+  "outcome": "Rotina sustentável consolidada em um acordo pessoal com núcleo, margens, apoio, revisão e critérios para parar ou redesenhar.",
+  "lesson": "Consolidar uma rotina não significa congelá-la. Significa transformar aprendizados em um acordo pessoal suficientemente claro para orientar decisões e suficientemente aberto para acompanhar mudanças de vida. O núcleo responde ao que vale preservar; as margens definem variações de horário, tamanho, local, apoio e pausa. Um acordo pode dizer: em uma janela da noite, preparar o primeiro passo do dia seguinte; se houver pouco tempo, registrar apenas a prioridade; a cada domingo, revisar custo e utilidade. Esse desenho é mais resistente do que uma sequência perfeita que só funciona em condições ideais.\n\nIntegre os registros anteriores: a rotina observada mostra sinais reais; o plano de ação pequena dá um começo; o ambiente reduz fricção; a consistência flexível define níveis; o plano de recuperação protege dias difíceis; o acompanhamento informa a revisão. Ao juntar tudo, preserve as incertezas. Talvez você saiba que deixar o material pronto reduziu passos, mas ainda não saiba se a ação será útil em um período de trabalho diferente. Escreva o que é fato, o que é hipótese, que limite foi considerado e qual evidência mudaria sua decisão.\n\nUma rotina sustentável também precisa de permissão para ser encerrada ou redesenhada. Se o custo excede o benefício percebido, se a tarefa deixou de fazer sentido, se outra pessoa passou a ser afetada ou se o contexto mudou, revisar não é falhar. Evite transformar o plano em promessa de produtividade, controle do corpo ou garantia de bem-estar. Faça um ensaio de sete dias com uma margem deliberada e marque uma revisão curta. O resultado esperado é uma decisão aplicável e revisável, não uma identidade nova nem uma regra universal.",
+  "activity": "Em 35 minutos, reúna os seis registros anteriores e escreva um acordo de rotina de uma página: núcleo, sinais, três níveis, ambiente, apoio, alternativas, margem, evidências e data de revisão. Faça uma checagem de limites, privacidade, descanso e impacto em outras pessoas. Simule um dia comum e um dia difícil. Artefato observável: plano integrado, datado, com critério de continuidade, redesenho e pausa.",
+  "book_prompt": "No Book 7, consolide sua decisão em um acordo pessoal aplicável: conecte os seis registros anteriores, nomeie o núcleo da rotina, sinais, versões, ambiente, apoio, alternativas e margens. Separe fatos de hipóteses, declare limites e o que não pretende concluir, defina a evidência que faria revisar o plano e registre o próximo passo com data, incluindo quando pausar ou redesenhar sem tratar isso como fracasso.",
+  "quiz": {
+    "question": "O que melhor caracteriza uma rotina sustentável ao final do curso?",
+    "options": [
+      "Uma sequência fixa que deve ser cumprida para preservar o resultado planejado.",
+      "Um plano amplo que deixa cada decisão para o momento, sem critério de revisão.",
+      "Uma rotina que depende de motivação alta e reduz as margens para evitar desvios.",
+      "Um acordo com núcleo claro, margens, apoio, evidências e revisão prevista."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta alternativa integra clareza e adaptação: há um núcleo observável, mas também margens, apoio e revisão baseados em evidências. As demais confundem sustentabilidade com rigidez, vagueza ou dependência de motivação."
+  },
+  "course_id": "curso-06",
+  "course_title": "Hábitos e Rotina Sustentável"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Ver o tempo como ele acontece",
+  "outcome": "Registro leve de uma amostra da semana, distinguindo observações, estimativas, contexto e interpretações sem buscar precisão impossível.",
+  "lesson": "Observar o uso do tempo não é transformar a vida em uma planilha nem produzir um número perfeito de horas produtivas. É criar uma amostra suficientemente boa para notar padrões e fazer perguntas melhores. Um registro pode dizer que, na terça entre 9h e 10h, você alternou entre uma tarefa, mensagens e uma interrupção doméstica; não precisa afirmar que cada minuto teve uma causa única. Também é útil registrar o contexto: energia percebida, tipo de tarefa, local, companhia e urgências. Esses elementos ajudam a não confundir tempo disponível com tempo realmente utilizável.\n\nUma pessoa que cuida de familiares talvez tenha blocos quebrados por necessidades legítimas. Outra pode trabalhar em turnos, ter deficiência, usar tecnologia assistiva ou dividir um dispositivo com alguém. O método precisa acomodar essas realidades, não tratá-las como falhas de disciplina. Evite comparar registros entre pessoas ou usar o resultado como julgamento moral. Fato observado, estimativa e hipótese devem ficar separados: “abri o aplicativo três vezes” é observação; “perdi concentração por causa do celular” é hipótese a investigar.\n\nTeste por uma janela curta: escolha dois dias e registre apenas início aproximado, atividade, interrupção e como você se sentiu ao retomar. Ao final, procure uma pergunta, não uma sentença sobre si: em quais situações o tempo se fragmentou? Se o registro aumentar ansiedade ou virar vigilância, reduza campos, pare e escolha uma forma mais confortável, como notas de fim de bloco. O objetivo é obter informação útil para uma escolha pequena na próxima sessão. Essa postura protege contra a tentação de transformar um retrato parcial em identidade permanente.",
+  "activity": "Em 30 minutos, escolha dois dias recentes e faça um inventário amostral em seis a oito blocos aproximados. Para cada bloco, anote atividade, contexto, interrupções percebidas, energia em escala simples de três pontos e se o horário é observado ou estimado. Separe fatos de hipóteses e não tente reconstruir cada minuto. Artefato observável: uma tabela datada com pelo menos seis blocos, duas lacunas assumidas e três perguntas sobre padrões, sem conclusões sobre caráter ou valor pessoal.",
+  "book_prompt": "No registro 1 do Book, documente uma amostra de dois dias com blocos aproximados de tempo, atividade, contexto, interrupções e energia percebida. Marque o que foi observado, estimado ou interpretado, explique uma lacuna e descreva uma decisão pequena que essa evidência permite testar na próxima semana, incluindo quando você revisará o registro.",
+  "quiz": {
+    "question": "Qual registro inicial observa o uso do tempo sem criar falsa precisão?",
+    "options": [
+      "Blocos aproximados, contexto, interrupções e distinção entre fato e hipótese.",
+      "Minutagem completa, classificação de valor e comparação diária com outras pessoas.",
+      "Total exato de horas, nota de produtividade e explicação única para cada desvio.",
+      "Memória do dia inteiro, sem lacunas, para evitar que estimativas contaminem o resultado."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira opção usa uma amostra contextualizada e admite incerteza, tornando o registro útil sem transformar estimativas em fatos. As demais buscam completude, comparação ou causas únicas que o registro não consegue sustentar."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

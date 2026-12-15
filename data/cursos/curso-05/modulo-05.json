@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Negociar acordos de disponibilidade",
+  "outcome": "Acordo de disponibilidade escrito, compreensível e revisável, distinguindo urgência, prazo, canal e capacidade de resposta.",
+  "lesson": "Disponibilidade é uma relação, não apenas uma configuração de aplicativo. Um acordo torna visíveis expectativas que antes ficavam implícitas: em quais horários responder, que canal usar, o que é urgente, qual prazo é razoável e como sinalizar uma exceção. Isso vale para trabalho, família, estudos, amizades e grupos comunitários. Acordo não é promessa de resposta perfeita; é uma combinação situada entre pessoas com poderes, responsabilidades e limitações diferentes.\n\nEscreva em linguagem operacional. “Estou disponível das 10h às 12h para assuntos que podem esperar; depois consulto às 16h. Se houver risco imediato ou prazo inadiável, ligue.” A frase precisa ser adaptada: para algumas pessoas, ligação é barreira; para outras, mensagem de texto não é acessível. Inclua uma forma de confirmar entendimento e uma alternativa para períodos de ausência. Evite transformar limite em punição, julgamento ou cobrança. Se existir relação hierárquica, reconheça que uma negociação pode exigir proteção institucional, sindicato, liderança ou canal formal; o curso não substitui orientação jurídica ou profissional.\n\nTeste um acordo com uma pessoa ou grupo durante uma semana. Observe se houve confusão, urgências mal classificadas, atrasos ou alívio. Pergunte o que ficou claro e o que não ficou. Revise o texto em vez de concluir que alguém “não respeita limites” com base em um episódio. Limites podem precisar ser mais firmes, mais acessíveis ou mais flexíveis conforme cuidado, saúde, segurança e trabalho. O resultado desejado é previsibilidade suficiente para todos, não isolamento. Um acordo vivo pode ser curto, claro e suficientemente bom para ser melhorado. Clareza compartilhada também reduz cobranças inesperadas.",
+  "activity": "Em 30 minutos, escolha uma relação ou grupo em que disponibilidade costuma ficar ambígua. Escreva um acordo com horários, canais, urgência, prazo, exceções, alternativa de acessibilidade e data de revisão. Compartilhe de modo respeitoso, convide a pessoa a apontar riscos e registre a versão final. Artefato observável: texto do acordo e nota de uma página sobre o que mudou após a conversa.",
+  "book_prompt": "No registro 5 do Book, documente um acordo de disponibilidade real: contexto e pessoas envolvidas, horários, canais acessíveis, definição de urgência, prazo de resposta, exceções e alternativa para ausência. Registre a decisão tomada, a reação ou evidência observada e o próximo ajuste que será discutido na data de revisão.",
+  "quiz": {
+    "question": "Qual elemento torna um acordo de disponibilidade mais aplicável e revisável?",
+    "options": [
+      "Uma promessa ampla de responder sempre, para evitar qualquer mal-entendido.",
+      "Horários, canais, urgência, prazo, exceções e modo de revisar com as pessoas envolvidas.",
+      "Um limite unilateral sem explicação, pois explicar necessidades enfraquece a decisão.",
+      "A regra de usar um único canal, independentemente de acessibilidade ou contexto."
+    ],
+    "answer_index": 0,
+    "explanation": "A alternativa correta é a primeira: um compromisso amplo de resposta permanente é menos realista e não define revisão. As demais opções não atendem ao desenho pedido; um bom acordo explicita condições e pode ser revisto."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

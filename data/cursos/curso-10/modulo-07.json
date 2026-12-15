@@ -1,0 +1,22 @@
+{
+  "number": 7,
+  "title": "Consolidar o plano e revisar a continuidade",
+  "outcome": "Plano pessoal integrado de continuidade, com contexto, decisões, experimento, apoios, limites, evidências e calendário de revisão.",
+  "lesson": "Consolidar não é produzir um documento bonito; é reunir decisões suficientes para atravessar uma fase com menos improviso e mais capacidade de ajuste. O plano deve responder: que transição está acontecendo, o que permanece, o que você controla ou influencia, quais âncoras e relações serão protegidas, quais compromissos assumem forma temporária, qual experimento está em curso, que sinais acionam ajustes e quem pode apoiar. Inclua datas, porque um plano sem horizonte tende a virar uma regra indefinida.\n\nSepare fato, hipótese e escolha. Fato pode ser uma mudança de horário já comunicada; hipótese pode ser que a preparação noturna reduza a correria; escolha pode ser testar essa preparação por 30 dias. Essa separação torna o documento honesto e facilita revisão. Inclua também o que o plano não cobre: responsabilidades de terceiros, eventos imprevisíveis, decisões que exigem negociação ou qualquer situação que pede apoio especializado. Limites explícitos evitam que um roteiro pessoal seja usado como resposta universal.\n\nFaça uma revisão em duas camadas. A revisão curta verifica se o plano ainda cabe na semana e se algum sinal pede ajuste imediato. A revisão de marco, ao fim do experimento ou da fase, pergunta o que funcionou, sob quais condições, qual custo teve e o que deve continuar, mudar ou ser encerrado. Preserve evidências pequenas, inclusive falhas, recusas e mudanças de contexto. A continuidade pessoal cotidiana diária não é voltar ao ponto anterior; é construir uma forma sustentável de seguir, mantendo o que importa e permitindo que o próximo ciclo seja mais informado.",
+  "activity": "Em 35 minutos, reúna os seis registros anteriores e monte um plano de uma a duas páginas. Organize-o em contexto, continuidades, círculos de ação, compromissos e limites, experimento, sinais, apoios e revisões. Marque cada afirmação como fato, hipótese ou decisão. Faça uma leitura final procurando promessas absolutas, dados sem fonte pessoal ou tarefas sem responsável. Artefato observável: versão 1.0 do plano, com data de início e duas revisões agendadas.",
+  "book_prompt": "No registro 7 do Book, consolide os seis aprendizados anteriores em um plano pessoal aplicável: contexto da transição, fatos e hipóteses, o que permanece, controles e influências, âncoras, compromissos temporários, experimento de 30 dias, sinais, apoios e limites. Registre a decisão atual, o próximo passo executável e os critérios e datas para revisar, manter, ajustar ou encerrar o plano.",
+  "quiz": {
+    "question": "Qual elemento melhor demonstra que um plano de continuidade está pronto para ser revisado, e não apenas arquivado?",
+    "options": [
+      "Uma descrição inspiradora da pessoa que você pretende se tornar.",
+      "Uma lista extensa de hábitos para cobrir todas as possibilidades.",
+      "Uma promessa de manter o plano mesmo se o contexto mudar.",
+      "Decisões datadas, sinais observáveis e critérios para manter ou ajustar."
+    ],
+    "answer_index": 3,
+    "explanation": "Datas, sinais e critérios transformam o plano em um acordo provisório que pode produzir aprendizagem e orientar decisões. A primeira inspira, mas não orienta revisão; a segunda aumenta complexidade; a terceira trata adaptação como desvio, justamente o que um plano de transição precisa acolher."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

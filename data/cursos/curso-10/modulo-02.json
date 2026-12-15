@@ -1,0 +1,22 @@
+{
+  "number": 2,
+  "title": "Separar controle, influência e incerteza",
+  "outcome": "Quadro de decisões da transição, distinguindo ações sob controle, conversas ou pedidos de influência e fatores externos a acompanhar.",
+  "lesson": "Em uma transição, energia se perde quando toda variável recebe o mesmo tratamento. Uma distinção prática é separar três círculos. No círculo de controle estão ações que dependem principalmente de você, como registrar horários, preparar uma bolsa ou escolher quando revisar um compromisso. No círculo de influência estão situações que dependem de conversa, negociação ou colaboração, como combinar uma troca de tarefas. Fora desses círculos ficam fatores externos: decisões de outras pessoas, prazos institucionais, trânsito, clima ou acontecimentos que você pode acompanhar, mas não comandar. A distinção não elimina frustração; ela melhora a escolha do próximo movimento.\n\nA mesma situação pode ter partes nos três círculos. “Ter menos tempo” pode ser externo, mas decidir qual tarefa será reduzida está sob seu controle; conversar sobre uma divisão de cuidados pertence à influência. Não confunda controle com culpa. Se algo está no seu círculo de controle, isso não significa que você tenha obrigação de fazer tudo nem que um resultado ruim seja falha moral. Também não trate influência como garantia: pedir com clareza abre uma possibilidade, não determina a resposta.\n\nTeste o quadro com uma decisão pequena. Escreva o resultado desejado, liste os fatores envolvidos e classifique cada um. Para o controle, escolha uma ação de até 15 minutos. Para a influência, formule um pedido específico, com contexto e alternativa. Para o externo, defina o que observar e quando parar de ruminar. O quadro é uma ferramenta de foco, não uma promessa de segurança. Se a classificação mudar após uma conversa ou fato novo, atualize-a sem considerar isso um fracasso.",
+  "activity": "Em 30 minutos, escolha três tensões do mapa anterior e desenhe três colunas: controle, influência e externo. Para cada item, escreva a evidência que justifica a classificação. Defina uma ação controlável, um pedido de influência e um sinal externo a acompanhar. Revise se alguma frase está culpando você por algo que depende de outras pessoas. Artefato observável: matriz com no mínimo nove itens, três ações e três datas ou condições de acompanhamento.",
+  "book_prompt": "No registro 2 do Book, escolha três decisões ou tensões da transição e distribua seus fatores entre controle, influência e externo, justificando cada classificação com contexto e evidência. Registre uma ação pequena sob seu controle, um pedido negociável a outra pessoa e um fator que será apenas acompanhado; anote também o que você fará se a resposta ou condição externa for diferente do esperado.",
+  "quiz": {
+    "question": "Qual exemplo usa corretamente a distinção entre controle, influência e fatores externos?",
+    "options": [
+      "Controlar a resposta de outra pessoa ao pedido feito sobre a nova rotina.",
+      "Influenciar um acordo de tarefas por meio de conversa e alternativas claras.",
+      "Tratar um prazo externo como controlável para manter motivação pessoal.",
+      "Ignorar fatores externos porque planejar já resolve toda incerteza."
+    ],
+    "answer_index": 2,
+    "explanation": "A distinção correta reconhece que você pode influenciar um acordo, mas não controlar a resposta nem transformar um prazo externo em escolha pessoal. A primeira exagera o controle; a terceira confunde motivação com poder real; a quarta abandona uma parte relevante do planejamento."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

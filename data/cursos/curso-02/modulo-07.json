@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Seu guia pessoal de decisão",
+  "outcome": "Integrar valores, evidências, prioridades, critérios, limites e revisão em um guia pessoal curto, aplicável e revisável.",
+  "lesson": "Um guia pessoal de decisão é um artefato de apoio, não um código moral para outras pessoas. Ele reúne poucos valores escolhidos, sinais de que estão sendo praticados, critérios para decisões recorrentes, limites sustentáveis e um ciclo de revisão. O guia deve ser curto o bastante para consultar antes de um compromisso e concreto o bastante para orientar uma ação. Inclua também o que o guia não decide: situações novas, deveres compartilhados, riscos relevantes e temas que exigem conhecimento especializado.\n\nMarina organiza seu guia em cinco blocos: valores que quer praticar; evidências que observou; tensões frequentes e prioridades provisórias; cartões de decisão; limites e acordos. Para cada bloco, acrescenta uma pergunta de revisão. Em vez de “ser uma pessoa equilibrada”, escreve “proteger dois períodos semanais sem compromissos e renegociar quando uma urgência consumir ambos”. O guia não elimina arrependimento nem conflito; torna explícito como ela pretende responder e aprender.\n\nO risco final é transformar o documento em mais uma meta de desempenho ou copiar uma linguagem que não representa sua vida. Faça um teste de uso com uma decisão real de baixo risco: consulte o guia antes, registre se ele ajudou e revise uma frase ambígua. Peça feedback apenas a alguém seguro e explique que o guia é seu, não uma regra para essa pessoa. Coerência aqui significa conexão revisável entre valores escolhidos e ações, com espaço para contexto, mudança e responsabilidade.\n\nO guia deve funcionar como apoio leve em momentos de dúvida, não como prova de desempenho; se uma regra gerar mais confusão ou rigidez, essa própria experiência é evidência para a revisão.",
+  "activity": "Em 35 minutos, reúna os seis registros anteriores e monte um guia de uma a duas páginas. Inclua três valores, uma evidência para cada, duas tensões, três critérios recorrentes, dois limites ou acordos e um ciclo de revisão mensal. Teste uma decisão real de baixo risco. Produto observável: guia datado com uma anotação sobre o teste e um ajuste previsto.",
+  "book_prompt": "No registro 7 do Book, integre os aprendizados em um guia pessoal: declare até três valores escolhidos e evidências concretas, descreva duas tensões e prioridades provisórias, escreva três critérios para decisões recorrentes, dois limites ou acordos e um método de revisão. Indique o contexto em que o guia será testado, uma decisão real, o próximo passo e o que faria você ajustar o documento.",
+  "quiz": {
+    "question": "Qual conjunto caracteriza melhor um guia pessoal de decisão aplicável?",
+    "options": [
+      "Uma lista de valores desejáveis, sem exemplos, limites, critérios ou momento de revisão.",
+      "Um código fixo que avalia escolhas de outras pessoas e define quem está agindo corretamente.",
+      "Uma coleção de metas mensais, com pontuação de desempenho e recompensa por cumprimento.",
+      "Valores escolhidos, evidências, critérios, limites, contexto de uso e revisão prevista."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta alternativa integra direção, evidência e comportamento observável, mantendo contexto e revisão. As outras reduzem valores a slogans, controle moral sobre terceiros ou desempenho mensurável."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

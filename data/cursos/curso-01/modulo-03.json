@@ -1,0 +1,22 @@
+{
+  "number": 3,
+  "title": "Gatilhos cotidianos e padrões sem rótulos",
+  "outcome": "Registro antecedente–resposta–consequência de situações repetidas, com padrões descritos em linguagem não clínica e testes de baixo risco.",
+  "lesson": "Um padrão cotidiano é uma sequência que se repete em determinadas condições: algo acontece, você responde de um modo e surge uma consequência. Chamar isso de “gatilho” pode ser útil quando significa um antecedente observável, como receber uma cobrança, abrir muitas abas ou perceber uma mudança de plano. Não é necessário atribuir uma causa profunda nem usar rótulos clínicos. A pergunta prática é: o que ocorreu antes, o que fiz ou deixei de fazer e o que aconteceu depois?\n\nRegistre a sequência em três partes. No antecedente, inclua situação, horário, pessoas e informação disponível. Na resposta, descreva ação, fala, pausa, adiamento ou busca de ajuda. Na consequência, anote alívio, atraso, conflito, clareza ou outra mudança observável. “Fiquei ansioso” pode aparecer como relato subjetivo, mas acrescente sinais e ações sem tratá-lo como diagnóstico. Um único episódio não confirma padrão; várias ocorrências semelhantes em contextos comparáveis tornam uma hipótese mais interessante.\n\nO risco é usar o mapa para culpar-se ou culpar outra pessoa, especialmente quando há relações de poder, ameaça ou insegurança. Priorize segurança e não faça testes que aumentem exposição a dano; este curso não oferece aconselhamento clínico. Para testar um padrão comum e de baixo risco, mude apenas uma condição, como escrever a próxima ação antes de abrir mensagens, e observe o resultado em duas ocasiões. Se o tema envolver sofrimento importante, violência ou risco, interrompa o experimento e procure apoio profissional ou canal público adequado.\n\nUma boa descrição também permite reconhecer exceções: registre quando a sequência não ocorreu e o que estava diferente. A exceção não invalida o padrão; ela ajuda a delimitar em quais condições ele aparece e evita explicações totais.",
+  "activity": "Em 30 minutos, escolha duas situações cotidianas repetidas e preencha, para cada uma, antecedente, resposta e consequência, com data e evidência. Compare as sequências e escreva uma hipótese em linguagem descritiva, sem rótulo clínico. Produto observável: duas fichas completas e um teste pequeno que não aumente exposição a conflito ou risco.",
+  "book_prompt": "No registro 3 do seu Book, descreva duas ocorrências de um possível padrão usando antecedente, resposta e consequência, sempre com data, contexto e evidência observável. Separe o relato subjetivo da interpretação, evite rótulos clínicos e indique o que ainda não sabe. Termine com a decisão de testar uma única mudança de baixo risco, o próximo passo, a condição de interrupção e a data de revisão.",
+  "quiz": {
+    "question": "Qual formulação descreve um padrão cotidiano de modo mais investigável?",
+    "options": [
+      "Evito conversas difíceis porque tenho um bloqueio emocional.",
+      "Sou uma pessoa que sempre reage mal a cobranças.",
+      "Quando recebo pedidos vagos, adio a resposta e ganho tempo no curto prazo.",
+      "Meu comportamento mostra um traço de ansiedade que precisa ser corrigido."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira opção liga uma condição observável, uma resposta e uma consequência delimitada, sem diagnóstico ou identidade fixa. As demais usam explicações amplas ou rótulos que exigiriam investigação diferente e não descrevem a sequência concreta."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

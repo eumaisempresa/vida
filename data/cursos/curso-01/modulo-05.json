@@ -1,0 +1,22 @@
+{
+  "number": 5,
+  "title": "Limites e necessidades que cabem em conversa",
+  "outcome": "Mapa de limites observados e necessidades formuladas de modo comunicável, com pedidos, alternativas e condições de revisão.",
+  "lesson": "Limite é uma condição que você reconhece e comunica para orientar sua participação; não é uma tentativa de controlar todos os comportamentos alheios. Necessidade é aquilo que precisa estar presente para que uma atividade seja sustentável ou possível naquele contexto, como tempo de preparação, informação suficiente, descanso, privacidade, previsibilidade ou apoio. Falar desses elementos com base em situações concretas reduz acusações globais. “Preciso receber a pauta antes para conseguir contribuir” é diferente de “ninguém respeita meu tempo”.\n\nUma formulação prática reúne situação, impacto observado, limite, pedido e alternativa. Descreva o fato sem exagero, diga o efeito em sua ação, indique o que você consegue ou não consegue fazer, faça um pedido específico e proponha alternativa quando houver. O pedido não garante concordância; ele torna a negociação mais clara. Registre também a consequência sob seu controle, como adiar, reduzir escopo, buscar apoio ou sair da tarefa, sem ameaças. Limites variam por relação, risco e poder, e podem exigir planejamento adicional.\n\nNão use esta atividade para confrontar alguém em situação insegura nem para prescrever uma resposta universal. Teste a formulação em uma conversa de baixo risco ou por mensagem, observando se a outra pessoa entendeu o pedido e se você conseguiu cumprir a consequência anunciada. Se houver coerção, violência ou medo, priorize segurança e busque orientação profissional e canais oficiais; autoconhecimento não substitui proteção. O resultado esperado é clareza sobre sua participação, não controle sobre o desfecho.\n\nUm limite comunicável também pode ser temporário e renegociado quando as condições mudam. Dizer o que você pode oferecer agora, em vez de prometer disponibilidade indefinida, torna a decisão mais transparente para todos os envolvidos.",
+  "activity": "Em 30 minutos, escolha uma situação recorrente de baixo risco e escreva duas versões: a formulação global que costuma surgir e uma versão com fato, impacto, limite, pedido e alternativa. Simule a fala em voz baixa e revise se a consequência está sob seu controle. Produto observável: roteiro de conversa de até dez linhas e critério para avaliar se o pedido foi compreendido.",
+  "book_prompt": "No registro 5 do seu Book, escolha uma situação real em que um limite ou necessidade ficou pouco claro. Registre contexto, fato observável, impacto na sua ação, limite que você consegue sustentar, necessidade, pedido específico, alternativa e consequência sob seu controle. Indique se a conversa é de baixo risco; então defina a decisão, o próximo passo e um critério de revisão baseado no que foi compreendido, não apenas no que você gostaria que acontecesse.",
+  "quiz": {
+    "question": "Qual formulação comunica melhor um limite e uma necessidade?",
+    "options": [
+      "Sem a pauta na véspera, não preparo minha contribuição; peço que a enviem antes.",
+      "Você sempre ignora meu tempo e deveria entender isso sem eu explicar.",
+      "Eu fico sobrecarregado, então nenhuma tarefa extra pode ser discutida comigo.",
+      "Se a situação continuar, vou decidir sozinho como todos devem trabalhar."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa descreve situação e impacto, explicita uma necessidade e faz um pedido específico, sem afirmar controle sobre a outra pessoa. As demais usam generalizações, exigências amplas ou ameaça, dificultando uma negociação concreta e segura."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

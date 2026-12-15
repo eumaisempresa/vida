@@ -1,0 +1,28 @@
+{
+  "number": 6,
+  "title": "Acompanhar sinais sem fabricar diagnóstico",
+  "outcome": "Registro breve e protegido de sinais, contexto, ações e efeitos, com limites de interpretação e revisão.",
+  "lesson": "Acompanhar sinais pode ajudar a perceber relações entre contexto e cuidado, desde que o registro permaneça descritivo. Anote o que aconteceu, quando, por quanto tempo, o que você fez e que efeito percebeu. ‘Acordei duas vezes e tive dificuldade de voltar a dormir’ é diferente de ‘meu sono está quebrado por ansiedade’. A primeira frase preserva uma observação; a segunda já afirma uma causa. Use poucos campos para não transformar a rotina em vigilância.\n\nUm registro útil responde a uma pergunta concreta, como ‘o que acontece nos dias com pausa protegida?’ ou ‘qual barreira impede procurar atendimento?’. Defina um período curto e uma data de revisão. Escalas subjetivas podem expressar percepção, mas não são exames; números não ganham validade por serem números. Compare consigo no mesmo contexto, não com padrões de redes sociais. Registre incertezas, eventos excepcionais e o que não foi observado.\n\nPrivacidade é parte do cuidado. Evite nomes completos, imagens, localização exata e informações de terceiros. Verifique quem acessa aplicativos, cadernos ou nuvens, e apague o que não precisa guardar. Se o acompanhamento aumentar ansiedade, culpa ou compulsão de checagem, reduza campos, pause ou leve a questão a um profissional. Dados pessoais não devem circular como prova de caráter, produtividade ou diagnóstico.\n\nTeste por quatro dias um registro de três linhas: contexto, sinal observado e ação/efeito. Ao final, escreva apenas uma hipótese e uma pergunta para atendimento ou próxima revisão. O resultado é melhorar a conversa e a decisão, não explicar completamente o corpo ou a mente. Leve o registro como apoio contextual, nunca como certificado de normalidade, culpa ou gravidade.",
+  "activity": "Em 30 minutos, crie um modelo de quatro dias com no máximo cinco campos: data/contexto, sinal descritivo, ação de cuidado, efeito percebido e limite. Faça um ensaio com um episódio e configure proteção de acesso. Artefato observável: formulário curto com pergunta de acompanhamento, prazo de revisão, hipótese explicitamente provisória e regra para interromper se virar vigilância.",
+  "book_prompt": "No Book 6, apresente um registro curto de sinais e contexto, sem dados identificáveis desnecessários. Explique a pergunta que orientou a coleta, a decisão tomada a partir de uma observação, o que permanece hipótese e o próximo passo de revisão ou conversa profissional. Inclua como protegeu os dados e qual limite impede transformar números em diagnóstico.",
+  "quiz": {
+    "question": "Qual registro preserva melhor a diferença entre dado pessoal e diagnóstico?",
+    "options": [
+      "Meu aplicativo marcou sono ruim, portanto tenho uma causa definida para o cansaço.",
+      "Em quatro noites, acordei duas vezes e anotei horário, contexto e efeito percebido.",
+      "Tive nota baixa de energia e isso prova que minha rotina está inadequada.",
+      "Observei irritação e concluí que preciso iniciar uma intervenção específica."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa descreve observações situadas sem afirmar causa ou tratamento. As demais transformam aplicativo, nota ou sensação em prova diagnóstica ou prescrição."
+  },
+  "references": [
+    {
+      "label": "Saúde mental — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+      "description": "Apresenta a natureza biopsicossocial da saúde mental, evitando reduzi-la a um indicador individual isolado."
+    }
+  ],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

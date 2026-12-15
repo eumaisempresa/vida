@@ -1,0 +1,218 @@
+{
+  "course_id": "curso-09",
+  "slug": "bem-estar-integral-e-cuidado-responsavel",
+  "title": "Bem-estar Integral e Cuidado Responsável",
+  "summary": "Um percurso prático para organizar dimensões cotidianas de autocuidado, apoio e descanso sem transformar auto-observação em diagnóstico. O curso conecta rotina, movimento, sono, rede de cuidado e critérios responsáveis para buscar atendimento.",
+  "objective": "Ao final, elaborar um plano pessoal de cuidado aplicável por duas semanas, baseado em um mapa de sobrecargas e apoios, rotina de movimento e descanso orientada por fontes oficiais, rede de apoio, sinais de atenção, limites de interpretação e critérios explícitos de revisão.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Ler a própria rotina sem se diagnosticar",
+      "outcome": "Mapa inicial de sobrecargas, apoios, proteções e perguntas abertas, distinguindo observação de interpretação.",
+      "lesson": "Bem-estar não é uma nota fixa nem a obrigação de sentir-se bem o tempo todo. É uma leitura situada de como corpo, emoções, relações, ambiente e demandas se combinam. Para começar sem diagnosticar, troque rótulos por descrições: em vez de ‘sou desorganizado’, registre ‘nas últimas duas semanas, aceitei tarefas sem reservar tempo de recuperação’. Essa linguagem preserva curiosidade e reduz culpa. O objetivo é reconhecer padrões cotidianos que podem ser ajustados ou compartilhados.\n\nFaça um inventário em três colunas: fontes de sobrecarga, fontes de apoio e condições que protegem sua margem de escolha. Inclua coisas concretas, como notificações à noite, deslocamento, conversa com uma pessoa confiável, acesso a uma UBS ou um espaço de silêncio. Uma mesma situação pode ocupar colunas diferentes: cuidar de alguém pode gerar cansaço e também sentido. Não transforme a lista em ranking moral; ela é um mapa inicial, não uma explicação total.\n\nHá limites importantes. Cansaço, tristeza, irritação ou alteração de rotina podem ter muitas causas, e um registro pessoal não confirma condição clínica. Se sofrimento persistente, risco, prejuízo importante ou mudança abrupta aparecerem, a decisão adequada é buscar um serviço de saúde, não interpretar sozinho. Evite expor dados íntimos em aplicativos ou planilhas compartilhadas; anote somente o necessário e proteja o acesso.\n\nTeste hoje uma observação de cinco minutos: descreva um episódio recente usando situação, efeito percebido, apoio disponível e uma pergunta em aberto. Compare a descrição com um rótulo que você usaria e veja qual delas oferece um próximo passo mais seguro. O resultado esperado é precisão suficiente para organizar cuidado, sem prometer controle completo.",
+      "activity": "Em 30 minutos, escolha os últimos sete dias e faça um inventário com quatro áreas: demandas, efeitos percebidos, apoios e proteções. Para cada item, escreva data ou contexto e marque fato observado, hipótese ou lacuna. Revise retirando rótulos e dados íntimos desnecessários. Artefato observável: mapa datado com pelo menos cinco itens, duas perguntas abertas e uma pessoa ou serviço que poderia ampliar o apoio.",
+      "book_prompt": "No Book 1, registre uma situação concreta de sobrecarga e conecte-a a efeitos percebidos, apoios disponíveis e uma proteção possível. Separe fato, hipótese e lacuna, indique contexto e data, explique qual decisão pequena isso informa e escreva um próximo passo que possa ser testado sem diagnóstico, culpa ou exposição desnecessária.",
+      "quiz": {
+        "question": "Qual registro melhor inicia uma auto-observação responsável?",
+        "options": [
+          "Nas últimas duas semanas, dormi em horários variados e perdi duas pausas planejadas.",
+          "Tenho um transtorno de ansiedade porque fico irritado quando a agenda muda.",
+          "Minha personalidade é fraca, então preciso controlar melhor todas as tarefas.",
+          "O aplicativo diz que meu nível de estresse está alto e confirma a causa."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira opção descreve fatos situados e verificáveis sem concluir uma condição. As demais transformam sensação ou dado isolado em diagnóstico, julgamento pessoal ou certeza causal."
+      },
+      "references": [
+        {
+          "label": "Saúde mental — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+          "description": "Apresenta a saúde mental como resultado de fatores biológicos, psicológicos e sociais e informa caminhos da rede pública."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Montar um mapa cotidiano de cuidado",
+      "outcome": "Mapa semanal realista com necessidades, apoios, pausas, limites e alternativas para dias de menor margem.",
+      "lesson": "Organizar cuidado começa por transformar intenções vagas em um mapa cotidiano pequeno e utilizável. Em vez de ‘preciso cuidar melhor de mim’, observe quatro dimensões: necessidades básicas e corpo, pausas e recuperação, vínculos e apoio, e tarefas ou ambientes que exigem energia. O mapa não precisa cobrir a vida inteira; deve mostrar como um dia ou uma semana realmente funciona, inclusive imprevistos e responsabilidades de cuidado.\n\nEscolha um dia típico e desenhe uma linha do tempo simples. Marque compromissos fixos, transições, refeições, sono, deslocamentos, momentos de conexão e pontos em que a energia costuma cair. Depois, associe a cada trecho uma ação de cuidado proporcional: água acessível, refeição possível, cinco minutos sem notificações, pedir uma troca, sair ao ar livre ou deitar mais cedo. Uma ação só é boa se couber nas condições concretas; não é falha escolher a versão mínima.\n\nDiferencie necessidade, preferência e ideal. Necessidade pode ser segurança ou acesso a atendimento; preferência pode ser determinado horário; ideal pode ser uma rotina que ainda depende de recursos. Essa distinção evita planos punitivos. O cuidado também é coletivo: distribuir tarefas, combinar limites e aceitar ajuda pode ser mais efetivo que acrescentar hábitos individuais. Não transforme a planilha em vigilância permanente.\n\nFaça um teste de 24 horas com apenas duas ações: uma de proteção antes do período mais exigente e outra de recuperação depois. Registre o que facilitou, o que impediu e o que precisa ser negociado. Se o plano falhar, revise o desenho e as condições; não conclua automaticamente que faltou disciplina.",
+      "activity": "Em 30 minutos, construa uma semana visual com blocos de demandas, transições, recuperação, vínculos e necessidades básicas. Crie para três blocos uma versão habitual e uma versão mínima para dias difíceis. Inclua um limite comunicável e uma alternativa de apoio. Artefato observável: mapa semanal datado, com duas ações testáveis em 24 horas e uma revisão marcada.",
+      "book_prompt": "No Book 2, documente seu mapa semanal de cuidado com contexto, blocos de demanda e recuperação, uma necessidade real, uma preferência e um ideal. Registre a decisão de testar duas ações, a condição que pode impedir cada uma e o próximo passo de negociação ou apoio, preservando uma versão mínima para dias de menor margem.",
+      "quiz": {
+        "question": "O que torna um mapa cotidiano de cuidado mais responsável?",
+        "options": [
+          "Listar o maior número de hábitos para garantir que nenhuma dimensão fique esquecida.",
+          "Definir ações proporcionais às condições reais e prever versões mínimas para imprevistos.",
+          "Usar metas rígidas iguais para todos os dias e avaliar valor pessoal pelo cumprimento.",
+          "Substituir conversas e serviços de apoio por uma planilha detalhada de autocontrole."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda opção combina ações proporcionais, condições reais e versões mínimas, tornando o mapa utilizável sem punição. As demais ampliam rigidez, confundem cuidado com desempenho ou substituem apoio por controle."
+      },
+      "references": []
+    },
+    {
+      "number": 3,
+      "title": "Planejar movimento e descanso com orientação oficial",
+      "outcome": "Experimento de movimento, pausas e sono alinhado a orientações públicas, com adaptação prudente e sem prescrição individual.",
+      "lesson": "Movimento e descanso fazem parte do cuidado cotidiano, mas orientação pública não é receita individual. A OMS apresenta recomendações populacionais sobre atividade física e comportamento sedentário; o Guia de Atividade Física para a População Brasileira organiza possibilidades por ciclos de vida e contextos. Use essas fontes para entender princípios, não para comparar corpos ou cumprir um número a qualquer custo. Caminhar, dançar, deslocar-se ativamente, brincar ou fazer tarefas domésticas podem ser formas de movimento, conforme condições e preferências.\n\nPlaneje por oportunidade e recuperação. Escolha uma ação de intensidade percebida confortável, uma pausa para interromper longos períodos sentado e um horário de desaceleração antes do sono. Observe acesso, dor, deficiência, gravidez, condições crônicas, medicação, segurança do ambiente e outras circunstâncias que pedem orientação profissional. Começar de modo gradual e respeitar sinais do corpo é diferente de prescrever uma sequência para alguém.\n\nSono também merece contexto. Horários, luz, ruído, trabalho em turnos, cuidado de outras pessoas, saúde, substâncias e condições de moradia interferem no descanso. Uma noite ruim não prova um transtorno, e uma técnica de higiene do sono não resolve barreiras estruturais. Evite promessas, suplementos ou mudanças intensas baseadas em conteúdo de internet. Quando houver dor, falta de ar, desmaio, piora importante ou dúvida sobre segurança, interrompa o experimento e procure orientação adequada.\n\nTeste por três dias uma combinação pequena: dez minutos de movimento escolhido, uma pausa de recuperação e uma rotina de desaceleração. Registre contexto, segurança percebida, facilidade e efeito no dia seguinte sem dar nota clínica. A pergunta é ‘o que é sustentável e seguro neste contexto?’, não ‘por que não consigo fazer como outra pessoa?’.\n",
+      "activity": "Em 35 minutos, consulte as duas fontes oficiais, escolha um movimento acessível e uma pausa de recuperação, e desenhe um teste de três dias com horário, local, alternativa segura e critério de interrupção. Registre também um fator que pode afetar o sono. Artefato observável: plano datado de três dias com fonte, adaptação contextual e campo de revisão, sem prescrição ou meta clínica.",
+      "book_prompt": "No Book 3, registre qual orientação oficial consultou, que movimento e pausa escolheu, em qual contexto e com qual adaptação. Explique a decisão, diferencie recomendação populacional de hipótese sobre sua rotina, anote um limite de segurança e descreva o próximo passo de revisão após três dias, sem concluir diagnóstico ou prescrever para outra pessoa.",
+      "quiz": {
+        "question": "Como usar uma diretriz pública de atividade física com responsabilidade?",
+        "options": [
+          "Aplicá-la como prescrição igual para qualquer pessoa, independentemente de contexto.",
+          "Ignorá-la e escolher a rotina mais intensa disponível para acelerar resultados.",
+          "Usá-la como orientação populacional, adaptando o teste e buscando avaliação quando necessário.",
+          "Transformá-la em pontuação diária para definir se alguém está saudável ou disciplinado."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira opção respeita o caráter populacional das diretrizes e reconhece contexto, adaptação e necessidade de avaliação. As outras confundem orientação pública com prescrição, competição ou diagnóstico.",
+        "_note": "A alternativa correta está no índice 2 conforme a sequência canônica."
+      },
+      "references": [
+        {
+          "label": "Guia de Atividade Física para a População Brasileira — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view",
+          "description": "Guia oficial brasileiro sobre possibilidades e orientações de atividade física em diferentes ciclos de vida e condições."
+        },
+        {
+          "label": "WHO guidelines on physical activity and sedentary behaviour",
+          "url": "https://www.who.int/publications/i/item/9789240015128",
+          "description": "Diretriz da OMS com recomendações baseadas em evidências sobre atividade física e comportamento sedentário."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Reconhecer limites e buscar atendimento",
+      "outcome": "Critérios pessoais de escalonamento e roteiro de busca por canais oficiais, distinguindo autocuidado, consulta e urgência.",
+      "lesson": "Autocuidado pode organizar o cotidiano, mas não deve virar barreira ao atendimento. Um limite útil é perguntar se há sofrimento persistente, piora, prejuízo relevante no funcionamento, risco à segurança, sintoma novo intenso ou necessidade que excede o que você consegue manejar. Essas perguntas não diagnosticam; ajudam a decidir o próximo canal. Mudanças em corpo, humor, sono ou comportamento têm causas variadas e não devem ser classificadas por listas da internet.\n\nNo Brasil, a Atenção Básica é uma porta de entrada do SUS, e a Rede de Atenção Psicossocial articula serviços de saúde mental. Os CAPS são serviços públicos abertos à comunidade e podem acolher pessoas em intenso sofrimento psíquico; o Ministério da Saúde informa possibilidades de procura direta e encaminhamento. Para uma situação urgente ou risco imediato, não espere o próximo registro: acione emergência local, SAMU 192 ou vá a um serviço de urgência conforme orientação oficial.\n\nPlanejar atendimento não significa declarar incapacidade. Significa reconhecer que informação, exame, escuta qualificada e proteção podem ser necessários. Liste o que levar: quando começou, o que mudou, impacto na rotina, medicamentos ou condições relevantes e perguntas. Não suspenda, inicie ou ajuste tratamento por conta própria. Se a barreira for transporte, custo, idioma, deficiência, estigma ou segurança, registre-a e procure apoio da rede, da UBS ou da Secretaria de Saúde.\n\nTeste um roteiro de decisão com um caso hipotético, não com exposição pública: ‘se piorar X, contatarei Y; se houver risco imediato, farei Z’. Revise os contatos com fonte oficial e combine, se possível, uma pessoa de confiança. O critério é tornar o caminho executável, não produzir certeza sobre a causa.",
+      "activity": "Em 30 minutos, crie um cartão de decisão em três níveis: continuar observando com cuidado, marcar atendimento e buscar urgência. Para cada nível, escreva sinais descritivos, canal oficial, informação a levar e barreira possível. Verifique contatos no site da Secretaria de Saúde ou SUS. Artefato observável: roteiro de escalonamento datado, sem rótulos diagnósticos e com plano para risco imediato.",
+      "book_prompt": "No Book 4, registre um cenário concreto ou hipotético em que o autocuidado deixa de ser suficiente. Descreva sinais e impacto sem diagnóstico, indique a decisão de canal oficial, a informação que levaria, a barreira a resolver e o próximo passo com prazo. Inclua a distinção entre consulta planejada e urgência, além de uma fonte pública verificada.",
+      "quiz": {
+        "question": "Qual é o melhor uso de critérios para decidir buscar atendimento?",
+        "options": [
+          "Usá-los para confirmar sozinho uma condição e escolher tratamento pela internet.",
+          "Usá-los para esperar indefinidamente, desde que ainda seja possível cumprir algumas tarefas.",
+          "Usá-los para orientar o canal de cuidado diante de persistência, piora, prejuízo ou risco.",
+          "Usá-los para comparar sua intensidade de sofrimento com a de outras pessoas antes de pedir ajuda."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta opção usa critérios como apoio à decisão de cuidado, sem diagnóstico e sem comparação. As demais atrasam atendimento, incentivam autodiagnóstico ou criam um limiar indevido de merecimento.",
+        "_note": "A alternativa correta está no índice 3 conforme a sequência canônica."
+      },
+      "references": [
+        {
+          "label": "Centros de Atenção Psicossocial (CAPS) — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps",
+          "description": "Explica acolhimento, procura direta, encaminhamentos, cuidado contínuo e articulação dos CAPS com UBS, SAMU e outros serviços."
+        },
+        {
+          "label": "Saúde mental — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+          "description": "Apresenta a Rede de Atenção Psicossocial e orienta que situações de crise podem ser atendidas na rede do SUS."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Preparar conversa e rede de cuidado",
+      "outcome": "Roteiro de conversa de apoio com pedido claro, consentimento, limites e encaminhamentos possíveis.",
+      "lesson": "Apoio não é assumir o controle da vida de outra pessoa nem oferecer conselho clínico. Uma conversa responsável começa com presença e consentimento: ‘você quer falar ou prefere companhia silenciosa?’. Descreva o que observou sem rotular, pergunte do que a pessoa precisa e respeite sua autonomia sempre que a segurança permitir. Escuta não é interrogatório, e silêncio não precisa ser preenchido por soluções.\n\nUm pedido claro ajuda a rede a funcionar. Ele pode ser específico: acompanhar até a UBS, ajudar a organizar perguntas, dividir uma tarefa, ligar em determinado horário ou apenas ouvir por dez minutos. Combine o que será mantido privado e o que precisaria ser compartilhado se houver risco imediato. Não prometa sigilo absoluto quando a segurança estiver ameaçada. Não force revelações, não minimize sofrimento e não use culpa como motivação.\n\nPara apoiar sem se apagar, defina limites de tempo, disponibilidade e competência. Você pode dizer: ‘posso conversar hoje, mas não consigo ser a única pessoa de apoio’. Situações de violência, coerção, ameaça ou risco exigem atenção à segurança, canais públicos e profissionais especializados; confrontar alguém ou investigar por conta própria pode aumentar o perigo. Preserve privacidade: não repasse prints, diagnósticos ou detalhes sem necessidade.\n\nTeste a conversa em ensaio escrito com quatro passos: observar, perguntar, oferecer uma ação e combinar próximo contato. Depois revise se a linguagem é respeitosa e se há uma saída para atendimento profissional. O sucesso não é resolver tudo; é reduzir isolamento, aumentar escolha e conectar recursos adequados. A pessoa apoiada continua autora de suas decisões, e você continua responsável por reconhecer seus próprios limites. Essa reciprocidade torna a rede mais sustentável.",
+      "activity": "Em 30 minutos, escolha uma situação fictícia ou real sem identificar terceiros e escreva um roteiro de oito falas: abertura com consentimento, observação, pergunta, escuta, oferta concreta, limite pessoal, canal profissional e combinação de retorno. Revise riscos de exposição e linguagem culpabilizante. Artefato observável: roteiro de conversa e mapa de duas pessoas/serviços, com autorização e limites registrados.",
+      "book_prompt": "No Book 5, documente o contexto de uma conversa de apoio, o que você observou sem rotular, qual pergunta faria, que ajuda concreta ofereceria e qual limite comunicaria. Registre a decisão sobre privacidade e segurança, um canal profissional pertinente e o próximo contato combinado, distinguindo apoio leigo de cuidado especializado.",
+      "quiz": {
+        "question": "Qual atitude constrói uma conversa de apoio sem ultrapassar limites?",
+        "options": [
+          "Escutar com consentimento, fazer um pedido claro e conectar a pessoa a apoio adequado.",
+          "Assumir o comando da rotina da pessoa para garantir que ela siga o conselho recebido.",
+          "Prometer segredo absoluto e evitar mencionar qualquer serviço profissional.",
+          "Interpretar sinais, nomear uma condição e insistir em uma solução específica."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira alternativa combina consentimento, escuta, ajuda concreta e conexão com recursos, preservando autonomia e limites. As demais controlam, isolam ou transformam apoio em diagnóstico e prescrição."
+      },
+      "references": [
+        {
+          "label": "Saúde mental — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+          "description": "Reconhece o papel dos fatores sociais e da rede de cuidado em saúde mental e apresenta caminhos do SUS."
+        },
+        {
+          "label": "Centros de Atenção Psicossocial (CAPS) — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps",
+          "description": "Apresenta acolhimento e apoio psicossocial a usuários e familiares nos serviços públicos."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Acompanhar sinais sem fabricar diagnóstico",
+      "outcome": "Registro breve e protegido de sinais, contexto, ações e efeitos, com limites de interpretação e revisão.",
+      "lesson": "Acompanhar sinais pode ajudar a perceber relações entre contexto e cuidado, desde que o registro permaneça descritivo. Anote o que aconteceu, quando, por quanto tempo, o que você fez e que efeito percebeu. ‘Acordei duas vezes e tive dificuldade de voltar a dormir’ é diferente de ‘meu sono está quebrado por ansiedade’. A primeira frase preserva uma observação; a segunda já afirma uma causa. Use poucos campos para não transformar a rotina em vigilância.\n\nUm registro útil responde a uma pergunta concreta, como ‘o que acontece nos dias com pausa protegida?’ ou ‘qual barreira impede procurar atendimento?’. Defina um período curto e uma data de revisão. Escalas subjetivas podem expressar percepção, mas não são exames; números não ganham validade por serem números. Compare consigo no mesmo contexto, não com padrões de redes sociais. Registre incertezas, eventos excepcionais e o que não foi observado.\n\nPrivacidade é parte do cuidado. Evite nomes completos, imagens, localização exata e informações de terceiros. Verifique quem acessa aplicativos, cadernos ou nuvens, e apague o que não precisa guardar. Se o acompanhamento aumentar ansiedade, culpa ou compulsão de checagem, reduza campos, pause ou leve a questão a um profissional. Dados pessoais não devem circular como prova de caráter, produtividade ou diagnóstico.\n\nTeste por quatro dias um registro de três linhas: contexto, sinal observado e ação/efeito. Ao final, escreva apenas uma hipótese e uma pergunta para atendimento ou próxima revisão. O resultado é melhorar a conversa e a decisão, não explicar completamente o corpo ou a mente. Leve o registro como apoio contextual, nunca como certificado de normalidade, culpa ou gravidade.",
+      "activity": "Em 30 minutos, crie um modelo de quatro dias com no máximo cinco campos: data/contexto, sinal descritivo, ação de cuidado, efeito percebido e limite. Faça um ensaio com um episódio e configure proteção de acesso. Artefato observável: formulário curto com pergunta de acompanhamento, prazo de revisão, hipótese explicitamente provisória e regra para interromper se virar vigilância.",
+      "book_prompt": "No Book 6, apresente um registro curto de sinais e contexto, sem dados identificáveis desnecessários. Explique a pergunta que orientou a coleta, a decisão tomada a partir de uma observação, o que permanece hipótese e o próximo passo de revisão ou conversa profissional. Inclua como protegeu os dados e qual limite impede transformar números em diagnóstico.",
+      "quiz": {
+        "question": "Qual registro preserva melhor a diferença entre dado pessoal e diagnóstico?",
+        "options": [
+          "Meu aplicativo marcou sono ruim, portanto tenho uma causa definida para o cansaço.",
+          "Em quatro noites, acordei duas vezes e anotei horário, contexto e efeito percebido.",
+          "Tive nota baixa de energia e isso prova que minha rotina está inadequada.",
+          "Observei irritação e concluí que preciso iniciar uma intervenção específica."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa descreve observações situadas sem afirmar causa ou tratamento. As demais transformam aplicativo, nota ou sensação em prova diagnóstica ou prescrição."
+      },
+      "references": [
+        {
+          "label": "Saúde mental — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+          "description": "Apresenta a natureza biopsicossocial da saúde mental, evitando reduzi-la a um indicador individual isolado."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Desenhar plano pessoal e revisar com responsabilidade",
+      "outcome": "Plano pessoal de cuidado de duas semanas, integrado aos registros anteriores, com critérios de revisão, limites e encaminhamentos.",
+      "lesson": "Um plano pessoal de cuidado é uma hipótese prática sobre como proteger energia, apoio e segurança em determinado contexto. Ele deve conectar o que você observou, o que decidiu testar, quem pode ajudar e quando buscar atendimento. Não é contrato de desempenho nem promessa de bem-estar constante. Comece com uma intenção verificável: proteger uma transição do dia, reservar um contato, experimentar movimento possível ou preparar uma consulta. Escolha poucas ações para que o plano sobreviva a semanas imperfeitas.\n\nIntegre os registros anteriores em uma sequência: fontes de sobrecarga e apoio, mapa semanal, movimento e descanso, critérios de atendimento, conversa de apoio e acompanhamento de sinais. Para cada ação, escreva contexto, responsável, frequência flexível, recurso necessário, barreira provável e alternativa mínima. Diferencie fatos observados, hipóteses e preferências. Inclua canais oficiais e contatos de confiança sem divulgar dados além do necessário.\n\nRevisar não é se punir. Após duas semanas, pergunte o que foi possível, o que mudou, o que não pode ser atribuído ao plano e qual condição externa interferiu. Um resultado diferente do esperado não prova fracasso: pode indicar hipótese fraca, pouco tempo, barreira estrutural ou necessidade de atendimento. Se aparecer risco, piora intensa ou prejuízo importante, antecipe a busca de cuidado; a revisão do plano nunca deve atrasar uma urgência.\n\nFaça um ensaio de dez minutos: imagine um dia bom, um dia difícil e um imprevisto. Verifique se o plano oferece uma ação mínima, uma pessoa ou serviço e um critério claro de escalonamento em cada cenário. Um plano responsável é flexível, protegido e revisável, sem transformar autocuidado em obrigação solitária.",
+      "activity": "Em 35 minutos, consolide os seis registros anteriores em um plano de duas semanas com três ações prioritárias, versões mínimas, rede de apoio, canais oficiais, barreiras e data de revisão. Faça o ensaio dos três cenários e retire qualquer meta que implique diagnóstico ou prescrição. Artefato observável: plano de duas semanas com matriz fato/hipótese, critérios de revisão e encaminhamento.",
+      "book_prompt": "No Book 7, conecte os registros anteriores em um plano de cuidado de duas semanas: contexto, três decisões, evidências, hipóteses, limites, apoio, canal oficial, barreiras e alternativa mínima. Explique o que será revisado e quando, qual sinal anteciparia busca de atendimento e qual próximo passo você realizará após escrever o plano.",
+      "quiz": {
+        "question": "O que caracteriza um plano pessoal de cuidado responsável?",
+        "options": [
+          "Metas rígidas e abrangentes, para que qualquer desvio seja tratado como falta de compromisso.",
+          "Uma explicação única para todos os sinais, acompanhada de uma solução escolhida antes da revisão.",
+          "Poucas ações aplicáveis, apoio identificado, limites claros e revisão baseada no contexto.",
+          "Monitoramento contínuo e privado, sem canais de atendimento para evitar dependência externa."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa combina poucas ações, apoio, limites e revisão contextual, sem transformar o plano em diagnóstico ou obrigação. As demais usam rigidez, explicação única ou isolamento."
+      },
+      "references": [
+        {
+          "label": "Guia de Atividade Física para a População Brasileira — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view",
+          "description": "Fonte pública para orientar decisões de movimento sem substituir avaliação individual."
+        },
+        {
+          "label": "Centros de Atenção Psicossocial (CAPS) — Ministério da Saúde",
+          "url": "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps",
+          "description": "Fonte oficial para critérios de acesso e articulação de cuidado em saúde mental no SUS."
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: plano pessoal de cuidado responsável",
+    "challenge": "Integre os sete registros do Book em um plano pessoal aplicável por duas semanas. Use contexto e evidências para escolher prioridades de cuidado, conecte mapa cotidiano, movimento, descanso, rede de apoio, critérios de atendimento e acompanhamento de sinais. Distinga fato, hipótese, preferência e lacuna; explicite limites de autoajuda, privacidade e segurança; e defina quando revisar ou buscar canal oficial. A entrega deve ser própria, realista e não diagnóstica.",
+    "deliverable": "Entregue um plano pessoal editável de 3 a 5 páginas ou equivalente em quadro digital, com no mínimo 150 caracteres. Inclua: síntese dos sete Book entries; contexto e sobrecargas/apoios; três ações para duas semanas com versões mínimas; movimento, descanso e fonte oficial; conversa e rede de cuidado; registro protegido de sinais; critérios de revisão e escalonamento; distinção entre fatos e hipóteses; limites, barreiras, privacidade e próximo passo. Acrescente justificativa de no mínimo 80 caracteres explicando por que o plano é aplicável e como será revisado.",
+    "rubric": [
+      "Integração e evidências: conecta os sete registros, distingue fato, hipótese, preferência e lacuna e cita fontes oficiais quando faz afirmações sensíveis.",
+      "Aplicabilidade e cuidado: apresenta ações proporcionais, versões mínimas, rede de apoio, proteção de dados e limites explícitos para não diagnosticar ou prescrever.",
+      "Revisão e segurança: define prazo e critérios observáveis de revisão, reconhece barreiras e indica canal profissional ou oficial quando o autocuidado não basta."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Limites, disponibilidade e consentimento cotidiano",
+  "outcome": "Um roteiro para declarar limites, verificar disponibilidade e distinguir preferência, limite próprio, regra negociada e controle sobre o outro.",
+  "lesson": "Limite descreve o que você fará para cuidar de si quando uma condição ocorrer; não é uma ferramenta para controlar cada escolha alheia. “Se houver gritos, vou encerrar a conversa e retomá-la amanhã” é diferente de “você nunca pode discordar”. Preferência é algo que você gostaria; acordo é uma combinação entre pessoas; limite é uma decisão sobre sua participação. Nomear a diferença evita que toda frustração seja apresentada como violação e evita que um pedido seja tratado como obrigação automática.\n\nDisponibilidade também varia. Antes de pedir ajuda, contato físico, conversa difícil ou acesso a algo pessoal, verifique se a pessoa quer e pode participar. Um “sim” sob medo, pressão ou insistência não é uma base segura para um acordo; tampouco um silêncio deve ser interpretado como autorização. Em uma visita, por exemplo, alguém pode dizer: “Hoje não consigo receber. Posso falar por mensagem amanhã?”. Respeitar a resposta inclui não punir, ridicularizar ou insistir até obter concordância.\n\nO risco é usar “limite” para justificar ameaça, isolamento, vigilância ou retaliação. Limites não substituem canais de proteção quando existe coerção, violência ou risco. Também não é necessário revelar tudo para que um limite seja válido. Teste a fórmula “quando X acontecer, eu farei Y, e podemos retomar em Z”, em uma situação de baixa tensão. Veja se Y está sob seu controle, se Z é realista e se a outra pessoa consegue entender o que está sendo combinado sem adivinhar.\n\nUm limite pode ser comunicado com gentileza e firmeza ao mesmo tempo; explicar demais não o torna mais legítimo e pode abrir espaço para negociação daquilo que não está em negociação.",
+  "activity": "Reserve 25–35 minutos. Liste cinco situações de disponibilidade variável e classifique cada uma como preferência, pedido, acordo ou limite próprio. Escolha duas e escreva o roteiro “quando..., eu...; podemos retomar...”. Ensaiar inclui dizer não sem justificar em excesso e ouvir um não sem insistir. Artefato observável: um cartão de limites com duas frases aplicáveis, condições de revisão e um canal seguro para pedir apoio se necessário.",
+  "book_prompt": "No registro 3, documente duas situações em que disponibilidade ou consentimento precisam ser verificados. Para cada uma, diferencie preferência, pedido, acordo e limite próprio; escreva a frase que você usará, a resposta que respeitará e a ação sob seu controle caso o limite seja ultrapassado. Inclua contexto, uma hipótese sobre o que pode dificultar a conversa e um próximo passo que preserve autonomia e segurança.",
+  "quiz": {
+    "question": "Qual frase expressa um limite próprio sem controlar a discordância da outra pessoa?",
+    "options": [
+      "Você não pode discordar de mim quando estivermos conversando.",
+      "Se você sair, vou divulgar o que me contou para aprender.",
+      "Só continuarei se você concordar imediatamente com meu ponto.",
+      "Se houver gritos, vou pausar e retomar quando houver condições."
+    ],
+    "answer_index": 0,
+    "explanation": "A quarta alternativa descreve uma ação sob controle da própria pessoa e uma condição de retomada. As outras tentam governar a fala, punem a autonomia ou impõem concordância, confundindo limite com controle."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}

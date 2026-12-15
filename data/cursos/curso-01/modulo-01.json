@@ -1,0 +1,22 @@
+{
+  "number": 1,
+  "title": "Papéis em cena: onde e com quem eu funciono",
+  "outcome": "Inventário datado de papéis, contextos, responsabilidades e expectativas observáveis, distinguindo descrição de interpretação.",
+  "lesson": "Autoconhecimento começa menos com uma definição sobre quem você é e mais com uma descrição de onde, com quem e fazendo o quê você aparece no cotidiano. Um papel é uma posição prática em uma situação: pessoa que cuida de alguém, colega que organiza uma entrega, estudante, vizinha, amiga ou responsável por uma tarefa doméstica. O mesmo indivíduo pode exercer vários papéis no mesmo dia, com expectativas e margens de decisão diferentes. Nomear esses contextos evita conclusões globais como “sou desorganizado” quando a observação real é “tenho dificuldade para iniciar tarefas sem prazo externo”.\n\nFaça a distinção entre fato, leitura e pergunta. “Na terça, confirmei três compromissos e anotei dois” é um registro verificável; “sou confiável” é uma interpretação mais ampla; “o que facilitou essas confirmações?” é uma pergunta investigável. Também vale registrar o que não está sob seu controle, como demandas de terceiros, regras de um serviço ou disponibilidade de tempo. O inventário não é uma lista de identidades fixas nem uma avaliação moral. Ele é um mapa provisório das situações que compõem sua realidade pessoal.\n\nUm risco é confundir quantidade de tarefas com importância do papel, ou usar o mapa para se cobrar coerência total. Para testar a utilidade do inventário, escolha um papel descrito e compare duas ocasiões recentes: observe o que mudou no contexto, na expectativa e no resultado. Se a descrição não permite essa comparação, torne-a mais concreta, incluindo data, pessoas envolvidas, ação e consequência observável. Evite usar o exercício para rotular personalidade; use-o para abrir perguntas sobre condições e escolhas.",
+  "activity": "Em 30 minutos, liste de seis a oito papéis ou contextos presentes na sua semana. Para cada um, registre uma situação recente com data, expectativa percebida, ação realizada, decisão sob seu controle e fator externo relevante. Marque cada frase como fato, interpretação ou pergunta. Produto observável: uma tabela datada com ao menos seis linhas e duas perguntas que merecem observação posterior.",
+  "book_prompt": "No registro 1 do seu Book, documente seis a oito papéis ou contextos reais da última semana, cada um com data, pessoas envolvidas, expectativa percebida, ação realizada, decisão sob seu controle e condição externa relevante. Separe explicitamente fatos de interpretações e acrescente duas perguntas que ainda não podem ser respondidas. Feche escolhendo um papel para observar novamente, explicando o contexto, a decisão que você tomará e o próximo passo concreto antes da revisão.",
+  "quiz": {
+    "question": "Qual anotação descreve melhor um papel sem transformá-lo em rótulo pessoal?",
+    "options": [
+      "Na terça, coordenei a reunião e enviei a ata até o fim do dia.",
+      "Sou naturalmente responsável quando as pessoas dependem de mim.",
+      "Tenho perfil de liderança em praticamente todos os ambientes.",
+      "Minha dificuldade de organização explica meus atrasos recentes."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira opção registra contexto, ação e momento, permitindo verificar o que ocorreu. As demais ampliam uma situação para uma característica geral ou apresentam uma explicação ainda não testada; podem virar hipóteses, mas não são observações suficientes por si só."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

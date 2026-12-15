@@ -1,0 +1,22 @@
+{
+  "number": 5,
+  "title": "Escolher um experimento de 30 dias",
+  "outcome": "Experimento pessoal de 30 dias com hipótese, ação mínima, indicadores cotidianos, proteção contra excesso e critério de aprendizagem.",
+  "lesson": "Um experimento de 30 dias transforma uma intenção em uma oportunidade de aprender sem exigir uma decisão para sempre. Ele precisa responder a uma pergunta concreta, como “uma preparação de dez minutos à noite reduz a correria da manhã?” ou “uma conversa semanal ajuda a manter a relação durante a mudança?”. A hipótese não é uma promessa: é uma explicação provisória que será confrontada com observação. Defina uma ação mínima, frequência, duração e contexto, para que o teste seja possível mesmo em dias imperfeitos.\n\nEscolha poucos sinais. Eles podem ser contagens simples, notas de esforço, registros de presença, atrasos evitados ou uma frase sobre o que facilitou e dificultou. Não transforme o experimento em um sistema total de medição. Um bom desenho inclui proteção contra excesso e excesso de cobrança: limite de tempo, versão reduzida para dias difíceis e regra para pausar. Se a experiência envolve outra pessoa, combine o teste e preserve a possibilidade de recusa. O resultado pode ser “não funciona assim”, “funciona em certas condições” ou “ainda não há evidência suficiente”.\n\nAntes de começar, escreva o que mudará e o que permanecerá constante, tanto quanto possível. Depois de sete, quinze e trinta dias, faça revisões curtas. O risco é abandonar o teste ao primeiro desvio ou continuar apenas para provar que a ideia estava certa. A pergunta de aprendizagem é mais valiosa que a defesa da hipótese. Um experimento pessoal deve ser pequeno o bastante para caber na vida e honesto o bastante para permitir mudança de rumo.",
+  "activity": "Em 30 minutos, escolha uma hipótese ligada às âncoras, compromissos ou limites anteriores. Escreva pergunta, ação mínima, duração de 30 dias, frequência, indicador simples, versão reduzida, regra de pausa e três datas de revisão. Verifique se outra pessoa precisa consentir ou combinar participação. Artefato observável: ficha de experimento com critérios de aprendizagem escritos antes do início.",
+  "book_prompt": "No registro 5 do Book, apresente seu experimento de 30 dias com contexto, pergunta, hipótese e ação mínima; defina frequência, duração, dois sinais observáveis, versão reduzida para dias difíceis, regra de pausa e revisões nos dias 7, 15 e 30. Explique qual evidência faria você manter, ajustar ou abandonar a hipótese, sem prometer um resultado antecipadamente.",
+  "quiz": {
+    "question": "Qual desenho oferece melhor chance de aprender com um experimento pessoal de 30 dias?",
+    "options": [
+      "Mudar várias rotinas ao mesmo tempo para acelerar qualquer resultado percebido.",
+      "Definir uma pergunta, uma ação mínima, poucos sinais e datas de revisão.",
+      "Manter a hipótese mesmo quando os registros mostrarem dificuldade persistente.",
+      "Avaliar somente no último dia, evitando que observações intermediárias influenciem."
+    ],
+    "answer_index": 1,
+    "explanation": "Uma pergunta delimitada, ação mínima, poucos sinais e revisões intermediárias tornam possível observar condições e ajustar sem confundir tudo. A primeira impede atribuir efeitos; a terceira protege a hipótese em vez de aprender; a quarta perde oportunidades de correção durante o percurso."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

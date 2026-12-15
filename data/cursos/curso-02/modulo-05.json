@@ -1,0 +1,28 @@
+{
+  "number": 5,
+  "title": "Limites, acordos e reciprocidade",
+  "outcome": "Formular limites e acordos que expressem valores sem controlar outras pessoas, incluindo pedido, consequência sob controle próprio e revisão.",
+  "lesson": "Limite é uma declaração sobre o que você fará, aceitará ou interromperá para cuidar de uma condição importante. Acordo é uma coordenação entre pessoas, com expectativas explícitas e possibilidade de renegociação. Ambos podem expressar valores, mas não autorizam controlar a vontade alheia. “Não aceito mensagens de trabalho depois das 20h; responderei no próximo período útil” é limite. “Você está proibido de me escrever” tenta governar a outra pessoa e pode não ser executável.\n\nEm uma república, Luiza valoriza previsibilidade e convivência. Em vez de reclamar que todos são desorganizados, ela propõe um acordo: compras comuns registradas até quarta, divisão definida e revisão no fim do mês. Se alguém não cumprir, ela pode não antecipar a compra ou pedir ajuste, consequências que estão sob seu controle. O acordo precisa considerar poder, dependência e segurança; nem toda relação oferece condições simétricas para negociar.\n\nUm risco é usar linguagem de valores para mascarar punição, isolamento ou superioridade moral. Outro é anunciar um limite que você não consegue sustentar, gerando mais conflito. Teste uma formulação em quatro partes: situação observável, necessidade ou valor, ação que você fará e convite a um acordo quando houver espaço. Registre a resposta sem diagnosticar intenções. Em temas de violência, ameaça, coerção ou risco, priorize canais especializados e segurança; não trate uma conversa como solução suficiente.\n\nUm limite pode ser comunicado com firmeza e respeito, mas sua eficácia depende das condições reais da relação; registre o que você consegue fazer, o que depende de acordo e que apoio seria necessário.",
+  "activity": "Em 30 minutos, escolha uma situação recorrente de convivência. Escreva uma versão de limite e uma de acordo usando situação, valor, ação sob seu controle, pedido e data de revisão. Verifique se a frase evita controlar a outra pessoa e se você consegue cumpri-la. Produto observável: duas formulações revisadas e um plano de comunicação respeitosa.",
+  "book_prompt": "No registro 5 do Book, descreva uma situação concreta em que um valor precisa virar limite ou acordo. Separe fatos de interpretações, escreva o que você fará sob seu controle, formule um pedido ou proposta de reciprocidade e indique consequência realista, contexto de poder e data de revisão. Registre como comunicar e qual será o próximo passo se não houver adesão, sem presumir intenção da outra pessoa.",
+  "references": [
+    {
+      "label": "Ligue 180 — Central de Atendimento à Mulher",
+      "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+      "description": "Canal oficial brasileiro de orientação e denúncia para situações de violência contra mulheres; usado aqui para lembrar que segurança e apoio especializado têm prioridade em situações de risco."
+    }
+  ],
+  "quiz": {
+    "question": "Qual frase expressa melhor um limite sem tentar controlar a outra pessoa?",
+    "options": [
+      "Você não pode me enviar mensagens fora do horário que considero adequado.",
+      "Se receber mensagens após as 20h, responderei somente no próximo período útil.",
+      "Quem respeita a convivência deveria saber sozinho quando pode falar comigo.",
+      "Vou exigir que todos assinem minha regra antes de qualquer conversa futura."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda frase define a ação da própria pessoa e um horário observável. As demais tentam impor comportamento, dependem de leitura de intenção ou ampliam a regra sem negociação. Em situação de risco, é importante buscar apoio especializado."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

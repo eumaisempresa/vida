@@ -1,0 +1,33 @@
+{
+  "number": 5,
+  "title": "Preparar conversa e rede de cuidado",
+  "outcome": "Roteiro de conversa de apoio com pedido claro, consentimento, limites e encaminhamentos possíveis.",
+  "lesson": "Apoio não é assumir o controle da vida de outra pessoa nem oferecer conselho clínico. Uma conversa responsável começa com presença e consentimento: ‘você quer falar ou prefere companhia silenciosa?’. Descreva o que observou sem rotular, pergunte do que a pessoa precisa e respeite sua autonomia sempre que a segurança permitir. Escuta não é interrogatório, e silêncio não precisa ser preenchido por soluções.\n\nUm pedido claro ajuda a rede a funcionar. Ele pode ser específico: acompanhar até a UBS, ajudar a organizar perguntas, dividir uma tarefa, ligar em determinado horário ou apenas ouvir por dez minutos. Combine o que será mantido privado e o que precisaria ser compartilhado se houver risco imediato. Não prometa sigilo absoluto quando a segurança estiver ameaçada. Não force revelações, não minimize sofrimento e não use culpa como motivação.\n\nPara apoiar sem se apagar, defina limites de tempo, disponibilidade e competência. Você pode dizer: ‘posso conversar hoje, mas não consigo ser a única pessoa de apoio’. Situações de violência, coerção, ameaça ou risco exigem atenção à segurança, canais públicos e profissionais especializados; confrontar alguém ou investigar por conta própria pode aumentar o perigo. Preserve privacidade: não repasse prints, diagnósticos ou detalhes sem necessidade.\n\nTeste a conversa em ensaio escrito com quatro passos: observar, perguntar, oferecer uma ação e combinar próximo contato. Depois revise se a linguagem é respeitosa e se há uma saída para atendimento profissional. O sucesso não é resolver tudo; é reduzir isolamento, aumentar escolha e conectar recursos adequados. A pessoa apoiada continua autora de suas decisões, e você continua responsável por reconhecer seus próprios limites. Essa reciprocidade torna a rede mais sustentável.",
+  "activity": "Em 30 minutos, escolha uma situação fictícia ou real sem identificar terceiros e escreva um roteiro de oito falas: abertura com consentimento, observação, pergunta, escuta, oferta concreta, limite pessoal, canal profissional e combinação de retorno. Revise riscos de exposição e linguagem culpabilizante. Artefato observável: roteiro de conversa e mapa de duas pessoas/serviços, com autorização e limites registrados.",
+  "book_prompt": "No Book 5, documente o contexto de uma conversa de apoio, o que você observou sem rotular, qual pergunta faria, que ajuda concreta ofereceria e qual limite comunicaria. Registre a decisão sobre privacidade e segurança, um canal profissional pertinente e o próximo contato combinado, distinguindo apoio leigo de cuidado especializado.",
+  "quiz": {
+    "question": "Qual atitude constrói uma conversa de apoio sem ultrapassar limites?",
+    "options": [
+      "Escutar com consentimento, fazer um pedido claro e conectar a pessoa a apoio adequado.",
+      "Assumir o comando da rotina da pessoa para garantir que ela siga o conselho recebido.",
+      "Prometer segredo absoluto e evitar mencionar qualquer serviço profissional.",
+      "Interpretar sinais, nomear uma condição e insistir em uma solução específica."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa combina consentimento, escuta, ajuda concreta e conexão com recursos, preservando autonomia e limites. As demais controlam, isolam ou transformam apoio em diagnóstico e prescrição."
+  },
+  "references": [
+    {
+      "label": "Saúde mental — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+      "description": "Reconhece o papel dos fatores sociais e da rede de cuidado em saúde mental e apresenta caminhos do SUS."
+    },
+    {
+      "label": "Centros de Atenção Psicossocial (CAPS) — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps",
+      "description": "Apresenta acolhimento e apoio psicossocial a usuários e familiares nos serviços públicos."
+    }
+  ],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

@@ -1,0 +1,22 @@
+{
+  "number": 1,
+  "title": "Descarregar sem decidir cedo",
+  "outcome": "Inventário externo e datado de pendências, ideias, preocupações e compromissos, sem priorização prematura.",
+  "lesson": "Quando muitas pendências ficam apenas na memória, elas competem pela atenção e reaparecem como preocupação. Capturar é criar um registro confiável fora da cabeça, não é ainda escolher o que fazer nem ordenar a vida inteira. Um descarregamento útil inclui tarefas, decisões, ideias, conversas, promessas feitas a outras pessoas e assuntos que precisam de informação. Também registra itens vagos, como “resolver imposto”, porque a vagueza é um dado a esclarecer depois. O objetivo é reduzir a necessidade de lembrar, não produzir uma lista perfeita.\n\nSepare captura de triagem. Durante uma rodada inicial, escreva rapidamente tudo que chama atenção, usando palavras suficientes para reconhecer o assunto mais tarde. Uma pessoa que cuida de um familiar pode registrar “marcar retorno”, “perguntar sobre transporte” e “separar documentos”, sem decidir a ordem naquele momento. Se uma urgência real surgir, ela pode ser anotada como tal, mas não transforme cada incômodo em prioridade. Adiar a decisão por alguns minutos protege a qualidade do inventário.\n\nO limite é importante: capturar demais, em muitos lugares, pode aumentar a dispersão. Um sistema leve começa com um ponto de entrada temporário ou único, escolhido pelo acesso e pela privacidade que a pessoa considera adequados, sem depender de aplicativo específico. Teste por dois dias: faça uma captura de cinco minutos ao fim do dia e observe se os itens ficam reconhecíveis, se algo importante foi esquecido e se o registro gera alívio ou mais ruído. Ajuste o formato antes de adicionar recursos.\n\nAo terminar, não avalie o inventário pela quantidade de itens, mas pela possibilidade de retomá-lo sem reconstruir a história. Essa distinção mantém a captura como apoio, não como uma nova fonte de desempenho.",
+  "activity": "Em 30 minutos, faça três rodadas de descarregamento de cinco minutos: trabalho ou estudo, casa ou relações, e assuntos pessoais. Reúna os registros em uma única caixa de entrada, sem classificar nem priorizar. Depois, marque itens duplicados e reescreva apenas o necessário para reconhecê-los. Artefato observável: inventário datado com pelo menos 20 itens, origem de cada rodada e uma nota sobre o que ainda ficou incerto.",
+  "book_prompt": "No registro 1 do Book, documente o descarregamento que você fez: contexto, data, lugares de captura usados, categorias de pendências encontradas e exemplos representativos. Explique uma decisão que você deliberadamente adiou para não priorizar cedo, registre uma hipótese sobre o que aumenta seu ruído mental e indique o próximo passo para esclarecer o inventário sem tentar resolver tudo de uma vez.",
+  "quiz": {
+    "question": "Qual prática caracteriza melhor uma primeira rodada de captura bem feita?",
+    "options": [
+      "Ordenar todas as pendências por urgência antes de registrar os detalhes.",
+      "Escolher a ferramenta mais completa e configurar categorias definitivas.",
+      "Resolver as tarefas pequenas enquanto elas ainda estão frescas na memória.",
+      "Registrar assuntos reconhecíveis em um ponto de entrada antes de decidir a ordem."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta alternativa separa captura de decisão: primeiro torna os compromissos reconhecíveis e confiáveis; depois será possível esclarecer e organizar. A primeira prioriza cedo, a segunda confunde sistema com ferramenta e a terceira mistura captura com execução."
+  },
+  "references": [],
+  "course_id": "curso-04",
+  "course_title": "Organização Pessoal e Sistemas de Captura"
+}

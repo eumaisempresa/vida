@@ -1,0 +1,22 @@
+{
+  "number": 6,
+  "title": "Fricção, capacidade e proteção do possível",
+  "outcome": "Experimento de redução de fricção com limite de capacidade, margem para imprevistos e critérios de renegociação.",
+  "lesson": "Fricção é o esforço extra que aparece antes ou durante uma ação: não saber por onde começar, procurar informação, trocar de ambiente, depender de alguém ou enfrentar uma tarefa emocionalmente pesada. Reduzi-la pode significar deixar um documento aberto, preparar uma pergunta, agrupar uma ida ou definir o primeiro passo. Isso não transforma toda ação em fácil nem elimina fatores externos. O objetivo é tornar o início mais provável e visível, respeitando que pessoas têm ritmos, responsabilidades e recursos diferentes.\n\nCapacidade é o que cabe depois de considerar compromissos fixos, energia, cuidado, deslocamentos e imprevistos. Uma lista pode conter cem possibilidades, mas o plano da semana precisa ser menor e revisável. Diferencie capacidade disponível de vontade ideal. Se três reuniões, uma criança doente e uma entrega urgente ocupam a semana, reduzir focos é uma decisão de realidade, não fracasso. Renegociar prazo, pedir ajuda ou deixar uma ação para depois também são formas de organizar compromissos.\n\nO risco é usar “reduzir fricção” para pressionar produtividade contínua ou ignorar descanso. Proteja margens e observe sinais de sobrecarga sem fazer diagnóstico. Teste um único experimento por sete dias: reduza uma barreira concreta, reserve uma margem e defina um gatilho de renegociação. Ao final, compare o que aconteceu com o que você esperava. Preserve o que ajudou, descarte o que virou controle excessivo e registre condições que tornam o sistema sustentável.\n\nCapacidade varia de um dia para outro e não precisa ser explicada por uma etiqueta pessoal. Basta observar compromissos, condições e recursos disponíveis para fazer uma escolha mais honesta e ajustável.",
+  "activity": "Em 30 minutos, escolha cinco ações que costumam emperrar. Para cada uma, identifique a fricção principal, uma mudança pequena e reversível, a capacidade necessária e um gatilho para renegociar. Planeje a próxima semana com no máximo três focos e uma margem explícita. Artefato observável: plano de experimento de sete dias, com hipótese, ação, limite e critério de avaliação.",
+  "book_prompt": "No registro 6 do Book, descreva uma situação em que a fricção ou a capacidade alterou seu plano. Registre o fato observado, a hipótese sobre a barreira, a decisão de reduzir ou renegociar, a margem protegida e o próximo passo do experimento; inclua também um limite que impede transformar o sistema em cobrança permanente.",
+  "quiz": {
+    "question": "Qual escolha protege melhor a capacidade sem abandonar a organização?",
+    "options": [
+      "Planejar menos focos, reservar margem e definir quando renegociar compromissos.",
+      "Preencher todos os intervalos para compensar possíveis atrasos futuros.",
+      "Manter todas as prioridades abertas e decidir apenas no fim da semana.",
+      "Adicionar lembretes e categorias sempre que uma ação não for concluída."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa combina limite, margem e renegociação, representando a capacidade real sem abandonar compromissos. As outras aumentam lotação, adiam decisões ou acrescentam controle sem tratar a causa da fricção."
+  },
+  "references": [],
+  "course_id": "curso-04",
+  "course_title": "Organização Pessoal e Sistemas de Captura"
+}

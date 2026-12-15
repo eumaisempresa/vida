@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Projetar blocos de prática e critérios",
+  "outcome": "Um roteiro de prática deliberada com blocos pequenos, dificuldade ajustada, critérios de qualidade e registro de tentativas.",
+  "lesson": "Prática deliberada não é simplesmente repetir muitas vezes. É escolher uma parte específica da competência, tentar com atenção, observar o resultado e ajustar a próxima tentativa. Divida o desempenho em blocos que possam ser praticados em vinte minutos: identificar a ideia central, ordenar três pontos, executar uma transição, revisar um movimento ou resolver uma classe de problemas. Um bloco bom é pequeno o bastante para permitir repetição e significativo o bastante para produzir informação.\n\nCritérios tornam a qualidade discutível e não apenas intuitiva. Em uma fala curta, critérios podem ser estrutura compreensível, exemplo pertinente e encerramento no tempo combinado. Em uma habilidade manual, podem ser sequência, precisão e segurança do procedimento. Use de dois a quatro critérios, descrevendo sinais de insuficiente, adequado e próximo desafio quando possível. A dificuldade deve ser ajustada: se tudo sai sem atenção, aumente uma variável; se a pessoa trava sempre, reduza escopo, velocidade ou complexidade.\n\nO risco é transformar critérios em perfeccionismo ou em uma planilha que substitui a ação. Critério é instrumento de aprendizagem, não prova de valor pessoal. Faça um teste com três tentativas do mesmo bloco, alterando somente uma variável, e registre o que mudou. Se não conseguir explicar por que a terceira tentativa foi diferente da primeira, o bloco ou o critério está amplo demais. Também reconheça acessibilidade: adaptar ferramenta, tempo ou formato não diminui a validade da aprendizagem; pode ser justamente o que torna a prática possível.",
+  "activity": "Em 30 minutos, decomponha a competência em três a cinco blocos praticáveis. Escolha um bloco inicial, escreva de dois a quatro critérios observáveis e defina uma variação fácil e uma mais difícil. Faça três tentativas curtas, registrando o que mudou entre elas e o tempo usado. Artefato observável: roteiro de prática com sequência, critérios e log das três tentativas.",
+  "book_prompt": "No registro 3 do Book, transforme a competência em uma sequência de três a cinco blocos de prática deliberada. Para o primeiro bloco, defina a tarefa, dois a quatro critérios observáveis, o que contará como adequado, uma adaptação para menor dificuldade e uma progressão para maior desafio. Registre três tentativas com duração, condição, resultado e ajuste realizado; explique a decisão do próximo bloco e indique um critério que você ainda precisa calibrar com feedback.",
+  "quiz": {
+    "question": "Qual desenho representa melhor um bloco de prática deliberada?",
+    "options": [
+      "Repetir a competência inteira por uma hora, confiando na sensação de esforço.",
+      "Escolher uma parte específica, tentar, observar critérios e ajustar a próxima tentativa.",
+      "Assistir a várias aulas sobre o tema antes de realizar qualquer tentativa.",
+      "Comparar seu resultado com um modelo avançado e copiar todos os seus procedimentos."
+    ],
+    "answer_index": 1,
+    "explanation": "A terceira alternativa cria um ciclo de foco, tentativa, observação e ajuste em uma parte delimitada. Repetição ampla, consumo sem prática e cópia de um modelo não garantem que a pessoa saiba o que está treinando ou como adaptar a próxima tentativa."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

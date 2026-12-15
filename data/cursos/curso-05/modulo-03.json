@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Desenhar foco, pausas e transições possíveis",
+  "outcome": "Rascunho de uma semana com janelas de foco, pausas e transições ajustadas a energia, responsabilidades e acessibilidade.",
+  "lesson": "Priorizar janelas de foco não significa ocupar toda a agenda com concentração intensa. Significa escolher alguns intervalos protegidos para tarefas que se beneficiam de continuidade e deixar espaço explícito para pausas, cuidado, deslocamento, administração e imprevistos. Uma janela pode durar 20 minutos, ser compartilhada com outra pessoa ou incluir pausas planejadas. O critério é compatibilidade com a vida real, não um modelo universal de produtividade.\n\nComece pela necessidade da tarefa: escrever, conversar, decidir, criar, ler, responder ou recuperar energia pedem condições diferentes. Combine a janela com um sinal de entrada e um sinal de saída. Por exemplo, preparar água e fechar uma aba antes de 25 minutos de leitura; ao terminar, anotar o próximo passo e levantar. Para quem tem dor, fadiga, cuidado ou acesso instável, microblocos e pausas mais frequentes podem ser mais viáveis. Pausa não é prêmio por desempenho; é parte do desenho. Evite prescrever durações rígidas ou interpretar dificuldade como falta de vontade.\n\nTeste uma única janela em um dia já existente, sem reorganizar a semana inteira. Antes, escreva a tarefa mínima e o critério de encerramento. Depois, registre se a janela foi possível, o que ajudou, o que impediu e como você se sentiu ao concluir. Se não funcionou, mude uma variável: horário, local, duração, apoio ou escopo. Uma experiência que falha informa o desenho. Caso o planejamento comece a produzir culpa, substitua metas de quantidade por perguntas de condição: o que tornou possível começar e o que permite parar com segurança? Planejar também inclui deixar margem para o que não pode ser previsto.",
+  "activity": "Em 30 minutos, examine os próximos cinco dias e escolha duas tarefas que precisam de continuidade. Para cada uma, defina uma janela realista, pausa, sinal de entrada, critério de saída, alternativa caso surja uma demanda e forma de encerramento. Inclua ao menos um bloco de recuperação ou cuidado que não dependa de concluir trabalho. Artefato observável: quadro semanal com duas janelas testáveis e seus planos de contingência.",
+  "book_prompt": "No registro 3 do Book, transforme os achados de atenção em duas janelas de foco e pausa para uma semana real. Para cada janela, explique a necessidade atendida, duração flexível, sinal de entrada, critério de saída, acessibilidade ou apoio requerido e alternativa diante de interrupção; finalize com a decisão de quando revisar o teste.",
+  "quiz": {
+    "question": "O que caracteriza uma janela de foco e pausa compatível com necessidades reais?",
+    "options": [
+      "Uma duração fixa aplicada igualmente, para tornar a rotina comparável.",
+      "Um bloco sem qualquer pausa, porque pausas reduzem a continuidade da tarefa.",
+      "Uma janela vinculada à tarefa, com entrada, saída, pausa e alternativa ajustáveis.",
+      "Uma meta de ocupar todos os horários livres para aumentar o aproveitamento do dia."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira opção conecta a janela à tarefa e inclui limites ajustáveis, pausas e contingência. As demais confundem compatibilidade com rigidez, ausência de descanso ou ocupação total do tempo."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

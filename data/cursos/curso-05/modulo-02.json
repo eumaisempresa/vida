@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Reconhecer ciclos de atenção e interrupção",
+  "outcome": "Mapa de ciclos de atenção, transições e interrupções, incluindo o custo percebido de retomar diferentes tipos de tarefa.",
+  "lesson": "Atenção não é um reservatório constante. Ela oscila com o tipo de tarefa, o ambiente, o sono, a fome, o estresse, o interesse, a acessibilidade e as demandas de outras pessoas. Neste curso, “ciclo” significa uma sequência observável: entrar em uma tarefa, permanecer nela, mudar de contexto, tentar retomar e encerrar ou abandonar. Não é diagnóstico de capacidade nem explicação clínica. O mesmo alerta pode ser irrelevante em um momento e exigir uma mudança completa em outro.\n\nInterrupção também não significa apenas notificação. Pode ser uma pergunta presencial, uma lembrança interna, uma aba aberta, uma transição de transporte ou a necessidade de adaptar uma ferramenta. Registre o evento e o retorno: o que interrompeu, qual tarefa foi deixada, quanto tempo aproximado levou para reencontrar o ponto e que apoio ajudou. Um exemplo: ao escrever um relatório, uma mensagem não urgente levou a abrir o aplicativo, depois uma busca, e o retorno ocorreu apenas quando a pergunta original foi relida. Isso mostra uma cadeia, não uma culpa.\n\nFaça um teste de baixa exigência. Durante um bloco de 40 minutos, use uma marca simples sempre que mudar de contexto e outra quando conseguir retomar. No fim, descreva o padrão em linguagem provisória: “parece que…” ou “nesta amostra…”. Se marcar tudo for invasivo ou impraticável, faça uma reconstrução breve depois. A finalidade é descobrir onde uma mudança ambiental pode ajudar, não provar uma teoria sobre sua mente. Ao notar sofrimento intenso ou prejuízo persistente, o curso não diagnostica nem substitui avaliação profissional; procure um serviço de saúde ou apoio adequado à sua situação.",
+  "activity": "Em 25–35 minutos, observe um bloco real de trabalho, estudo ou cuidado. Marque cada mudança de contexto, registre o gatilho, a tarefa deixada, a forma de retorno e o esforço percebido para retomar. Depois agrupe os eventos em três tipos, como alerta, demanda humana e transição. Artefato observável: um mapa de pelo menos cinco eventos com um padrão provisório e uma pergunta que ainda precisa de teste.",
+  "book_prompt": "No registro 2 do Book, descreva um ciclo de atenção observado em um bloco real: tarefa de entrada, mudanças de contexto, interrupções, modo de retomada e esforço percebido. Separe fato de hipótese, indique qual padrão parece repetido nesta amostra e registre uma decisão ambiental pequena para testar, com limite e data de revisão.",
+  "quiz": {
+    "question": "Qual leitura de uma interrupção é mais cuidadosa e útil para o próximo teste?",
+    "options": [
+      "Toda interrupção prova falta de disciplina e deve ser eliminada imediatamente.",
+      "A interrupção é um evento contextual; vale registrar gatilho, retomada e hipótese provisória.",
+      "Só alertas digitais contam, pois demandas presenciais não alteram ciclos de atenção.",
+      "O tempo de retorno explica sozinho a causa e permite generalizar para todos os dias."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda opção trata interrupção como evento situado e observa também a retomada, sem culpa nem generalização. As outras reduzem o fenômeno a caráter, tecnologia ou uma única medida."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

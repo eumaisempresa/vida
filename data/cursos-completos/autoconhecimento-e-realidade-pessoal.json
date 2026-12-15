@@ -1,0 +1,160 @@
+{
+  "course_id": "curso-01",
+  "slug": "autoconhecimento-e-realidade-pessoal",
+  "title": "Autoconhecimento e Realidade Pessoal",
+  "summary": "Um percurso prático para observar papéis, energia, padrões, recursos, limites e necessidades na vida cotidiana sem transformar impressões em diagnósticos. Ao longo de sete sessões, você reúne evidências e constrói um retrato pessoal revisável, útil para decisões pequenas e conversas mais claras.",
+  "objective": "Ao final, produzir um retrato pessoal revisável de 2 a 4 páginas, baseado em pelo menos sete registros datados, que distinga fatos de interpretações, conecte padrões a contextos, explicite recursos, limites e necessidades comunicáveis e defina um próximo experimento e um critério de revisão.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Papéis em cena: onde e com quem eu funciono",
+      "outcome": "Inventário datado de papéis, contextos, responsabilidades e expectativas observáveis, distinguindo descrição de interpretação.",
+      "lesson": "Autoconhecimento começa menos com uma definição sobre quem você é e mais com uma descrição de onde, com quem e fazendo o quê você aparece no cotidiano. Um papel é uma posição prática em uma situação: pessoa que cuida de alguém, colega que organiza uma entrega, estudante, vizinha, amiga ou responsável por uma tarefa doméstica. O mesmo indivíduo pode exercer vários papéis no mesmo dia, com expectativas e margens de decisão diferentes. Nomear esses contextos evita conclusões globais como “sou desorganizado” quando a observação real é “tenho dificuldade para iniciar tarefas sem prazo externo”.\n\nFaça a distinção entre fato, leitura e pergunta. “Na terça, confirmei três compromissos e anotei dois” é um registro verificável; “sou confiável” é uma interpretação mais ampla; “o que facilitou essas confirmações?” é uma pergunta investigável. Também vale registrar o que não está sob seu controle, como demandas de terceiros, regras de um serviço ou disponibilidade de tempo. O inventário não é uma lista de identidades fixas nem uma avaliação moral. Ele é um mapa provisório das situações que compõem sua realidade pessoal.\n\nUm risco é confundir quantidade de tarefas com importância do papel, ou usar o mapa para se cobrar coerência total. Para testar a utilidade do inventário, escolha um papel descrito e compare duas ocasiões recentes: observe o que mudou no contexto, na expectativa e no resultado. Se a descrição não permite essa comparação, torne-a mais concreta, incluindo data, pessoas envolvidas, ação e consequência observável. Evite usar o exercício para rotular personalidade; use-o para abrir perguntas sobre condições e escolhas.",
+      "activity": "Em 30 minutos, liste de seis a oito papéis ou contextos presentes na sua semana. Para cada um, registre uma situação recente com data, expectativa percebida, ação realizada, decisão sob seu controle e fator externo relevante. Marque cada frase como fato, interpretação ou pergunta. Produto observável: uma tabela datada com ao menos seis linhas e duas perguntas que merecem observação posterior.",
+      "book_prompt": "No registro 1 do seu Book, documente seis a oito papéis ou contextos reais da última semana, cada um com data, pessoas envolvidas, expectativa percebida, ação realizada, decisão sob seu controle e condição externa relevante. Separe explicitamente fatos de interpretações e acrescente duas perguntas que ainda não podem ser respondidas. Feche escolhendo um papel para observar novamente, explicando o contexto, a decisão que você tomará e o próximo passo concreto antes da revisão.",
+      "quiz": {
+        "question": "Qual anotação descreve melhor um papel sem transformá-lo em rótulo pessoal?",
+        "options": [
+          "Na terça, coordenei a reunião e enviei a ata até o fim do dia.",
+          "Sou naturalmente responsável quando as pessoas dependem de mim.",
+          "Tenho perfil de liderança em praticamente todos os ambientes.",
+          "Minha dificuldade de organização explica meus atrasos recentes."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira opção registra contexto, ação e momento, permitindo verificar o que ocorreu. As demais ampliam uma situação para uma característica geral ou apresentam uma explicação ainda não testada; podem virar hipóteses, mas não são observações suficientes por si só."
+      },
+      "references": []
+    },
+    {
+      "number": 2,
+      "title": "Energia e atenção observadas, não imaginadas",
+      "outcome": "Mapa de uma semana de energia, atenção, pausas e condições do ambiente, com hipóteses modestas sobre variações.",
+      "lesson": "Energia e atenção não são apenas traços internos; elas aparecem na relação entre corpo, tarefa, ambiente, horário e condições concretas. Em vez de perguntar “qual é meu nível de energia?”, registre o que foi possível fazer e em quais circunstâncias. Por exemplo: às 9h, após café e uma noite curta, você leu quatro páginas sem interrupção; às 15h, alternou entre mensagens e uma tarefa por quarenta minutos. O registro não prova uma causa, mas oferece material para investigar combinações.\n\nUse uma escala simples e estável, como atenção percebida de 1 a 5, junto de evidências comportamentais: tempo aproximado em uma tarefa, interrupções, pausas, conclusão ou abandono. Inclua condições observáveis, como ruído, deslocamento, alimentação, conversa, urgência e uso de telas, sem transformar qualquer variação em explicação médica. O objetivo é encontrar condições que parecem favorecer ou dificultar uma atividade específica, não classificar seu valor ou capacidade global.\n\nHá dois riscos comuns: monitorar-se de modo compulsivo e tratar uma escala subjetiva como medida científica. Limite o acompanhamento a três momentos por dia durante poucos dias e preserve o direito de não registrar. Depois, teste uma mudança pequena, como reduzir notificações por vinte minutos ou fazer a tarefa em outro horário, comparando a experiência sem prometer causalidade. Se surgir sofrimento intenso, alteração persistente ou preocupação de saúde, este curso não substitui avaliação profissional; o exercício deve permanecer descritivo e opcional.\n\nPara manter o mapa leve, use-o como amostra e não como obrigação diária. A comparação entre poucos registros já pode mostrar uma condição promissora, desde que você mantenha a mesma definição de atenção e anote o que mudou no entorno.",
+      "activity": "Durante três dias, reserve 25 a 35 minutos ao final de cada dia para preencher um mapa com horário, tarefa, atenção percebida de 1 a 5, evidência observada, interrupções, pausa e condições do ambiente. No quarto momento, compare duas situações parecidas e formule uma hipótese cautelosa. Produto observável: mapa com pelo menos seis registros e um pequeno teste reversível para a próxima semana.",
+      "book_prompt": "No registro 2 do seu Book, reúna pelo menos seis observações de três dias sobre tarefa, horário, atenção percebida, evidência comportamental, interrupções, pausas e condições do ambiente. Compare duas situações semelhantes sem afirmar causa definitiva; escreva uma hipótese, a decisão pequena que ela informa e um próximo passo reversível, com data e critério simples para revisar se a hipótese continua útil.",
+      "quiz": {
+        "question": "Qual registro apoia melhor uma hipótese cuidadosa sobre atenção?",
+        "options": [
+          "À tarde nunca consigo me concentrar porque meu cérebro funciona pior.",
+          "Em duas tardes, tive quatro interrupções e concluí menos da tarefa prevista.",
+          "Minha atenção é alta pela manhã, então devo trabalhar sempre cedo.",
+          "Quando falho em uma tarefa, isso mostra que não tenho disciplina."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa combina situações observadas, interrupções e uma consequência delimitada, permitindo uma hipótese sem generalizar. As outras transformam poucos dados em explicação ampla, regra fixa ou julgamento moral; podem ser perguntas, não conclusões."
+      },
+      "references": []
+    },
+    {
+      "number": 3,
+      "title": "Gatilhos cotidianos e padrões sem rótulos",
+      "outcome": "Registro antecedente–resposta–consequência de situações repetidas, com padrões descritos em linguagem não clínica e testes de baixo risco.",
+      "lesson": "Um padrão cotidiano é uma sequência que se repete em determinadas condições: algo acontece, você responde de um modo e surge uma consequência. Chamar isso de “gatilho” pode ser útil quando significa um antecedente observável, como receber uma cobrança, abrir muitas abas ou perceber uma mudança de plano. Não é necessário atribuir uma causa profunda nem usar rótulos clínicos. A pergunta prática é: o que ocorreu antes, o que fiz ou deixei de fazer e o que aconteceu depois?\n\nRegistre a sequência em três partes. No antecedente, inclua situação, horário, pessoas e informação disponível. Na resposta, descreva ação, fala, pausa, adiamento ou busca de ajuda. Na consequência, anote alívio, atraso, conflito, clareza ou outra mudança observável. “Fiquei ansioso” pode aparecer como relato subjetivo, mas acrescente sinais e ações sem tratá-lo como diagnóstico. Um único episódio não confirma padrão; várias ocorrências semelhantes em contextos comparáveis tornam uma hipótese mais interessante.\n\nO risco é usar o mapa para culpar-se ou culpar outra pessoa, especialmente quando há relações de poder, ameaça ou insegurança. Priorize segurança e não faça testes que aumentem exposição a dano; este curso não oferece aconselhamento clínico. Para testar um padrão comum e de baixo risco, mude apenas uma condição, como escrever a próxima ação antes de abrir mensagens, e observe o resultado em duas ocasiões. Se o tema envolver sofrimento importante, violência ou risco, interrompa o experimento e procure apoio profissional ou canal público adequado.\n\nUma boa descrição também permite reconhecer exceções: registre quando a sequência não ocorreu e o que estava diferente. A exceção não invalida o padrão; ela ajuda a delimitar em quais condições ele aparece e evita explicações totais.",
+      "activity": "Em 30 minutos, escolha duas situações cotidianas repetidas e preencha, para cada uma, antecedente, resposta e consequência, com data e evidência. Compare as sequências e escreva uma hipótese em linguagem descritiva, sem rótulo clínico. Produto observável: duas fichas completas e um teste pequeno que não aumente exposição a conflito ou risco.",
+      "book_prompt": "No registro 3 do seu Book, descreva duas ocorrências de um possível padrão usando antecedente, resposta e consequência, sempre com data, contexto e evidência observável. Separe o relato subjetivo da interpretação, evite rótulos clínicos e indique o que ainda não sabe. Termine com a decisão de testar uma única mudança de baixo risco, o próximo passo, a condição de interrupção e a data de revisão.",
+      "quiz": {
+        "question": "Qual formulação descreve um padrão cotidiano de modo mais investigável?",
+        "options": [
+          "Evito conversas difíceis porque tenho um bloqueio emocional.",
+          "Sou uma pessoa que sempre reage mal a cobranças.",
+          "Quando recebo pedidos vagos, adio a resposta e ganho tempo no curto prazo.",
+          "Meu comportamento mostra um traço de ansiedade que precisa ser corrigido."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira opção liga uma condição observável, uma resposta e uma consequência delimitada, sem diagnóstico ou identidade fixa. As demais usam explicações amplas ou rótulos que exigiriam investigação diferente e não descrevem a sequência concreta."
+      },
+      "references": []
+    },
+    {
+      "number": 4,
+      "title": "Forças e recursos demonstrados",
+      "outcome": "Inventário de forças e recursos sustentado por episódios concretos, condições de uso e limites de transferência.",
+      "lesson": "Uma força pessoal, neste curso, não é um elogio abstrato nem uma etiqueta permanente. É uma capacidade demonstrada em uma situação concreta, com recursos que ajudaram a produzir determinado resultado. Se você conseguiu conduzir uma conversa difícil, a evidência pode incluir preparação, perguntas feitas, tempo reservado e acordo registrado. O recurso pode ser uma pessoa, ferramenta, conhecimento, ambiente, rotina ou qualidade de atenção. Descrever a combinação é mais útil do que concluir “sou bom em comunicação”.\n\nUse a estrutura situação–ação–resultado–recurso. A situação delimita o contexto; a ação mostra o que você fez; o resultado registra o que mudou, sem atribuir todo o efeito a si; o recurso identifica o apoio utilizado. Inclua também o limite: em que condições a mesma capacidade talvez não se transfira? Uma habilidade de planejamento demonstrada em uma tarefa curta não prova que um sistema funciona para toda a vida. Reconhecer dependências torna a leitura mais honesta e protege contra a pressão de performar sempre.\n\nO risco aqui é transformar forças em obrigação: “se já consegui uma vez, devo conseguir sempre”. Outro é apagar ajuda recebida para parecer autossuficiente. Para testar a utilidade do inventário, escolha uma força evidenciada e aplique apenas um componente dela em uma situação parecida, anotando condições e resultado. O objetivo é aprender onde o recurso funciona, não criar uma nota ou ranking de valor pessoal. Se o resultado variar, isso acrescenta informação sobre contexto, não prova de fracasso.\n\nTambém vale registrar resultados que dependiam de colaboração, acaso ou estrutura disponível. A força não precisa ser individual nem constante para ser útil; saber pedir, combinar e aproveitar apoio pode ser parte importante do recurso demonstrado.",
+      "activity": "Em 30 minutos, selecione três episódios recentes em que algo avançou. Para cada um, registre situação, ação, resultado observável, recurso usado, apoio recebido e limite de transferência. Identifique a evidência concreta, não apenas adjetivos. Produto observável: inventário de três forças contextualizadas e um componente a testar em situação semelhante.",
+      "book_prompt": "No registro 4 do seu Book, documente três episódios em que você contribuiu para um resultado, usando situação, ação, resultado, recurso, apoio recebido e limite de transferência. Cite evidências concretas e reconheça fatores externos. Escolha um recurso para reutilizar em contexto semelhante, descreva a decisão e o próximo passo datado, e defina qual observação indicará que ele foi útil sem prometer repetição automática.",
+      "quiz": {
+        "question": "Qual registro sustenta uma força sem transformá-la em característica permanente?",
+        "options": [
+          "Em uma reunião de terça, preparei perguntas, ouvi duas posições e registrei um acordo.",
+          "Sou excelente em conversas porque tenho facilidade natural com pessoas.",
+          "Minha principal força é liderar, mesmo quando não há resultado observável.",
+          "Consigo resolver qualquer conflito quando decido usar minha competência."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta opção apresenta situação, ações específicas e um resultado verificável, permitindo reconhecer uma capacidade contextual. As outras fazem afirmações gerais, apelam a uma característica natural ou prometem alcance ilimitado sem evidência suficiente."
+      },
+      "references": []
+    },
+    {
+      "number": 5,
+      "title": "Limites e necessidades que cabem em conversa",
+      "outcome": "Mapa de limites observados e necessidades formuladas de modo comunicável, com pedidos, alternativas e condições de revisão.",
+      "lesson": "Limite é uma condição que você reconhece e comunica para orientar sua participação; não é uma tentativa de controlar todos os comportamentos alheios. Necessidade é aquilo que precisa estar presente para que uma atividade seja sustentável ou possível naquele contexto, como tempo de preparação, informação suficiente, descanso, privacidade, previsibilidade ou apoio. Falar desses elementos com base em situações concretas reduz acusações globais. “Preciso receber a pauta antes para conseguir contribuir” é diferente de “ninguém respeita meu tempo”.\n\nUma formulação prática reúne situação, impacto observado, limite, pedido e alternativa. Descreva o fato sem exagero, diga o efeito em sua ação, indique o que você consegue ou não consegue fazer, faça um pedido específico e proponha alternativa quando houver. O pedido não garante concordância; ele torna a negociação mais clara. Registre também a consequência sob seu controle, como adiar, reduzir escopo, buscar apoio ou sair da tarefa, sem ameaças. Limites variam por relação, risco e poder, e podem exigir planejamento adicional.\n\nNão use esta atividade para confrontar alguém em situação insegura nem para prescrever uma resposta universal. Teste a formulação em uma conversa de baixo risco ou por mensagem, observando se a outra pessoa entendeu o pedido e se você conseguiu cumprir a consequência anunciada. Se houver coerção, violência ou medo, priorize segurança e busque orientação profissional e canais oficiais; autoconhecimento não substitui proteção. O resultado esperado é clareza sobre sua participação, não controle sobre o desfecho.\n\nUm limite comunicável também pode ser temporário e renegociado quando as condições mudam. Dizer o que você pode oferecer agora, em vez de prometer disponibilidade indefinida, torna a decisão mais transparente para todos os envolvidos.",
+      "activity": "Em 30 minutos, escolha uma situação recorrente de baixo risco e escreva duas versões: a formulação global que costuma surgir e uma versão com fato, impacto, limite, pedido e alternativa. Simule a fala em voz baixa e revise se a consequência está sob seu controle. Produto observável: roteiro de conversa de até dez linhas e critério para avaliar se o pedido foi compreendido.",
+      "book_prompt": "No registro 5 do seu Book, escolha uma situação real em que um limite ou necessidade ficou pouco claro. Registre contexto, fato observável, impacto na sua ação, limite que você consegue sustentar, necessidade, pedido específico, alternativa e consequência sob seu controle. Indique se a conversa é de baixo risco; então defina a decisão, o próximo passo e um critério de revisão baseado no que foi compreendido, não apenas no que você gostaria que acontecesse.",
+      "quiz": {
+        "question": "Qual formulação comunica melhor um limite e uma necessidade?",
+        "options": [
+          "Sem a pauta na véspera, não preparo minha contribuição; peço que a enviem antes.",
+          "Você sempre ignora meu tempo e deveria entender isso sem eu explicar.",
+          "Eu fico sobrecarregado, então nenhuma tarefa extra pode ser discutida comigo.",
+          "Se a situação continuar, vou decidir sozinho como todos devem trabalhar."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira alternativa descreve situação e impacto, explicita uma necessidade e faz um pedido específico, sem afirmar controle sobre a outra pessoa. As demais usam generalizações, exigências amplas ou ameaça, dificultando uma negociação concreta e segura."
+      },
+      "references": []
+    },
+    {
+      "number": 6,
+      "title": "Feedback e perspectivas que ampliam o retrato",
+      "outcome": "Síntese de feedbacks solicitados e perspectivas complementares, separando observações de interpretações e definindo como usá-las.",
+      "lesson": "Uma perspectiva externa pode revelar efeitos que você não percebe, mas não é um veredito sobre sua identidade. Feedback útil é situado: descreve uma situação, comportamento ou resultado e seu impacto, em vez de resumir a pessoa em um adjetivo. Para pedir um retorno, escolha alguém que tenha observado a situação e faça uma pergunta delimitada, como “em que momento minha comunicação facilitou ou dificultou a decisão?”. Explique que você busca exemplos, não uma avaliação total.\n\nCompare seu registro com a perspectiva recebida. Marque convergências, divergências e informações novas. Uma divergência não precisa ser resolvida imediatamente: pode indicar que pessoas ocupam posições diferentes, possuem informações distintas ou foram afetadas de modos diferentes. Considere também o contexto e a qualidade da observação; um comentário isolado não pesa igual a vários exemplos independentes, mas quantidade não transforma opinião em verdade automática. Preserve a privacidade e compartilhe apenas o necessário.\n\nO risco é pedir feedback a alguém com conflito de interesse, usar uma fala para se atacar ou tentar obter validação. Outro risco é coletar dados pessoais de terceiros sem consentimento. Teste em uma conversa curta e voluntária, oferecendo a possibilidade de não responder. Depois, escolha uma observação para verificar por conta própria e um ajuste pequeno para experimentar. Se a conversa envolver assédio, ameaça ou assimetria de poder, não a trate como simples exercício de comunicação; procure suporte adequado e priorize segurança.\n\nPeça autorização antes de registrar ou compartilhar falas identificáveis e prefira uma síntese mínima. O objetivo é ampliar sua percepção, não transformar a pessoa consultada em fonte permanente de aprovação nem expor sua experiência a uma audiência desnecessária.",
+      "activity": "Em 30 minutos, formule uma pergunta de feedback sobre uma situação específica e convide uma pessoa apropriada, sem pressioná-la. Registre o contexto, exemplos citados, convergências, divergências e o que permanece incerto. Produto observável: síntese de uma página, sem dados desnecessários de terceiros, com um ajuste pequeno e uma observação independente para verificá-lo.",
+      "book_prompt": "No registro 6 do seu Book, reúna uma perspectiva complementar sobre uma situação específica, com pergunta delimitada e participação voluntária. Registre contexto e exemplos, separando fala, fato observado e sua interpretação; destaque uma convergência, uma divergência e uma lacuna. Defina a decisão de testar um ajuste pequeno, o próximo passo, como proteger a privacidade envolvida e qual evidência fará você revisar a hipótese.",
+      "quiz": {
+        "question": "Como aproveitar uma divergência entre seu relato e um feedback?",
+        "options": [
+          "Escolher imediatamente a versão mais crítica para evitar qualquer autoengano.",
+          "Registrar contexto, exemplos e posições diferentes antes de testar uma hipótese.",
+          "Descartar o feedback porque apenas você conhece sua experiência interna.",
+          "Pedir a mesma opinião até obter uma resposta unânime entre os participantes."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa preserva a divergência como informação contextual e propõe investigar antes de concluir. A primeira e a terceira transformam uma fonte em autoridade automática; a última confunde unanimidade com evidência e pode pressionar participantes."
+      },
+      "references": []
+    },
+    {
+      "number": 7,
+      "title": "Um retrato pessoal revisável",
+      "outcome": "Síntese integrada dos seis registros anteriores, com hipóteses delimitadas, recursos, limites, decisões e critério explícito de revisão.",
+      "lesson": "Um retrato pessoal revisável é uma síntese de observações, não uma sentença sobre quem você é. Ele reúne papéis e contextos, condições de energia e atenção, sequências recorrentes, forças demonstradas, limites, necessidades e perspectivas complementares. A integração procura relações específicas: “quando exerço este papel, em tal condição, noto este padrão; um recurso que ajudou foi este; preciso deste limite; vou testar este próximo passo”. Quanto mais concreta a frase, mais fácil será atualizá-la.\n\nOrganize o retrato em quatro camadas: fatos e exemplos; hipóteses sobre relações; recursos e condições que favorecem seu funcionamento; decisões e perguntas abertas. Indique o período coberto e o que ficou fora. Não force coerência entre registros: diferenças podem apontar para contextos distintos. Inclua uma seção “o que faria mudar de ideia”, com nova evidência, alteração de contexto ou feedback relevante. Essa cláusula impede que a narrativa se torne uma identidade fechada.\n\nO risco final é transformar a síntese em instrumento de vigilância ou usar o documento para justificar decisões que afetam outras pessoas sem conversa. Revise em um intervalo combinado, por exemplo, após duas semanas ou três situações comparáveis, e altere apenas o que novas evidências sustentarem. O retrato não é diagnóstico, teste psicológico, prescrição clínica ou método universal de produtividade. Seu valor está em apoiar uma decisão pequena e consciente, mantendo espaço para incerteza, ajuda profissional quando necessária e revisão contínua.\n\nA síntese pode conter frases como “até aqui” e “neste contexto”. Esses qualificadores não enfraquecem o retrato; mostram que ele respeita o alcance das evidências e pode acompanhar mudanças reais na rotina, nos vínculos e nas condições disponíveis.",
+      "activity": "Em 35 minutos, reúna os seis Book entries anteriores e escreva uma síntese em quatro blocos: fatos, hipóteses, recursos/limites e próxima decisão. Conecte cada hipótese a pelo menos dois registros, marque lacunas e escreva o que faria você revisá-la. Produto observável: uma página de retrato pessoal com data, período de observação e critério de revisão.",
+      "book_prompt": "No registro 7 do seu Book, integre os seis registros anteriores em um retrato pessoal datado: reúna fatos e exemplos, hipóteses delimitadas, condições de energia e atenção, padrões descritos sem rótulos, recursos demonstrados, limites, necessidades e perspectivas complementares. Para cada hipótese, indique evidências, lacunas e o que faria você mudar de ideia. Feche com uma decisão aplicável, próximo passo, contexto de teste e data ou critério de revisão.",
+      "quiz": {
+        "question": "O que torna um retrato pessoal realmente revisável?",
+        "options": [
+          "Uma descrição definitiva que reúna todos os traços mais marcantes da pessoa.",
+          "Uma síntese baseada em fatos, hipóteses delimitadas, lacunas e critérios de mudança.",
+          "Um resultado de teste que classifique capacidades e indique a rotina ideal.",
+          "Uma narrativa positiva que elimine contradições e mantenha a motivação."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa mantém separadas observações e hipóteses, explicita o que falta saber e define que evidência pode alterar a síntese. As demais fecham a identidade, dependem de classificação ou eliminam diferenças importantes em favor de uma narrativa única."
+      },
+      "references": []
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: retrato pessoal aplicado e revisável",
+    "challenge": "Use os sete Book entries para produzir um retrato pessoal integrado e aplicável à sua realidade. Conecte papéis, energia e atenção, padrões cotidianos, forças, limites, necessidades e perspectivas complementares; diferencie fatos de hipóteses, reconheça lacunas e escolha uma decisão pequena para testar em contexto real. A entrega deve preservar a possibilidade de revisão e não pode se apresentar como diagnóstico, teste psicológico ou aconselhamento clínico.",
+    "deliverable": "Entregue no portal um retrato pessoal datado de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres, integrando os sete registros: (1) papéis e contextos; (2) mapa de energia e atenção; (3) dois padrões em sequência antecedente–resposta–consequência; (4) forças e recursos com evidências; (5) limites, necessidades e pedido comunicável; (6) feedback ou perspectiva complementar; e (7) síntese final. Inclua contexto e período observado, pelo menos quatro fatos concretos, hipóteses explicitamente marcadas, lacunas, privacidade considerada, uma decisão aplicável, próximo passo, critério de revisão e o que faria você mudar de ideia. Escreva uma justificativa separada de no mínimo 80 caracteres explicando por que o próximo passo é proporcional às evidências e aos limites encontrados.",
+    "rubric": [
+      "Evidência e distinção: integra os sete registros com datas ou contextos, separa fatos de interpretações e hipóteses e explicita lacunas sem usar diagnóstico ou rótulo clínico.",
+      "Aplicabilidade e cuidado: transforma recursos, limites e necessidades em uma decisão e um próximo passo realistas, comunicáveis e proporcionais às condições observadas.",
+      "Revisabilidade: define critério e momento de revisão, reconhece perspectivas complementares e informa quais novas evidências poderiam alterar o retrato ou a decisão."
+    ]
+  }
+}

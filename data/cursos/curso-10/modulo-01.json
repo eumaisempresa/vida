@@ -1,0 +1,22 @@
+{
+  "number": 1,
+  "title": "Nomear a transição e proteger o que permanece",
+  "outcome": "Mapa datado da transição atual, com mudanças observáveis, continuidades importantes, perdas percebidas e perguntas em aberto.",
+  "lesson": "Uma transição não é apenas um evento; é o período em que uma forma conhecida de organizar a vida deixa de funcionar completamente e outra ainda está se formando. Pode envolver mudança de trabalho, moradia, estudo, cuidado, relacionamento, horários ou uma combinação dessas coisas. Nomear a transição com precisão reduz a sensação de que “tudo mudou” e permite separar o que aconteceu, o que está sendo antecipado e o que ainda não se sabe. Em vez de escrever “minha vida está fora do lugar”, experimente “nos próximos dois meses, meu horário de saída muda e terei menos tempo para preparar o jantar”.\n\nToda transição contém continuidade. Pessoas importantes, valores cotidianos, necessidades corporais, responsabilidades e pequenos rituais podem permanecer, ainda que precisem de outra forma. Preservar não significa congelar a rotina nem negar perdas; significa escolher conscientemente o que merece ser carregado. Uma pessoa que passa a estudar à noite talvez não consiga manter o mesmo jantar, mas pode preservar uma refeição compartilhada em três dias da semana. O risco é tentar sustentar tudo ou descartar tudo. O mapa deve admitir ambivalência: algo pode ser desejado e cansativo ao mesmo tempo.\n\nFaça um teste curto: descreva uma mudança usando data, contexto e impacto, depois liste três elementos que você quer manter. Peça a si mesmo uma evidência observável para cada afirmação. Se “preciso de mais tempo” aparecer, converta em uma pergunta: quanto tempo, em quais dias e para qual atividade? Esse primeiro mapa não é diagnóstico nem promessa; é uma fotografia provisória que será revista conforme você observar a transição na prática.",
+  "activity": "Em 30 minutos, escolha uma transição real dos próximos meses e escreva a data ou período em que ela acontece. Divida uma folha em quatro áreas: o que mudou, o que ainda não mudou, o que quero preservar e o que preciso descobrir. Preencha cada área com fatos ou exemplos concretos, marcando hipóteses com um ponto de interrogação. Feche com uma frase que delimite o escopo do curso. Artefato observável: mapa datado com pelo menos cinco itens, três continuidades e duas perguntas abertas.",
+  "book_prompt": "No registro 1 do Book, descreva uma transição pessoal concreta com período, contexto e pessoas ou rotinas afetadas; separe fatos observados, hipóteses e perguntas ainda sem resposta. Liste pelo menos três âncoras, relações ou práticas que você deseja preservar, explique por que cada uma importa no cotidiano e registre a primeira decisão provisória que precisa ser tomada no próximo passo.",
+  "quiz": {
+    "question": "Qual descrição transforma melhor uma sensação ampla de mudança em um ponto de partida trabalhável?",
+    "options": [
+      "Minha vida inteira mudou e preciso reorganizar tudo imediatamente.",
+      "Meu horário de saída muda por dois meses, reduzindo o tempo de jantar.",
+      "A transição será tranquila porque mudanças costumam se acomodar sozinhas.",
+      "O principal é escolher uma rotina perfeita antes de começar a mudança."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa delimita período, mudança observável e impacto cotidiano, criando um objeto que pode ser acompanhado. A primeira amplia o problema sem evidência; a terceira terceiriza a adaptação; e a quarta tenta resolver a incerteza com perfeição antes de observar o contexto."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

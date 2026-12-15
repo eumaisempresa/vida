@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Aprender com tentativa e feedback",
+  "outcome": "Um ciclo de feedback que transforma erros e retornos em ajustes específicos, preservando autonomia, respeito e registro de decisões.",
+  "lesson": "Feedback é informação sobre uma tentativa em relação a um objetivo ou critério; não é um veredito sobre a pessoa. Um retorno útil descreve o que foi observado, o efeito percebido e uma possibilidade de ajuste. Em vez de “ficou confuso”, alguém pode dizer: “a ideia principal apareceu só no segundo minuto; experimente anunciá-la na abertura e retomar no final”. A pessoa que aprende continua responsável por decidir o que testar, porque um feedback pode ser parcial, contraditório ou inadequado ao contexto.\n\nProcure feedback no momento e no formato certos. Uma pergunta específica, como “qual parte você conseguiu repetir e onde perdeu clareza?”, produz mais informação que “o que achou?”. Combine escuta com autoavaliação antes de receber o retorno; assim você compara percepção e evidência. Se a atividade envolve outras pessoas, peça consentimento e evite expor informações desnecessárias. Em relações de poder, assédio, humilhação ou risco, não trate o retorno como exigência pedagógica; priorize segurança e canais adequados. Este curso não diagnostica emoções nem substitui apoio profissional.\n\nO risco é buscar opiniões demais e mudar de direção a cada comentário. Escolha uma ou duas perguntas, agrupe padrões e teste uma mudança por vez. Uma microexperiência pode ser repetir o mesmo bloco com a abertura reorganizada. Compare a tentativa com o critério original e registre se o retorno foi confirmado, enfraquecido ou inconclusivo. Errar aqui significa produzir informação; persistir sem observar ou abandonar ao primeiro desconforto são problemas diferentes.",
+  "activity": "Em 25–35 minutos, faça uma nova tentativa do bloco escolhido e obtenha um feedback específico de uma fonte adequada, ou use auto-observação estruturada se não houver outra pessoa. Antes do retorno, registre sua previsão; depois, separe observação, interpretação e sugestão. Escolha um único ajuste, repita uma parte e compare. Artefato observável: ficha de feedback com tentativa inicial, retorno, decisão e resultado da repetição.",
+  "book_prompt": "No registro 4 do Book, compare uma tentativa com uma segunda tentativa após feedback. Descreva o objetivo e os critérios, registre sua previsão antes do retorno, a observação recebida (ou o método de auto-observação), o que você interpretou, o ajuste escolhido e o resultado. Explique por que aceitou, adaptou ou descartou parte do feedback, considerando contexto e limites, e termine com a próxima pergunta que sua prática precisa responder.",
+  "quiz": {
+    "question": "Qual resposta usa feedback de modo mais construtivo?",
+    "options": [
+      "Aceitar toda sugestão imediatamente para evitar repetir o mesmo erro.",
+      "Ignorar críticas e confiar apenas na própria percepção de progresso.",
+      "Relacionar um retorno específico ao critério, testar um ajuste e observar o efeito.",
+      "Pedir opiniões amplas de muitas pessoas antes de fazer nova tentativa."
+    ],
+    "answer_index": 2,
+    "explanation": "A quarta alternativa trata feedback como informação situada: relaciona retorno e critério, preserva a decisão da pessoa e cria uma tentativa comparável. Aceitar tudo, ignorar tudo ou acumular opiniões não mostra quais mudanças produziram efeito."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

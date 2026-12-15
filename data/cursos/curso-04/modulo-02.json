@@ -1,0 +1,22 @@
+{
+  "number": 2,
+  "title": "De assunto solto a próxima ação",
+  "outcome": "Lista de compromissos esclarecidos com resultado esperado, próxima ação visível e dependências explicitadas.",
+  "lesson": "Uma pendência não esclarecida exige que a pessoa reconstrua a situação toda vez que a vê. Esclarecer significa responder: o que seria um resultado concluído, qual é a próxima ação física ou comunicável e o que está bloqueando o movimento? “Projeto da apresentação” é um assunto; “abrir o arquivo, listar três mensagens centrais e enviar rascunho para revisão” é uma sequência de ações mais compreensível. O resultado esperado ajuda a saber quando parar, enquanto a próxima ação torna o começo pequeno o bastante para acontecer.\n\nNem todo item precisa virar tarefa imediatamente. Alguns são decisões a tomar, informações a esperar, referências para consultar ou compromissos que outra pessoa assumirá. Nesses casos, registre o tipo e a condição: “aguardar resposta de Ana até sexta” é diferente de “perguntar a Ana qual prazo é possível”. Se houver várias etapas, mantenha o resultado como projeto e registre apenas a próxima ação atual, não uma lista especulativa de todas as etapas futuras.\n\nHá risco de detalhar tanto que o sistema se torna burocrático. A pergunta prática é se, ao olhar o item em um dia cansativo, você saberia qual movimento fazer sem nova interpretação. Teste dez itens do inventário: transforme cinco em resultados com próxima ação e marque os demais como espera, decisão ou referência. Peça a si mesmo para escolher uma ação em menos de meio minuto. Se ainda houver ambiguidade, não se culpe: registre a pergunta que falta responder e limite o esforço de esclarecimento.\n\nUma boa formulação não precisa prever o caminho inteiro: basta reduzir a incerteza do próximo movimento e deixar visível a pergunta que ainda exige escolha. Isso mantém flexibilidade quando o contexto mudar.",
+  "activity": "Em 30 minutos, escolha 12 itens do inventário. Para cada um, escreva resultado esperado, próxima ação observável, pessoa ou informação dependente e condição de conclusão. Classifique os que não são ações como decisão, espera ou referência. Artefato observável: quadro com 12 itens esclarecidos e pelo menos três exemplos em que você recusou transformar um assunto vago em tarefa prematura.",
+  "book_prompt": "No registro 2 do Book, apresente seis compromissos antes e depois do esclarecimento. Para cada caso, mostre o contexto, o resultado esperado, a próxima ação e a dependência ou pergunta em aberto; inclua uma decisão sobre o que não deveria entrar como tarefa. Feche com o próximo passo que você testará para tornar o início dessas ações mais fácil.",
+  "quiz": {
+    "question": "Qual formulação oferece melhor suporte para começar um compromisso?",
+    "options": [
+      "Preparar o relatório do trimestre.",
+      "Abrir os dados, escolher três números e rascunhar a primeira conclusão.",
+      "Cuidar da documentação quando houver tempo.",
+      "Resolver a conversa difícil com a equipe."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira opção transforma o assunto em um resultado e uma ação observável, reduzindo a interpretação necessária para começar. As demais continuam amplas ou dependem de uma decisão que não foi explicitada."
+  },
+  "references": [],
+  "course_id": "curso-04",
+  "course_title": "Organização Pessoal e Sistemas de Captura"
+}

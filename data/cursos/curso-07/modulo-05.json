@@ -1,0 +1,21 @@
+{
+  "number": 5,
+  "title": "Reparar o desencontro sem apagar o impacto",
+  "outcome": "Uma conversa de reparação que reconhece impacto, esclarece intenção sem se defender primeiro e combina mudança observável.",
+  "lesson": "Reparação não é apagar o que aconteceu nem obter perdão rápido. É um processo de reconhecer o evento, escutar o impacto, assumir a parte que cabe, corrigir o dano possível e combinar uma mudança verificável. Intenção e impacto podem divergir: alguém pode não ter pretendido excluir, mas ainda assim ter interrompido repetidamente. Dizer “não foi minha intenção” pode ser informação útil, porém não responde sozinho ao efeito produzido. Primeiro vem o reconhecimento; depois, a explicação curta, se ela ajudar a reparar.\n\nUma sequência prática é: nomear o que você fez, reconhecer o impacto sem discutir a percepção, pedir desculpas pelo que é seu, perguntar o que seria reparador e propor uma mudança específica. Se você compartilhou uma informação privada, por exemplo, pode remover a publicação, avisar quem recebeu, aceitar que a confiança levará tempo e mudar como pede autorização. Reparar não autoriza exigir que a outra pessoa volte a confiar, nem obriga a convivência imediata.\n\nO risco é usar pedido de desculpas como estratégia para encerrar o assunto, pedir conforto a quem foi afetado ou prometer uma transformação ampla que não será acompanhada. Também é possível que a conversa revele incompatibilidade ou padrão repetido; nesse caso, reparar inclui estabelecer distância e buscar apoio, não insistir em mais uma conversa. Teste com um pequeno desencontro seu: escreva o impacto provável, uma frase de reconhecimento e uma ação concreta. Depois pergunte se a ação foi suficiente ou se ainda há dano pendente.\n\nA reparação é proporcional ao dano e ao acesso que você tem para corrigi-lo; uma fala privada não pede o mesmo gesto que uma exposição pública.",
+  "activity": "Reserve 25–35 minutos. Escolha um mal-entendido de baixo risco e preencha quatro etapas: fato que você reconhece, impacto possível, parte de sua responsabilidade e reparação observável. Escreva também o que você não pode prometer e como aceitará uma resposta diferente da desejada. Artefato observável: roteiro de reparação com prazo de revisão e registro do que foi aprendido.",
+  "book_prompt": "No registro 5, escolha um desencontro concreto e descreva o que aconteceu, o impacto relatado ou inferido e a intenção que não deve apagar esse impacto. Escreva um pedido de desculpas específico, uma ação de reparação sob seu controle, o que você não exigirá da outra pessoa e um indicador simples de mudança. Feche com contexto, evidência disponível, hipótese ainda incerta e o próximo passo de acompanhamento.",
+  "quiz": {
+    "question": "Qual atitude inicia uma reparação sem transformar intenção em defesa?",
+    "options": [
+      "Explicar longamente sua intenção antes de ouvir qualquer impacto.",
+      "Pedir que a pessoa esqueça o caso para demonstrar confiança.",
+      "Reconhecer o que fez, ouvir o impacto e propor mudança verificável.",
+      "Prometer que nunca mais haverá conflito para encerrar a conversa."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira alternativa conecta reconhecimento, escuta e mudança possível. As demais priorizam defesa, apagam o impacto ou fazem promessas absolutas que não constituem reparação confiável."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}

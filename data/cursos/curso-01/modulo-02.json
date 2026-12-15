@@ -1,0 +1,22 @@
+{
+  "number": 2,
+  "title": "Energia e atenção observadas, não imaginadas",
+  "outcome": "Mapa de uma semana de energia, atenção, pausas e condições do ambiente, com hipóteses modestas sobre variações.",
+  "lesson": "Energia e atenção não são apenas traços internos; elas aparecem na relação entre corpo, tarefa, ambiente, horário e condições concretas. Em vez de perguntar “qual é meu nível de energia?”, registre o que foi possível fazer e em quais circunstâncias. Por exemplo: às 9h, após café e uma noite curta, você leu quatro páginas sem interrupção; às 15h, alternou entre mensagens e uma tarefa por quarenta minutos. O registro não prova uma causa, mas oferece material para investigar combinações.\n\nUse uma escala simples e estável, como atenção percebida de 1 a 5, junto de evidências comportamentais: tempo aproximado em uma tarefa, interrupções, pausas, conclusão ou abandono. Inclua condições observáveis, como ruído, deslocamento, alimentação, conversa, urgência e uso de telas, sem transformar qualquer variação em explicação médica. O objetivo é encontrar condições que parecem favorecer ou dificultar uma atividade específica, não classificar seu valor ou capacidade global.\n\nHá dois riscos comuns: monitorar-se de modo compulsivo e tratar uma escala subjetiva como medida científica. Limite o acompanhamento a três momentos por dia durante poucos dias e preserve o direito de não registrar. Depois, teste uma mudança pequena, como reduzir notificações por vinte minutos ou fazer a tarefa em outro horário, comparando a experiência sem prometer causalidade. Se surgir sofrimento intenso, alteração persistente ou preocupação de saúde, este curso não substitui avaliação profissional; o exercício deve permanecer descritivo e opcional.\n\nPara manter o mapa leve, use-o como amostra e não como obrigação diária. A comparação entre poucos registros já pode mostrar uma condição promissora, desde que você mantenha a mesma definição de atenção e anote o que mudou no entorno.",
+  "activity": "Durante três dias, reserve 25 a 35 minutos ao final de cada dia para preencher um mapa com horário, tarefa, atenção percebida de 1 a 5, evidência observada, interrupções, pausa e condições do ambiente. No quarto momento, compare duas situações parecidas e formule uma hipótese cautelosa. Produto observável: mapa com pelo menos seis registros e um pequeno teste reversível para a próxima semana.",
+  "book_prompt": "No registro 2 do seu Book, reúna pelo menos seis observações de três dias sobre tarefa, horário, atenção percebida, evidência comportamental, interrupções, pausas e condições do ambiente. Compare duas situações semelhantes sem afirmar causa definitiva; escreva uma hipótese, a decisão pequena que ela informa e um próximo passo reversível, com data e critério simples para revisar se a hipótese continua útil.",
+  "quiz": {
+    "question": "Qual registro apoia melhor uma hipótese cuidadosa sobre atenção?",
+    "options": [
+      "À tarde nunca consigo me concentrar porque meu cérebro funciona pior.",
+      "Em duas tardes, tive quatro interrupções e concluí menos da tarefa prevista.",
+      "Minha atenção é alta pela manhã, então devo trabalhar sempre cedo.",
+      "Quando falho em uma tarefa, isso mostra que não tenho disciplina."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa combina situações observadas, interrupções e uma consequência delimitada, permitindo uma hipótese sem generalizar. As outras transformam poucos dados em explicação ampla, regra fixa ou julgamento moral; podem ser perguntas, não conclusões."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

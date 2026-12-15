@@ -1,0 +1,160 @@
+{
+  "course_id": "curso-03",
+  "slug": "visao-de-vida-e-planejamento-pessoal",
+  "title": "Visão de Vida e Planejamento Pessoal",
+  "summary": "Construa uma visão de vida flexível, conecte-a a diferentes horizontes e transforme direção em experimentos de curto prazo. O curso ajuda a decidir com mais clareza sem prometer sucesso, impor uma fórmula de produtividade ou substituir sua própria agência.",
+  "objective": "Ao final, elaborar um plano pessoal revisável de 2 a 4 páginas, baseado em sete registros de Book, que descreva a situação atual, compare futuros desejáveis, explicite restrições, recursos e incertezas, proponha cenários e apostas reversíveis, defina sinais de acompanhamento e indique um próximo experimento com critério e data de revisão.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "O ponto de partida: uma fotografia honesta da vida atual",
+      "outcome": "Mapa datado de áreas escolhidas da vida, com fatos observáveis, percepções, tensões e aspectos que já funcionam.",
+      "lesson": "Planejamento pessoal começa por contato com a vida que existe, não por uma versão idealizada de si. Uma fotografia útil combina áreas que importam para você — por exemplo, trabalho, relações, corpo, descanso, aprendizagem, dinheiro, casa ou participação comunitária — com uma descrição suficientemente concreta do presente. Não é preciso cobrir tudo nem aceitar uma escala pronta: escolher áreas também é uma forma de preservar agência. Em cada área, separe fato, percepção e interpretação. “Faço duas aulas por semana” é diferente de “estou avançando bem”; “tenho dormido tarde” é diferente de “não tenho disciplina”. A distinção reduz culpa e abre perguntas melhores.\n\nConsidere uma pessoa que quer mudar de bairro. Ela pode registrar: “gasto 70 minutos no deslocamento em quatro dias da semana”, “gosto da proximidade dos amigos” e “imagino que uma mudança resolveria meu cansaço”. Os três itens são relevantes, mas têm naturezas diferentes. O primeiro é uma observação datada; o segundo é uma preferência; o terceiro é uma hipótese. O mapa também deve mostrar recursos e partes satisfatórias, para que planejamento não vire apenas correção de defeitos.\n\nO limite é que qualquer fotografia é parcial: humor, memória e contexto influenciam o relato. Não use este exercício para se diagnosticar, se comparar ou produzir uma nota moral. Um pequeno teste é revisar o mapa depois de 48 horas e perguntar: que item eu consigo observar ou exemplificar? Que ausência mudaria minha leitura? O objetivo não é fechar uma identidade, e sim criar um ponto de partida revisável para escolhas pequenas. Use linguagem descritiva e compassiva: precisão não exige dureza consigo.",
+      "activity": "Em 30 minutos, escolha de cinco a sete áreas relevantes para você e faça uma tabela com quatro colunas: observação concreta, percepção, tensão ou necessidade e algo que funciona. Use exemplos recentes, datas ou frequência quando possível. Marque duas afirmações que ainda são apenas hipóteses e escreva como poderia observá-las melhor. Produto observável: mapa datado de uma página, com pelo menos uma evidência concreta e um recurso por área.",
+      "book_prompt": "No registro 1 do seu Book, descreva a vida atual em cinco a sete áreas escolhidas por você. Para cada área, registre ao menos um fato ou exemplo datado, uma percepção sua, uma tensão ou necessidade e algo que já funciona; marque o que é hipótese e indique como observaria melhor. Feche com uma decisão de atenção para as próximas semanas e um próximo passo pequeno, sem transformar o retrato em nota sobre seu valor pessoal.",
+      "quiz": {
+        "question": "Qual registro oferece um ponto de partida mais útil para o planejamento pessoal?",
+        "options": [
+          "Minha rotina está desorganizada e precisa seguir um modelo mais eficiente.",
+          "Quero mudar tudo neste semestre para não repetir os mesmos erros.",
+          "Em três dias desta semana, terminei o trabalho tarde e pulei o descanso planejado.",
+          "Se eu tivesse mais disciplina, todas as áreas importantes funcionariam melhor."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa traz uma observação situada e verificável, sem convertê-la em julgamento ou explicação total. As demais misturam solução, generalização ou culpa com poucos dados; podem virar hipóteses depois, mas não são uma fotografia suficientemente precisa do presente."
+      },
+      "references": []
+    },
+    {
+      "number": 2,
+      "title": "Futuros desejáveis sem transformar desejo em cobrança",
+      "outcome": "Conjunto de futuros desejáveis descritos por qualidades de experiência, valores e condições, sem depender de uma imagem perfeita.",
+      "lesson": "Imaginar futuros desejáveis não é prever o futuro nem escolher uma identidade definitiva. É explorar direções que poderiam tornar a vida mais coerente, significativa ou habitável para você. Em vez de perguntar apenas “o que quero conquistar?”, experimente perguntar “como quero que seja uma terça-feira comum?” e “o que gostaria de preservar enquanto mudo?”. Qualidades como autonomia, proximidade, curiosidade, estabilidade, contribuição ou leveza ajudam a sair de metas copiadas. Elas não são respostas prontas: seu sentido depende do contexto e pode mudar.\n\nImagine alguém que deseja “trabalhar com mais liberdade”. Essa frase pode apontar para horários flexíveis, menos deslocamento, maior poder de decisão ou uma rotina com mais tempo para cuidar de alguém. Cada interpretação leva a futuros diferentes. Descreva dois ou três futuros em cenas concretas, com limites e trocas: onde você estaria, com quem, como usaria uma manhã, o que seria difícil e o que não aceitaria perder. Um futuro desejável pode ser modesto e ainda assim importante; não precisa parecer extraordinário para orientar escolhas.\n\nO risco é transformar visualização em promessa, comparação social ou perfeccionismo. Um cenário atraente não prova que será alcançável, e um cenário incerto não é fracasso. Para testar uma direção, procure uma experiência curta que contenha uma amostra da qualidade desejada: conversar com alguém sobre uma rotina, passar uma tarde sem o deslocamento, experimentar uma atividade ou proteger uma noite de descanso. O teste não valida seu valor; apenas produz informação sobre encaixe, custo e interesse real. Também compare o que permanece valioso nos três futuros, pois continuidade pode ser escolha deliberada.",
+      "activity": "Em 30 minutos, escreva três cenas de um futuro desejável em horizontes de um ano, três anos e uma semana comum. Em cada cena, inclua duas qualidades buscadas, algo a preservar, uma troca ou dificuldade e uma pergunta em aberto. Depois circule duas qualidades que aparecem em mais de uma cena. Produto observável: três descrições de meia página e uma lista de qualidades recorrentes, sem ranking de vidas.",
+      "book_prompt": "No registro 2 do Book, descreva três futuros desejáveis: uma semana comum melhor ajustada, um horizonte de aproximadamente um ano e outro mais distante. Em cada um, mostre contexto, relações, atividades, qualidades procuradas, algo que precisa ser preservado e uma troca inevitável; diferencie desejo de previsão. Escolha uma direção provisória e registre o próximo passo de exploração que pode gerar evidência sem exigir compromisso definitivo.",
+      "quiz": {
+        "question": "Qual formulação explora um futuro desejável sem transformá-lo em promessa?",
+        "options": [
+          "Em um ano, terei resolvido todas as áreas e não enfrentarei mais dúvidas.",
+          "Preciso definir uma única carreira agora para garantir uma vida coerente.",
+          "Meu futuro ideal será exatamente como o plano, se eu me dedicar o bastante.",
+          "Quero testar uma rotina com mais autonomia e observar custos, energia e interesse."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta alternativa transforma uma qualidade desejada em direção explorável e inclui observação de custos e interesse. As outras apresentam certeza total, escolha definitiva ou uma promessa de controle que ignora contingências e revisões."
+      },
+      "references": []
+    },
+    {
+      "number": 3,
+      "title": "O terreno real: restrições, recursos e incertezas",
+      "outcome": "Mapa que distingue limites atuais, recursos mobilizáveis, dependências e incertezas que merecem investigação.",
+      "lesson": "Uma visão de vida precisa conversar com o terreno real. Restrições são condições que reduzem opções ou aumentam custos: tempo disponível, dinheiro, localização, responsabilidades, saúde percebida, regras, energia, acesso e compromissos. Recursos são apoios que podem ampliar alternativas: habilidades, relações, conhecimento, equipamentos, margem de tempo, experiências anteriores e espaços de descanso. Incertezas são o que ainda não sabemos, como a reação de alguém, a duração de uma transição ou o custo verdadeiro de uma escolha. Nenhuma dessas categorias define para sempre o que é possível.\n\nConsidere uma pessoa interessada em estudar à noite. Sua restrição pode ser cuidar de uma criança em três dias da semana; um recurso pode ser uma vizinha disposta a trocar apoio; uma incerteza pode ser a carga real de leitura. Se ela registrar apenas “não tenho tempo”, perde informação para negociar e testar. O mapa deve distinguir fato de interpretação: um orçamento registrado é diferente de “nunca conseguirei pagar”; uma agenda observada é diferente de “minha vida é impossível”. Também vale notar restrições negociáveis, temporárias e não negociáveis no curto prazo, sem presumir que toda barreira depende de esforço individual.\n\nO limite é que planejamento não remove condições estruturais, conflitos ou riscos por força de vontade. Não se trata de prescrever condutas nem avaliar saúde, segurança ou finanças como especialista. Um teste cuidadoso pode ser fazer uma conversa, estimar uma semana real, consultar uma fonte apropriada ou executar uma versão menor da atividade. Registre o que mudou e o que permaneceu incerto. A finalidade é tomar decisões mais honestas, não transformar limites em culpa.",
+      "activity": "Em 30 minutos, faça quatro blocos: restrições atuais, recursos existentes, recursos que poderiam ser mobilizados e incertezas. Para cada item, indique evidência, horizonte de validade e grau de controle percebido. Escolha uma incerteza e defina uma investigação de baixo custo, como conversa, observação de agenda ou orçamento simples. Produto observável: mapa com pelo menos quatro itens por bloco e um teste de incerteza agendado.",
+      "book_prompt": "No registro 3, mapeie o terreno da direção escolhida: liste restrições atuais, recursos já disponíveis, recursos que poderiam ser mobilizados, dependências de outras pessoas ou instituições e incertezas. Para cada item, indique contexto, evidência ou fonte, se é temporário ou persistente e quanto controle você tem; destaque uma hipótese que não deve ser tratada como fato. Feche com uma investigação concreta e um próximo passo compatível com seus limites.",
+      "quiz": {
+        "question": "Como registrar adequadamente uma restrição no planejamento pessoal?",
+        "options": [
+          "Descrever a condição, sua evidência, duração provável e margem de negociação existente.",
+          "Tratar toda limitação como falta de esforço que pode ser vencida rapidamente.",
+          "Ignorar o limite até definir uma meta ambiciosa que obrigue uma mudança.",
+          "Concluir que a direção escolhida é impossível sempre que surgir uma barreira."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira alternativa torna a restrição concreta e revisável, distinguindo duração e margem de negociação. As demais moralizam, ignoram o terreno ou transformam uma barreira localizada em conclusão definitiva sobre todo o futuro."
+      },
+      "references": []
+    },
+    {
+      "number": 4,
+      "title": "Cenários e horizontes para pensar sem adivinhar",
+      "outcome": "Três cenários coerentes em horizontes diferentes, com condições, sinais iniciais, riscos e escolhas que permanecem abertas.",
+      "lesson": "Horizontes ajudam a separar decisões de hoje, consequências próximas e possibilidades mais distantes. O horizonte curto pode ser uma semana ou um mês; o intermediário, seis a dezoito meses; o longo, alguns anos. Eles não são degraus obrigatórios. Construir cenários é imaginar combinações plausíveis de condições, não escolher uma previsão oficial. Um cenário de continuidade mostra o que acontece se a rotina seguir parecida; um cenário de exploração mostra uma mudança testada; um cenário de pressão mostra o que pode exigir proteção ou adaptação.\n\nSuponha que alguém avalie reduzir um trabalho paralelo para dedicar tempo a uma formação. No horizonte curto, pode testar duas noites de estudo; no intermediário, observar aprendizagem, renda e energia; no longo, considerar diferentes combinações de trabalho. Cada cenário deve dizer “se certas condições ocorrerem, então esta experiência pode aparecer”, e não “isso certamente dará certo”. Inclua sinais observáveis, como horas protegidas, despesas, satisfação relatada ou convites recebidos, sem transformar indicadores em medida de valor pessoal.\n\nCenários podem ampliar pensamento, mas também criar excesso de planilhas, ansiedade ou falsa precisão. Não é necessário calcular probabilidades se você não tem base para isso. Um pequeno teste é comparar os cenários com três pessoas ou com registros de uma semana, perguntando quais premissas parecem frágeis e quais opções continuam reversíveis. Revisar não significa abandonar a visão: significa ajustar o mapa quando o mundo ou suas prioridades mudam. Uma tabela simples basta; o valor está nas premissas explícitas, não na aparência de precisão. O cenário serve para preparar perguntas e escolhas, não para controlar acontecimentos.",
+      "activity": "Em 35 minutos, crie uma matriz com três cenários — continuidade, exploração e pressão — e três horizontes — próximo, intermediário e distante. Para cada célula, descreva condição, experiência provável, sinal observável e risco. Marque duas decisões que podem esperar e duas que exigem proteção agora. Produto observável: matriz de cenários com uma pergunta de revisão para cada cenário.",
+      "book_prompt": "No registro 4, construa três cenários para a direção escolhida em horizonte próximo, intermediário e distante. Em cada cenário, explicite condições e premissas, o que você faria ou experimentaria, sinais que observaria, custos ou riscos e opções que permaneceriam abertas. Não trate cenários como previsões; registre qual hipótese está mais frágil e qual próximo passo pode testá-la antes de uma decisão difícil de reverter.",
+      "quiz": {
+        "question": "O que caracteriza melhor um cenário útil para planejamento pessoal?",
+        "options": [
+          "Uma previsão detalhada que elimina a necessidade de revisar o plano.",
+          "Uma combinação plausível de condições, sinais, riscos e opções ainda abertas.",
+          "Uma meta distante com números precisos para transmitir segurança à decisão.",
+          "Uma descrição ideal da vida que deve ser protegida contra qualquer mudança."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa usa cenários para explorar condições e escolhas sem fingir certeza, mantendo sinais e opções abertas. As outras confundem cenário com previsão, precisão sem base ou imagem ideal imutável."
+      },
+      "references": []
+    },
+    {
+      "number": 5,
+      "title": "Apostas reversíveis e experimentos de baixo compromisso",
+      "outcome": "Duas apostas reversíveis priorizadas por aprendizado, custo, risco, reversibilidade e critério de pausa ou ajuste.",
+      "lesson": "Uma aposta é uma escolha feita sob incerteza para aprender ou avançar em uma direção. Quando é reversível, você consegue pausar, reduzir, adaptar ou retornar sem comprometer desproporcionalmente recursos, relações ou opções futuras. Isso não significa que toda aposta seja sem risco; significa que o compromisso é dimensionado e acompanhado. Diferencie experimentar, preparar e decidir. Fazer três conversas sobre uma área é diferente de matricular-se em um curso longo; proteger duas manhãs é diferente de abandonar uma fonte de renda.\n\nUma boa aposta curta tem pergunta, duração, ação, recursos necessários e sinais de aprendizado. Por exemplo: “Durante duas semanas, vou conversar com quatro profissionais e realizar uma tarefa introdutória para descobrir se gosto do tipo de problema, quanto tempo exige e que lacunas tenho”. O resultado não precisa ser “sim” ou “não”; pode indicar ajuste, curiosidade ou custo alto demais agora. Inclua um critério de pausa, especialmente quando a aposta envolve dinheiro, exposição, conflitos ou cansaço.\n\nO limite é que reversibilidade não elimina consequências nem autoriza testar algo que prejudique outras pessoas. Peça consentimento quando necessário, proteja informações pessoais e respeite compromissos. Também não use experimentos para evitar indefinidamente uma decisão já madura. Um teste final é perguntar: o que aprenderei mesmo se desistir? Se a resposta for vaga, reduza o escopo ou esclareça a pergunta. Agência não é controle total; é participar conscientemente da escolha e da revisão. Reserve um momento para registrar efeitos sobre pessoas envolvidas, não apenas ganhos individuais. A pergunta de aprendizagem deve ser pequena o bastante para caber no período combinado.",
+      "activity": "Em 30 minutos, escreva quatro possíveis apostas ligadas aos cenários e avalie cada uma de 1 a 5 em aprendizado, custo, risco, reversibilidade e dependência externa. Escolha duas. Para cada uma, defina pergunta, duração de até quatro semanas, ação, recursos, sinal de aprendizado, limite de pausa e decisão posterior. Produto observável: quadro comparativo e duas fichas de experimento.",
+      "book_prompt": "No registro 5, transforme a direção em duas apostas reversíveis. Para cada uma, registre contexto e pergunta de aprendizagem, ação e duração, recursos e pessoas envolvidas, custo e riscos, o que permanece reversível, sinal de aprendizado, limite de pausa e decisão prevista ao final. Explique por que a aposta é adequada agora e qual próximo passo você executará, sem apresentar o experimento como garantia de sucesso.",
+      "quiz": {
+        "question": "Qual proposta é uma aposta reversível bem dimensionada?",
+        "options": [
+          "Mudar de área imediatamente para descobrir se a nova escolha combina comigo.",
+          "Esperar ter certeza completa antes de realizar qualquer exploração prática.",
+          "Adotar a rotina mais exigente disponível para acelerar todos os resultados.",
+          "Testar uma atividade por duas semanas, observar sinais e revisar antes de ampliar."
+        ],
+        "answer_index": 2,
+        "explanation": "A quarta alternativa liga ação curta, observação e revisão antes de ampliar o compromisso. As demais envolvem salto amplo, espera por certeza ou intensidade sem critério, reduzindo aprendizado e reversibilidade."
+      },
+      "references": []
+    },
+    {
+      "number": 6,
+      "title": "Da direção aos objetivos e sinais de acompanhamento",
+      "outcome": "Objetivos de curto prazo ligados a uma direção, com sinais de processo, aprendizagem, bem-estar percebido e critério de revisão.",
+      "lesson": "Objetivo pessoal não precisa ser uma promessa de resultado; pode ser um compromisso observável com uma ação ou uma condição que você quer explorar. A direção responde “para onde isso aponta?”; o objetivo responde “o que farei ou observarei neste período?”. Um bom objetivo tem contexto, escopo e prazo suficientes para ser acompanhado, mas não precisa controlar tudo. Sinais podem incluir comportamento realizado, aprendizagem obtida, energia percebida, qualidade de uma conversa ou mudança em uma condição prática. Use mais de um sinal quando um número isolado distorceria a experiência.\n\nPor exemplo, “melhorar minha vida social” é amplo. “Durante três semanas, convidar duas pessoas para encontros simples e registrar como me senti antes e depois” é observável e ainda deixa espaço para aprender. O objetivo não garante amizades nem transforma sentimentos em pontuação. Se houver um indicador, ele deve servir à reflexão: quantidade de convites não mede sozinho qualidade, reciprocidade ou segurança. Também vale incluir um sinal de proteção, como descanso ou limite de gasto, para que avançar numa direção não custe o que você decidiu preservar.\n\nO risco é converter acompanhamento em vigilância ou punição. Se um objetivo falhar, examine contexto, desenho e recursos antes de concluir algo sobre sua capacidade. Um teste é escrever antecipadamente três leituras possíveis do sinal: continuar, ajustar ou pausar. Isso prepara a revisão e diminui decisões impulsivas. Quando a situação envolver saúde, segurança, direitos ou sofrimento intenso, o planejamento pessoal não substitui orientação profissional ou canais apropriados; aqui trabalhamos apenas com organização reflexiva e escolhas de baixo risco.",
+      "activity": "Em 30 minutos, escolha uma aposta e escreva dois objetivos para as próximas quatro semanas. Para cada um, indique direção, ação, frequência ou prazo, sinal de processo, sinal de aprendizagem, condição a proteger e três possíveis decisões de revisão. Produto observável: ficha de objetivos com critérios de ajuste, sem usar apenas um resultado final como medida de sucesso.",
+      "book_prompt": "No registro 6, traduza suas duas apostas em objetivos de curto prazo. Para cada objetivo, registre a direção que o orienta, a ação observável, prazo ou frequência, sinais de processo e de aprendizagem, uma condição a proteger e três leituras possíveis ao revisar: continuar, ajustar ou pausar. Inclua contexto, decisão que o objetivo apoia e o próximo passo datado; diferencie o que depende de você do que depende de outras condições.",
+      "quiz": {
+        "question": "Qual objetivo acompanha uma direção sem prometer um resultado fora de controle?",
+        "options": [
+          "Ser reconhecido por todos como uma pessoa mais equilibrada neste semestre.",
+          "Eliminar toda incerteza antes de escolher qualquer próximo passo pessoal.",
+          "Fazer duas conversas exploratórias em três semanas e registrar o que aprendi.",
+          "Garantir que a nova rotina produza satisfação constante a partir de segunda-feira."
+        ],
+        "answer_index": 3,
+        "explanation": "A terceira alternativa define ação, prazo e aprendizagem, elementos que podem ser acompanhados sem prometer reação alheia ou estado emocional constante. As demais dependem de reconhecimento, certeza total ou garantia de resultado."
+      },
+      "references": []
+    },
+    {
+      "number": 7,
+      "title": "O plano pessoal como documento vivo",
+      "outcome": "Plano pessoal revisável que integra visão, evidências, apostas, objetivos, limites, sinais e uma cadência de revisão realista.",
+      "lesson": "Um plano pessoal revisável é uma ferramenta de orientação, não um contrato com o futuro. Ele reúne o que você observou, a direção que escolheu por enquanto, as hipóteses que sustentam essa escolha, os experimentos em curso e o modo como decidirá continuar, ajustar ou pausar. Um formato simples pode ter sete partes: situação atual; futuro desejável; restrições e recursos; cenários; apostas; objetivos e sinais; revisão. A ordem importa menos que a conexão entre partes. Cada escolha deve responder a algum contexto e deixar claro o que ainda não se sabe.\n\nImagine que a pessoa do curso conclua que quer explorar autonomia no trabalho, mas precisa preservar renda e cuidado familiar. Seu plano pode priorizar duas conversas e uma tarefa curta, reservar duas noites, acompanhar energia e custos e revisar em quatro semanas. O plano não diz que a mudança acontecerá; diz qual decisão pequena faz sentido agora e o que faria essa decisão mudar. Inclua também o que não será feito neste ciclo, pois limites protegem foco e agência.\n\nO risco é produzir um documento bonito que não entra na vida real. Uma revisão eficaz é curta: o que aconteceu, que evidência apareceu, que hipótese enfraqueceu, que recurso mudou, qual próximo passo cabe agora? Se a revisão revelar cansaço, conflito ou risco relevante, reduzir ou pausar pode ser uma decisão responsável. Não existe frequência universal: escolha uma cadência compatível com sua rotina. O teste final é compartilhar o plano apenas com quem você autorizar e verificar se ele descreve uma próxima semana possível, não uma pessoa idealizada. Um plano bom cabe na agenda real e pode ser lido novamente sem exigir reconstrução completa.",
+      "activity": "Em 35 minutos, reúna os seis registros anteriores em um plano de duas a quatro páginas. Organize direção, evidências, hipóteses, limites, duas apostas, objetivos, sinais e data de revisão. Corte frases que prometam sucesso e acrescente o que não será feito neste ciclo. Produto observável: versão 1 do plano com próximo passo marcado no calendário e perguntas pendentes destacadas.",
+      "book_prompt": "No registro 7, integre os seis registros anteriores em um plano pessoal revisável: contexto atual, direção e futuro desejável, restrições e recursos, cenários, duas apostas, objetivos e sinais, limites, perguntas pendentes e critério de revisão. Mostre quais decisões se apoiam em fatos e quais em hipóteses; registre o próximo passo datado, o que não será feito neste ciclo e quando você decidirá continuar, ajustar ou pausar.",
+      "quiz": {
+        "question": "O que torna um plano pessoal realmente revisável?",
+        "options": [
+          "Ele conecta evidências e hipóteses a próximos passos, sinais, limites e uma data de revisão.",
+          "Ele descreve uma versão ideal da vida e deve ser seguido mesmo quando o contexto muda.",
+          "Ele reúne o maior número possível de metas para evitar que alguma área fique esquecida.",
+          "Ele depende de motivação constante e mede o valor pessoal pelo cumprimento integral."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira alternativa transforma o plano em documento vivo: conecta contexto, decisão e evidência, e prevê ajuste. As demais tratam o plano como roteiro rígido, lista excessiva ou medida moral de valor, o que reduz agência diante de mudanças."
+      },
+      "references": []
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: plano pessoal revisável em uma direção escolhida",
+    "challenge": "Use os sete registros do Book para produzir um artefato pessoal aplicável a uma direção real, mas ainda explorável. Integre a fotografia da vida atual, futuros desejáveis, restrições, recursos, incertezas, cenários, apostas, objetivos e sinais. Explique o contexto da decisão, diferencie evidência de hipótese, preserve limites e agência e defina como uma revisão poderá confirmar, ajustar ou interromper o caminho. Não prometa sucesso, não apresente uma fórmula universal de produtividade e não transforme o documento em diagnóstico ou aconselhamento clínico.",
+    "deliverable": "Entregue um plano pessoal revisável de 2 a 4 páginas, ou equivalente digital, com: (1) síntese datada da situação atual em áreas escolhidas; (2) dois ou três futuros desejáveis e qualidades preservadas; (3) mapa de restrições, recursos, dependências e incertezas; (4) três cenários em horizontes diferentes; (5) duas apostas reversíveis com pergunta, duração, risco, limite de pausa e aprendizado esperado; (6) objetivos de curto prazo e sinais de processo e aprendizagem; e (7) critério e data de revisão. A entrega deve ter no mínimo 150 caracteres. Inclua uma justificativa de no mínimo 80 caracteres explicando por que o próximo experimento é adequado agora, quais evidências o apoiam e que limite protege sua agência.",
+    "rubric": [
+      "Integração e evidências: conecta os sete registros, distingue fatos, hipóteses e incertezas e explicita contexto, recursos e limites.",
+      "Reversibilidade e aplicabilidade: propõe apostas e objetivos de curto prazo realistas, com sinais observáveis, riscos, proteção e próximo passo executável.",
+      "Revisão e agência: define critério e data para continuar, ajustar ou pausar, sem prometer sucesso, impor fórmula universal ou substituir apoio profissional quando necessário."
+    ]
+  }
+}

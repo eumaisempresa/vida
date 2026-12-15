@@ -1,0 +1,153 @@
+{
+  "course_id": "curso-06",
+  "slug": "habitos-e-rotina-sustentavel",
+  "title": "Hábitos e Rotina Sustentável",
+  "summary": "Aprenda a desenhar hábitos pequenos e rotinas flexíveis a partir do que já acontece no seu dia, usando sinais, ambiente, apoio e recuperação. O curso ajuda a testar mudanças realistas sem transformar consistência em prova de força de vontade ou perfeição.",
+  "objective": "Ao final, construir e testar um plano pessoal de rotina sustentável com sinais claros, ações pequenas, redução de fricção, alternativas para dias difíceis, evidências de acompanhamento e critérios explícitos para revisão, distinguindo fatos observados de hipóteses e limites.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Ler a rotina que já existe",
+      "outcome": "Mapa de uma rotina real com sequências, sinais, custos, apoios, interrupções e pontos de escolha identificados sem julgamento.",
+      "lesson": "Uma rotina não é apenas uma lista ideal de tarefas; é uma sequência situada em horários, lugares, relações, energia disponível e demandas que mudam. Antes de acrescentar um hábito, observe o que já acontece. Um sinal pode ser externo, como terminar uma reunião, ou interno, como notar cansaço. A ação seguinte pode ocorrer quase sem decisão consciente porque o ambiente, os objetos e a sequência já a tornam provável. O objetivo do mapa não é classificar você como disciplinado ou desorganizado, e sim tornar visíveis condições que favorecem ou dificultam uma ação.\n\nRegistre um episódio concreto, do começo ao fim, em vez de descrever uma semana inteira de memória. Por exemplo, ao chegar em casa, uma pessoa deixa a bolsa na cadeira, abre mensagens, responde duas, sente que perdeu o fio e adia preparar a roupa do dia seguinte. O mapa inclui sinal, ação, consequência imediata, interrupção e recurso disponível. Também deve registrar o que funcionou: talvez deixar a garrafa sobre a mesa já tenha facilitado beber água. A descrição factual ajuda a separar “eu não consigo” de “nesta sequência, o telefone fica ao alcance e a próxima ação não está definida”.\n\nHá limites importantes: um único dia não representa toda a rotina, e observar pode alterar o comportamento. Não use o mapa para fazer diagnóstico, explicar sua personalidade ou comparar seu ritmo ao de outra pessoa. Faça um teste de baixa exigência: durante dois dias, anote apenas três momentos de transição, com horário aproximado, lugar, ação e o que tornou a ação fácil ou difícil. Se algo não puder ser observado, marque como hipótese, não como fato.",
+      "activity": "Em 30 minutos, escolha uma transição recorrente, como acordar, começar o trabalho ou encerrar a noite. Reconstitua dois episódios recentes em uma tabela com sinal, ação, contexto, consequência, interrupção e apoio. Marque cada item como observado, lembrado ou suposto e destaque uma escolha possível. Artefato observável: mapa datado de duas sequências, com uma pergunta de investigação e um aspecto que já funciona.",
+      "book_prompt": "No Book 1, registre duas ocorrências concretas de uma mesma transição, com data, horário aproximado, lugar, sinal, ação, consequência, interrupção e apoio disponível. Diferencie o que foi observado, lembrado e suposto; descreva uma condição que facilitou, uma que dificultou, uma pergunta ainda aberta e o próximo passo de observação que você fará antes de mudar a rotina.",
+      "quiz": {
+        "question": "Qual registro oferece a melhor base para redesenhar uma rotina sem culpar a pessoa?",
+        "options": [
+          "A pessoa é pouco disciplinada e precisa aumentar sua cobrança diária.",
+          "Ao chegar, o telefone fica visível, duas mensagens são abertas e a tarefa é adiada.",
+          "A rotina ideal seria começar cedo e manter o mesmo horário em todos os dias.",
+          "Se a intenção fosse forte, a interrupção não teria alterado a sequência."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa descreve contexto, sinal, ação e consequência observáveis, sem transformar um episódio em traço pessoal. As demais introduzem julgamento, ideal universal ou uma explicação sem evidência."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Sinais e ações pequenas",
+      "outcome": "Plano de implementação com um sinal existente, uma ação inicial pequena, definição de conclusão e margem para adaptação.",
+      "lesson": "Um hábito fica mais testável quando a ação está ligada a um sinal que já acontece. A fórmula “depois de X, farei Y em Z lugar” não é uma promessa de automatismo; é um lembrete operacional. X deve ser observável, Y deve caber em poucos minutos e Z deve reduzir a dúvida sobre onde começar. “Cuidar melhor de mim” é amplo demais para testar. “Depois de fechar o notebook, colocar a agenda na mesa e escolher uma prioridade de amanhã” é específico, mas ainda pode ser reduzido se a noite estiver apertada.\n\nO tamanho inicial importa porque uma ação pequena produz informação: mostra se o sinal ocorre, se o local está disponível, se o começo é claro e se a ação cabe na vida real. Uma pessoa que quer retomar leitura pode ligar “depois de escovar os dentes” a abrir duas páginas no livro já deixado na cabeceira. O resultado do teste não é apenas fazer ou não fazer; também é descobrir se o sinal foi perdido, se a ação estava ambígua ou se houve uma barreira externa. Defina o que conta como concluído e uma versão mínima possível.\n\nNão há um sinal ou tamanho universal. Sinais muito vagos, como “quando eu lembrar”, dependem justamente da lembrança que se quer apoiar; sinais raros geram poucas oportunidades. A ação pequena também não resolve uma rotina incompatível com descanso, cuidado, trabalho ou acessibilidade. Teste por três ocorrências, não por uma promessa de trinta dias: escreva o sinal, a ação, o local, a duração aproximada e a versão mínima. Depois anote se o sinal apareceu e o que precisou ser ajustado.",
+      "activity": "Em 30 minutos, escolha uma ação que você quer experimentar e reduza-a ao primeiro passo concluível em até cinco minutos. Escreva três versões de sinal, selecione a mais observável, defina local, critério de conclusão e versão mínima. Simule mentalmente três contextos diferentes e faça um teste imediato de uma ocorrência. Artefato observável: cartão de implementação com plano principal, versão mínima e ajuste previsto.",
+      "book_prompt": "No Book 2, documente a decisão de ligar uma ação pequena a um sinal existente: explique qual necessidade ou intenção está por trás, descreva três sinais considerados, escolha um com justificativa contextual, defina local, duração, critério de conclusão e versão mínima. Registre o resultado de uma ocorrência e indique o próximo teste em três oportunidades, incluindo o que fará se o sinal não aparecer.",
+      "quiz": {
+        "question": "Qual plano transforma melhor uma intenção ampla em um teste observável?",
+        "options": [
+          "Depois de algum tempo livre, cuidar da organização pelo período que for necessário.",
+          "Ao notar que estou atrasado, reorganizar todas as prioridades antes de qualquer tarefa.",
+          "Depois de fechar o notebook, guardar um item e anotar a próxima ação na agenda.",
+          "Quando eu estiver motivado, cumprir a rotina completa sem adaptar nenhuma etapa."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa conecta um sinal observável a duas ações pequenas, em contexto definido e com começo claro. As outras dependem de estados vagos, ampliam demais a tarefa ou eliminam adaptação."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Ambiente, fricção e apoio",
+      "outcome": "Redesenho reversível do ambiente que diminui barreiras, aumenta pistas úteis e inclui apoio compatível com autonomia e privacidade.",
+      "lesson": "Fricção é o esforço prático necessário para iniciar, continuar ou encerrar uma ação. Ela pode estar no espaço, nos objetos, na informação, no número de decisões ou na coordenação com outras pessoas. Pequenas diferenças acumulam: um material à vista e pronto para uso pede menos passos do que um item guardado, descarregado ou misturado a muitas opções. O ambiente não determina o comportamento, mas altera as probabilidades e pode distribuir o esforço de forma mais justa entre dias fáceis e difíceis.\n\nRedesenhar não significa comprar organizadores ou transformar a casa em um cenário perfeito. Uma pessoa que quer escrever pode deixar um arquivo com o título já aberto e um bloco ao lado da cadeira; quem precisa lembrar de uma pausa pode combinar um aviso discreto com uma ação de retorno, sem interromper reuniões importantes. Para reduzir uma ação que compete com a intenção, também é possível adicionar um passo de fricção, como tirar notificações da tela inicial. Apoio pode ser uma combinação previamente acordada, um parceiro de prestação de contas, um espaço acessível ou uma instrução simples para pedir ajuda.\n\nObserve limites e riscos: deixar algo à vista pode expor informação privada, incomodar outra pessoa ou aumentar estímulos. Apoio não deve virar vigilância, cobrança ou dependência de alguém indisponível. Faça uma mudança reversível por três dias e compare o número de passos antes e depois, sem atribuir causalidade forte a uma amostra pequena. Se a mudança não ajudar, pergunte qual fricção permaneceu, quem foi afetado e que alternativa preserva autonomia, segurança e descanso.",
+      "activity": "Em 30 minutos, escolha um hábito do Book 2 e desenhe seu caminho em até oito passos. Marque duas fricções de início, uma de continuidade e um apoio possível. Faça um redesenho reversível: preparar material, mudar posição, simplificar escolha ou combinar suporte, verificando privacidade e impacto em outras pessoas. Artefato observável: antes/depois do ambiente, com passos, hipótese e data de revisão.",
+      "book_prompt": "No Book 3, registre o antes e o depois do ambiente do hábito escolhido: liste os passos e fricções para começar e continuar, identifique a hipótese sobre o que está dificultando, descreva uma mudança reversível e o apoio combinado. Documente quem pode ser afetado, como preservará privacidade e autonomia, o que será observado por três dias e qual será seu próximo ajuste.",
+      "quiz": {
+        "question": "Qual redesenho usa o ambiente como apoio sem depender de cobrança constante?",
+        "options": [
+          "Deixar o material necessário preparado e combinar um apoio discreto, com consentimento.",
+          "Pedir que outra pessoa fiscalize diariamente cada etapa até o hábito ficar perfeito.",
+          "Comprar vários recursos novos antes de observar onde a rotina realmente trava.",
+          "Manter tudo igual e esperar que a intenção supere qualquer barreira do contexto."
+        ],
+        "answer_index": 3,
+        "explanation": "A primeira alternativa reduz passos e combina apoio respeitoso, mantendo a pessoa no comando. As demais usam vigilância, consumo sem hipótese ou uma visão de força de vontade que ignora o contexto."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Consistência com flexibilidade",
+      "outcome": "Regra de consistência flexível com mínimo, padrão e expansão, além de um critério de sucesso que não exige perfeição.",
+      "lesson": "Consistência não precisa significar repetir a mesma duração, intensidade ou horário todos os dias. Para muitas rotinas, é mais útil preservar a relação entre sinal e ação enquanto o tamanho da ação se adapta. Uma estrutura de três níveis ajuda: mínimo, padrão e expansão. O mínimo mantém o contato com a prática, o padrão é a versão habitual e a expansão acontece quando há tempo e disposição. A regra deve responder ao contexto, não premiar um ideal rígido. Por exemplo, cuidar da mesa pode significar guardar um item, deixar o espaço funcional ou fazer uma organização mais longa.\n\nPlaneje também janelas, em vez de um único horário inflexível. “Em algum momento entre o fim do trabalho e o jantar” pode ser mais realista quando deslocamentos e cuidados variam. O critério de sucesso precisa ser explícito: talvez seja realizar o mínimo em quatro de seis oportunidades observadas, sem transformar isso em nota moral. O número é uma escolha de teste, não uma verdade sobre a pessoa. Registre ainda o custo: se a rotina consome recuperação necessária, a consistência aparente pode estar comprando desgaste.\n\nA flexibilidade tem limite: não pode ser tão ampla que nada conte, nem tão estreita que qualquer desvio pareça fracasso. Evite compensar uma oportunidade perdida com uma sessão excessiva ou usar o plano para ignorar sinais de sobrecarga. Teste uma semana com os três níveis e janelas definidas. Ao final, compare presença, esforço percebido e interferências; revise o desenho, não a dignidade ou o valor pessoal de quem o executa.",
+      "activity": "Em 30 minutos, transforme uma ação do Book 3 em três níveis: mínimo, padrão e expansão. Defina uma janela de realização, o que conta como concluído, quantas oportunidades serão observadas e qual custo não deve ser ultrapassado. Faça um ensaio do nível mínimo e registre como ele se encaixa no dia. Artefato observável: regra de consistência flexível com exemplos para dois contextos diferentes.",
+      "book_prompt": "No Book 4, explique como você decidiu a regra de consistência: descreva mínimo, padrão e expansão da ação, a janela em que cada um cabe, o critério de conclusão e o custo máximo aceitável. Registre uma situação em que a versão flexível protegeu a continuidade e uma em que ficou vaga; escolha a próxima semana de teste e defina quando revisará a regra sem usar perfeição como critério.",
+      "quiz": {
+        "question": "Qual regra combina consistência e adaptação de modo mais verificável?",
+        "options": [
+          "Fazer a versão completa no mesmo horário, independentemente das condições do dia.",
+          "Manter um mínimo claro, escolher uma versão maior quando couber e observar a janela combinada.",
+          "Considerar qualquer intenção como realização, mesmo sem uma ação identificável.",
+          "Compensar cada oportunidade perdida com o dobro da tarefa na próxima ocasião."
+        ],
+        "answer_index": 0,
+        "explanation": "A segunda alternativa preserva um núcleo observável e permite adaptação de tamanho e horário. As demais confundem consistência com rigidez, intenção sem evidência ou compensação que pode elevar o custo."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Planos para dias difíceis",
+      "outcome": "Plano de recuperação com sinais de mudança de contexto, versões de baixa demanda, apoio acionável e retorno sem punição.",
+      "lesson": "Dias difíceis fazem parte do sistema de uma rotina, não são uma exceção moral a ser escondida. Viagem, imprevisto, cuidado de outra pessoa, dor, baixa energia, excesso de trabalho ou mudanças emocionais podem alterar recursos disponíveis. O plano de recuperação começa reconhecendo que a versão padrão talvez não caiba. Em vez de perguntar “como manter tudo?”, pergunte “qual é o menor vínculo útil com a intenção e o que precisa ser protegido hoje?”. Essa pergunta abre espaço para priorizar segurança, descanso e ajuda quando necessário.\n\nCrie uma árvore simples de alternativas. Se houver pouco tempo, use o mínimo; se o local mudar, leve uma versão portátil; se a ação depender de outra pessoa, tenha uma mensagem de pedido ou um substituto independente; se nenhuma versão for apropriada, registre a pausa e defina o próximo ponto de retorno. Uma pessoa que costuma preparar a manhã pode, em dia de deslocamento, apenas separar um item essencial ou escrever a primeira ação em uma nota. O objetivo é manter capacidade de escolha, não fingir que todas as condições são equivalentes.\n\nNão use este exercício para normalizar sofrimento, ignorar risco ou substituir orientação profissional. Se uma situação envolver risco imediato, incapacidade importante ou necessidade de cuidado especializado, interrompa o experimento e procure o canal ou profissional adequado. O plano também não deve transformar apoio em obrigação de familiares ou colegas. Teste duas alternativas em contextos comuns e registre qual reduziu a carga, qual falhou e que retorno é realista, sem punição ou compensação exagerada.",
+      "activity": "Em 30 minutos, escreva três cenários que podem desorganizar a ação escolhida: pouco tempo, mudança de lugar e baixa disponibilidade. Para cada cenário, crie mínimo, apoio e ponto de retorno; inclua uma condição em que a pausa é a decisão adequada. Simule um cenário e envie, se fizer sentido, uma mensagem de apoio previamente combinada. Artefato observável: cartão de recuperação com árvore de decisões e limites.",
+      "book_prompt": "No Book 5, registre três cenários de dificuldade que tenham contexto concreto e não sejam julgamentos sobre você. Para cada um, documente o sinal de mudança, a versão mínima possível, o apoio ou substituto, a situação em que pausará e o ponto de retorno. Relate o resultado de uma simulação, diferencie fato de hipótese e indique o próximo passo para tornar a recuperação mais simples e respeitosa.",
+      "quiz": {
+        "question": "O que caracteriza um plano de recuperação bem desenhado?",
+        "options": [
+          "Exigir a mesma versão da rotina para provar que o compromisso permanece forte.",
+          "Ignorar a interrupção e recomeçar somente quando o dia voltar ao normal.",
+          "Prever versões menores, apoio acionável, pausa legítima e um ponto de retorno.",
+          "Compensar o que não foi feito com uma carga maior assim que houver oportunidade."
+        ],
+        "answer_index": 1,
+        "explanation": "A terceira alternativa trata a dificuldade como condição do sistema e oferece escolhas concretas, inclusive pausar. As outras punem, adiam indefinidamente ou aumentam a carga, o que pode tornar o retorno menos sustentável."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Evidências e revisão do plano",
+      "outcome": "Registro enxuto de acompanhamento que distingue ocorrência, contexto, esforço, efeito percebido e hipótese para a próxima revisão.",
+      "lesson": "Acompanhar uma rotina não precisa significar medir tudo. A evidência mais útil é aquela que responde à pergunta do teste. Se a pergunta é “o sinal ajuda a começar?”, registre se o sinal ocorreu, se a ação começou e qual fricção apareceu. Se a pergunta é “a versão mínima cabe em dias cheios?”, registre contexto, duração aproximada e custo percebido. Marcar apenas uma sequência de acertos pode esconder que a prática está consumindo energia demais; registrar apenas sensação pode perder detalhes do ambiente. Um registro simples e regular costuma ser mais informativo do que uma planilha detalhada abandonada rapidamente.\n\nUse um quadro curto com data, contexto, sinal, versão realizada, barreira, apoio, efeito imediato e observação. “Não fiz” é um dado incompleto; “o sinal não ocorreu porque a reunião mudou de horário” orienta uma revisão diferente de “o material estava longe”. Também separe fato de interpretação: “completei duas páginas” é observação; “isso melhorou meu foco” é uma hipótese que pode ser explorada, não uma conclusão geral. Escolha poucos dias e uma pergunta por ciclo para não transformar o acompanhamento em outra tarefa pesada.\n\nHá limites de atribuição: mudanças simultâneas, memória seletiva e variações de contexto dificultam dizer o que causou o resultado. Não use um registro pessoal para afirmar efeitos de saúde ou fazer diagnóstico. Revise depois de cinco a sete oportunidades: preserve o que pareceu funcional, ajuste uma variável, abandone o que gerou custo desproporcional e declare o que ainda não sabe. Um bom plano aprende com a evidência, inclusive quando o teste não confirma a hipótese inicial.",
+      "activity": "Em 30 minutos, crie uma folha de acompanhamento com no máximo oito campos e uma pergunta de teste. Preencha-a com dois episódios já observados, separando ocorrência, contexto e interpretação. Defina cinco oportunidades futuras, o que será mantido constante e o critério de revisão. Artefato observável: registro enxuto com hipótese inicial, evidência parcial e decisão provisória.",
+      "book_prompt": "No Book 6, apresente o quadro de acompanhamento usado, a pergunta que ele deveria responder e cinco oportunidades registradas com data e contexto. Diferencie ocorrência, barreira, apoio, efeito percebido e interpretação; indique qual hipótese ganhou ou perdeu força, qual variável você manterá ou mudará e qual é o próximo passo após a revisão, incluindo uma limitação dos dados.",
+      "quiz": {
+        "question": "Qual registro ajuda mais a revisar uma hipótese sobre uma rotina?",
+        "options": [
+          "Cumpri a rotina quase sempre, então o desenho funciona para qualquer contexto.",
+          "A rotina falhou e isso mostra que não tenho compromisso suficiente.",
+          "Em cinco oportunidades, o sinal ocorreu em três; a barreira foi o material distante em duas.",
+          "A sensação geral foi boa, portanto nenhuma variável precisa ser observada novamente."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa informa amostra, sinal e barreira observável, permitindo ajustar uma hipótese sem generalizar. As demais tiram conclusões amplas, culpam a pessoa ou encerram a investigação cedo demais."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Consolidar com margens",
+      "outcome": "Rotina sustentável consolidada em um acordo pessoal com núcleo, margens, apoio, revisão e critérios para parar ou redesenhar.",
+      "lesson": "Consolidar uma rotina não significa congelá-la. Significa transformar aprendizados em um acordo pessoal suficientemente claro para orientar decisões e suficientemente aberto para acompanhar mudanças de vida. O núcleo responde ao que vale preservar; as margens definem variações de horário, tamanho, local, apoio e pausa. Um acordo pode dizer: em uma janela da noite, preparar o primeiro passo do dia seguinte; se houver pouco tempo, registrar apenas a prioridade; a cada domingo, revisar custo e utilidade. Esse desenho é mais resistente do que uma sequência perfeita que só funciona em condições ideais.\n\nIntegre os registros anteriores: a rotina observada mostra sinais reais; o plano de ação pequena dá um começo; o ambiente reduz fricção; a consistência flexível define níveis; o plano de recuperação protege dias difíceis; o acompanhamento informa a revisão. Ao juntar tudo, preserve as incertezas. Talvez você saiba que deixar o material pronto reduziu passos, mas ainda não saiba se a ação será útil em um período de trabalho diferente. Escreva o que é fato, o que é hipótese, que limite foi considerado e qual evidência mudaria sua decisão.\n\nUma rotina sustentável também precisa de permissão para ser encerrada ou redesenhada. Se o custo excede o benefício percebido, se a tarefa deixou de fazer sentido, se outra pessoa passou a ser afetada ou se o contexto mudou, revisar não é falhar. Evite transformar o plano em promessa de produtividade, controle do corpo ou garantia de bem-estar. Faça um ensaio de sete dias com uma margem deliberada e marque uma revisão curta. O resultado esperado é uma decisão aplicável e revisável, não uma identidade nova nem uma regra universal.",
+      "activity": "Em 35 minutos, reúna os seis registros anteriores e escreva um acordo de rotina de uma página: núcleo, sinais, três níveis, ambiente, apoio, alternativas, margem, evidências e data de revisão. Faça uma checagem de limites, privacidade, descanso e impacto em outras pessoas. Simule um dia comum e um dia difícil. Artefato observável: plano integrado, datado, com critério de continuidade, redesenho e pausa.",
+      "book_prompt": "No Book 7, consolide sua decisão em um acordo pessoal aplicável: conecte os seis registros anteriores, nomeie o núcleo da rotina, sinais, versões, ambiente, apoio, alternativas e margens. Separe fatos de hipóteses, declare limites e o que não pretende concluir, defina a evidência que faria revisar o plano e registre o próximo passo com data, incluindo quando pausar ou redesenhar sem tratar isso como fracasso.",
+      "quiz": {
+        "question": "O que melhor caracteriza uma rotina sustentável ao final do curso?",
+        "options": [
+          "Uma sequência fixa que deve ser cumprida para preservar o resultado planejado.",
+          "Um plano amplo que deixa cada decisão para o momento, sem critério de revisão.",
+          "Uma rotina que depende de motivação alta e reduz as margens para evitar desvios.",
+          "Um acordo com núcleo claro, margens, apoio, evidências e revisão prevista."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta alternativa integra clareza e adaptação: há um núcleo observável, mas também margens, apoio e revisão baseados em evidências. As demais confundem sustentabilidade com rigidez, vagueza ou dependência de motivação."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: desenho pessoal de rotina sustentável",
+    "challenge": "Use os sete registros do Book para transformar uma rotina real, escolhida por você, em um plano integrado de teste e revisão. Conecte observação, sinal, ação pequena, ambiente, fricção, apoio, consistência flexível, recuperação, acompanhamento e margens. Apresente contexto, decisões e evidências; diferencie fatos de hipóteses, reconheça limites e defina como saberá se deve continuar, adaptar ou pausar. Não faça diagnóstico, não prometa resultado de saúde e não trate seu desenho como regra para outras pessoas.",
+    "deliverable": "Entregue um documento pessoal aplicável de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres: contexto e objetivo da rotina; síntese dos sete Book entries; mapa de sinais e ações; redesenho de ambiente e fricção; regra mínimo-padrão-expansão; plano para um dia difícil; tabela de cinco oportunidades ou plano de acompanhamento; margens, apoio, privacidade e data de revisão. Inclua uma justificativa final de no mínimo 80 caracteres explicando por que a proposta cabe na sua realidade e qual evidência poderá levar a uma mudança. Identifique fatos, hipóteses, limites e critério de pausa ou redesenho.",
+    "rubric": [
+      "Integração e aplicabilidade: conecta os sete registros em um plano coerente, específico para um contexto real, com sinais, ações pequenas, ambiente, apoio, alternativas e margens observáveis.",
+      "Evidências e limites: distingue fatos de hipóteses, documenta contexto e acompanhamento, reconhece incertezas, privacidade, impacto e limites sem fazer diagnóstico ou promessas indevidas.",
+      "Revisão sustentável: define critério de continuidade, adaptação e pausa, próximo passo datado e revisão baseada em evidências, sem depender de perfeição ou de uma força de vontade universal."
+    ]
+  }
+}

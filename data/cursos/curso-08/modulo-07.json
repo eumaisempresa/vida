@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Apresentar evidências e iniciar o próximo ciclo",
+  "outcome": "Uma síntese de progresso que conecta objetivo, tentativas, feedback e contexto, distingue fatos de hipóteses e define critério para revisão e próximo ciclo.",
+  "lesson": "Progresso não é apenas sensação de confiança nem precisa ser linear. É uma conclusão provisória apoiada por evidências comparáveis: uma tarefa realizada com menos apoio, mais clareza, maior consistência ou em contexto um pouco mais exigente. Reúna a linha de base, os registros de prática, feedbacks e adaptações. Mostre o que mudou, em quais condições e o que ainda não foi testado. Uma pessoa pode melhorar a estrutura de uma apresentação em ambiente conhecido e ainda precisar de prática quando surgem perguntas; ambas as afirmações podem ser verdadeiras.\n\nAo apresentar evidências, diferencie fato, interpretação e hipótese. “Na tentativa 4, concluí em três minutos e usei dois exemplos” é fato registrado; “estou pronto para qualquer público” é uma generalização que exige outras situações. Inclua limites: amostra pequena, critério ainda subjetivo, contexto protegido, feedback de uma única fonte ou interrupções. Limite não invalida o avanço; torna a decisão honesta e útil para o próximo ciclo.\n\nFeche com uma decisão: consolidar, aumentar dificuldade, mudar contexto, buscar novo feedback ou revisar a própria competência escolhida. Defina um critério e uma data de revisão, não uma promessa de perfeição. Faça um teste final de quinze minutos: compare a primeira e a última amostra usando os mesmos critérios e escreva três frases — o que sei, o que suponho e o que farei a seguir. Se a evidência não sustentar avanço, isso também é resultado: ajuste o método, o bloco ou a linha de base sem reduzir sua dignidade ao desempenho.",
+  "activity": "Em 30–35 minutos, selecione a amostra inicial e a mais recente, além de dois registros de tentativa ou feedback. Compare-as com os mesmos critérios, escreva três avanços ou achados, duas limitações e uma hipótese para o próximo ciclo. Defina uma decisão, um próximo bloco e uma data de revisão. Artefato observável: síntese de progresso de uma página com evidências anexadas ou vinculadas.",
+  "book_prompt": "No registro 7 do Book, apresente a comparação entre sua linha de base e a evidência mais recente, usando os mesmos critérios e indicando contexto, data e apoios. Separe fatos, interpretações e hipóteses; descreva o que mudou, o que não mudou, duas limitações da amostra e a decisão para o próximo ciclo. Termine com um objetivo revisado, o próximo bloco de prática, a evidência esperada e a data em que você decidirá manter, ampliar ou mudar o plano.",
+  "quiz": {
+    "question": "Qual síntese sustenta melhor uma decisão sobre o próximo ciclo de desenvolvimento?",
+    "options": [
+      "Sinto que evoluí bastante, então vou aumentar a dificuldade sem revisar os registros.",
+      "Comparei amostras com critérios iguais, registrei contexto e limites e defini uma revisão.",
+      "A primeira tentativa foi inferior à última, logo a competência está completamente consolidada.",
+      "Recebi elogios, portanto não preciso de outro feedback nem de um novo teste."
+    ],
+    "answer_index": 1,
+    "explanation": "A terceira alternativa conecta evidência, critério, contexto e limite a uma decisão revisável. Sensação, uma comparação isolada ou elogios podem ser sinais úteis, mas não sustentam sozinhos uma conclusão ampla nem indicam como continuar."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

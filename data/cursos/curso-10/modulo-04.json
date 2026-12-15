@@ -1,0 +1,22 @@
+{
+  "number": 4,
+  "title": "Compromissos e limites para uma fase temporária",
+  "outcome": "Acordo pessoal de compromissos essenciais, adiáveis e recusáveis, com limites temporários comunicáveis e data de revisão.",
+  "lesson": "Uma transição costuma exigir uma versão temporária da vida, não uma solução definitiva imediata. Para isso, é útil revisar compromissos por função e custo. Classifique-os como essenciais agora, importantes mas adiáveis, delegáveis, reduzíveis ou não necessários neste período. “Essencial” não quer dizer tudo que parece urgente; significa algo cuja ausência produziria uma consequência que você realmente precisa evitar. Um compromisso pode ser importante e ainda assim ter frequência menor, duração reduzida ou outra pessoa envolvida.\n\nLimites são condições explícitas para proteger tempo, energia e relações. Eles ficam mais claros quando descrevem comportamento e prazo: “até o fim do mês, não assumirei novos encontros à noite; responderei propostas no sábado”. Um limite não é uma tentativa de controlar a emoção ou a reação alheia. É uma informação sobre sua disponibilidade e sobre o que você fará para respeitá-la. O risco é comunicar limites vagos, definitivos demais ou sem considerar responsabilidades compartilhadas. Por isso, trate-os como acordos temporários revisáveis, não como identidade.\n\nFaça um teste com uma semana real. Escolha um compromisso que possa ser reduzido sem prejuízo grave e aplique uma mudança concreta. Observe o que aconteceu, quem foi afetado e qual compensação foi necessária. Se algo for inegociável, registre como restrição e procure outra margem. Esse método evita o erro de montar uma agenda ideal que depende de energia inexistente. Registre também o que ficará deliberadamente fora desta fase. A pergunta não é “como manter tudo?”, e sim “o que merece proteção nesta fase e o que pode ter uma forma menor por algum tempo?”.",
+  "activity": "Em 35 minutos, faça um inventário de compromissos da próxima quinzena. Classifique cada item em essencial, importante, adiável, delegável, reduzível ou dispensável, anotando a consequência prevista. Escolha dois ajustes temporários e escreva como comunicá-los, por quanto tempo valerão e quando serão revisados. Artefato observável: quadro de compromissos com pelo menos dez itens e dois limites datados.",
+  "book_prompt": "No registro 4 do Book, revise seus compromissos da fase de transição e classifique cada um por necessidade, possibilidade de redução, delegação ou adiamento, explicando a consequência relevante. Escolha dois limites temporários: escreva a frase que comunicará, o período de validade, quem pode ser afetado, a alternativa oferecida e a data em que você decidirá manter, ajustar ou encerrar o acordo.",
+  "quiz": {
+    "question": "Qual formulação expressa um limite temporário de modo mais claro e revisável?",
+    "options": [
+      "Nunca mais aceitarei qualquer compromisso que altere minha rotina.",
+      "Vou tentar fazer menos coisas quando perceber que estou cansado.",
+      "Todos precisam entender que minha fase atual é mais importante.",
+      "Até o fim do mês, não assumirei noites novas e revisarei o acordo."
+    ],
+    "answer_index": 0,
+    "explanation": "A quarta alternativa define comportamento, período e revisão, tornando o limite comunicável sem pretender controlar outras pessoas. A primeira é definitiva e ampla; a segunda depende de um sinal vago; a terceira expressa uma expectativa sobre os demais, mas não informa uma ação própria."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

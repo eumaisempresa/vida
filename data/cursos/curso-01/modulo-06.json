@@ -1,0 +1,22 @@
+{
+  "number": 6,
+  "title": "Feedback e perspectivas que ampliam o retrato",
+  "outcome": "Síntese de feedbacks solicitados e perspectivas complementares, separando observações de interpretações e definindo como usá-las.",
+  "lesson": "Uma perspectiva externa pode revelar efeitos que você não percebe, mas não é um veredito sobre sua identidade. Feedback útil é situado: descreve uma situação, comportamento ou resultado e seu impacto, em vez de resumir a pessoa em um adjetivo. Para pedir um retorno, escolha alguém que tenha observado a situação e faça uma pergunta delimitada, como “em que momento minha comunicação facilitou ou dificultou a decisão?”. Explique que você busca exemplos, não uma avaliação total.\n\nCompare seu registro com a perspectiva recebida. Marque convergências, divergências e informações novas. Uma divergência não precisa ser resolvida imediatamente: pode indicar que pessoas ocupam posições diferentes, possuem informações distintas ou foram afetadas de modos diferentes. Considere também o contexto e a qualidade da observação; um comentário isolado não pesa igual a vários exemplos independentes, mas quantidade não transforma opinião em verdade automática. Preserve a privacidade e compartilhe apenas o necessário.\n\nO risco é pedir feedback a alguém com conflito de interesse, usar uma fala para se atacar ou tentar obter validação. Outro risco é coletar dados pessoais de terceiros sem consentimento. Teste em uma conversa curta e voluntária, oferecendo a possibilidade de não responder. Depois, escolha uma observação para verificar por conta própria e um ajuste pequeno para experimentar. Se a conversa envolver assédio, ameaça ou assimetria de poder, não a trate como simples exercício de comunicação; procure suporte adequado e priorize segurança.\n\nPeça autorização antes de registrar ou compartilhar falas identificáveis e prefira uma síntese mínima. O objetivo é ampliar sua percepção, não transformar a pessoa consultada em fonte permanente de aprovação nem expor sua experiência a uma audiência desnecessária.",
+  "activity": "Em 30 minutos, formule uma pergunta de feedback sobre uma situação específica e convide uma pessoa apropriada, sem pressioná-la. Registre o contexto, exemplos citados, convergências, divergências e o que permanece incerto. Produto observável: síntese de uma página, sem dados desnecessários de terceiros, com um ajuste pequeno e uma observação independente para verificá-lo.",
+  "book_prompt": "No registro 6 do seu Book, reúna uma perspectiva complementar sobre uma situação específica, com pergunta delimitada e participação voluntária. Registre contexto e exemplos, separando fala, fato observado e sua interpretação; destaque uma convergência, uma divergência e uma lacuna. Defina a decisão de testar um ajuste pequeno, o próximo passo, como proteger a privacidade envolvida e qual evidência fará você revisar a hipótese.",
+  "quiz": {
+    "question": "Como aproveitar uma divergência entre seu relato e um feedback?",
+    "options": [
+      "Escolher imediatamente a versão mais crítica para evitar qualquer autoengano.",
+      "Registrar contexto, exemplos e posições diferentes antes de testar uma hipótese.",
+      "Descartar o feedback porque apenas você conhece sua experiência interna.",
+      "Pedir a mesma opinião até obter uma resposta unânime entre os participantes."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa preserva a divergência como informação contextual e propõe investigar antes de concluir. A primeira e a terceira transformam uma fonte em autoridade automática; a última confunde unanimidade com evidência e pode pressionar participantes."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

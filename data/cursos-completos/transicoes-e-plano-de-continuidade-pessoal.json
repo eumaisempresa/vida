@@ -1,0 +1,160 @@
+{
+  "course_id": "curso-10",
+  "slug": "transicoes-e-plano-de-continuidade-pessoal",
+  "title": "Transições e Plano de Continuidade Pessoal",
+  "summary": "Um percurso prático para compreender uma mudança de rotina, proteger o que sustenta a vida cotidiana e testar escolhas realistas durante períodos de transição. Ao final, você terá um plano pessoal de continuidade, com apoios, limites, sinais de ajuste e data de revisão.",
+  "objective": "Ao concluir o curso, construir e testar um plano pessoal de continuidade para uma transição concreta, registrando contexto, fatos e hipóteses, distinguindo controle e influência, preservando âncoras e relações, definindo compromissos temporários, executando um experimento de 30 dias e estabelecendo sinais, apoios e critérios verificáveis de revisão.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Nomear a transição e proteger o que permanece",
+      "outcome": "Mapa datado da transição atual, com mudanças observáveis, continuidades importantes, perdas percebidas e perguntas em aberto.",
+      "lesson": "Uma transição não é apenas um evento; é o período em que uma forma conhecida de organizar a vida deixa de funcionar completamente e outra ainda está se formando. Pode envolver mudança de trabalho, moradia, estudo, cuidado, relacionamento, horários ou uma combinação dessas coisas. Nomear a transição com precisão reduz a sensação de que “tudo mudou” e permite separar o que aconteceu, o que está sendo antecipado e o que ainda não se sabe. Em vez de escrever “minha vida está fora do lugar”, experimente “nos próximos dois meses, meu horário de saída muda e terei menos tempo para preparar o jantar”.\n\nToda transição contém continuidade. Pessoas importantes, valores cotidianos, necessidades corporais, responsabilidades e pequenos rituais podem permanecer, ainda que precisem de outra forma. Preservar não significa congelar a rotina nem negar perdas; significa escolher conscientemente o que merece ser carregado. Uma pessoa que passa a estudar à noite talvez não consiga manter o mesmo jantar, mas pode preservar uma refeição compartilhada em três dias da semana. O risco é tentar sustentar tudo ou descartar tudo. O mapa deve admitir ambivalência: algo pode ser desejado e cansativo ao mesmo tempo.\n\nFaça um teste curto: descreva uma mudança usando data, contexto e impacto, depois liste três elementos que você quer manter. Peça a si mesmo uma evidência observável para cada afirmação. Se “preciso de mais tempo” aparecer, converta em uma pergunta: quanto tempo, em quais dias e para qual atividade? Esse primeiro mapa não é diagnóstico nem promessa; é uma fotografia provisória que será revista conforme você observar a transição na prática.",
+      "activity": "Em 30 minutos, escolha uma transição real dos próximos meses e escreva a data ou período em que ela acontece. Divida uma folha em quatro áreas: o que mudou, o que ainda não mudou, o que quero preservar e o que preciso descobrir. Preencha cada área com fatos ou exemplos concretos, marcando hipóteses com um ponto de interrogação. Feche com uma frase que delimite o escopo do curso. Artefato observável: mapa datado com pelo menos cinco itens, três continuidades e duas perguntas abertas.",
+      "book_prompt": "No registro 1 do Book, descreva uma transição pessoal concreta com período, contexto e pessoas ou rotinas afetadas; separe fatos observados, hipóteses e perguntas ainda sem resposta. Liste pelo menos três âncoras, relações ou práticas que você deseja preservar, explique por que cada uma importa no cotidiano e registre a primeira decisão provisória que precisa ser tomada no próximo passo.",
+      "quiz": {
+        "question": "Qual descrição transforma melhor uma sensação ampla de mudança em um ponto de partida trabalhável?",
+        "options": [
+          "Minha vida inteira mudou e preciso reorganizar tudo imediatamente.",
+          "Meu horário de saída muda por dois meses, reduzindo o tempo de jantar.",
+          "A transição será tranquila porque mudanças costumam se acomodar sozinhas.",
+          "O principal é escolher uma rotina perfeita antes de começar a mudança."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa delimita período, mudança observável e impacto cotidiano, criando um objeto que pode ser acompanhado. A primeira amplia o problema sem evidência; a terceira terceiriza a adaptação; e a quarta tenta resolver a incerteza com perfeição antes de observar o contexto."
+      },
+      "references": []
+    },
+    {
+      "number": 2,
+      "title": "Separar controle, influência e incerteza",
+      "outcome": "Quadro de decisões da transição, distinguindo ações sob controle, conversas ou pedidos de influência e fatores externos a acompanhar.",
+      "lesson": "Em uma transição, energia se perde quando toda variável recebe o mesmo tratamento. Uma distinção prática é separar três círculos. No círculo de controle estão ações que dependem principalmente de você, como registrar horários, preparar uma bolsa ou escolher quando revisar um compromisso. No círculo de influência estão situações que dependem de conversa, negociação ou colaboração, como combinar uma troca de tarefas. Fora desses círculos ficam fatores externos: decisões de outras pessoas, prazos institucionais, trânsito, clima ou acontecimentos que você pode acompanhar, mas não comandar. A distinção não elimina frustração; ela melhora a escolha do próximo movimento.\n\nA mesma situação pode ter partes nos três círculos. “Ter menos tempo” pode ser externo, mas decidir qual tarefa será reduzida está sob seu controle; conversar sobre uma divisão de cuidados pertence à influência. Não confunda controle com culpa. Se algo está no seu círculo de controle, isso não significa que você tenha obrigação de fazer tudo nem que um resultado ruim seja falha moral. Também não trate influência como garantia: pedir com clareza abre uma possibilidade, não determina a resposta.\n\nTeste o quadro com uma decisão pequena. Escreva o resultado desejado, liste os fatores envolvidos e classifique cada um. Para o controle, escolha uma ação de até 15 minutos. Para a influência, formule um pedido específico, com contexto e alternativa. Para o externo, defina o que observar e quando parar de ruminar. O quadro é uma ferramenta de foco, não uma promessa de segurança. Se a classificação mudar após uma conversa ou fato novo, atualize-a sem considerar isso um fracasso.",
+      "activity": "Em 30 minutos, escolha três tensões do mapa anterior e desenhe três colunas: controle, influência e externo. Para cada item, escreva a evidência que justifica a classificação. Defina uma ação controlável, um pedido de influência e um sinal externo a acompanhar. Revise se alguma frase está culpando você por algo que depende de outras pessoas. Artefato observável: matriz com no mínimo nove itens, três ações e três datas ou condições de acompanhamento.",
+      "book_prompt": "No registro 2 do Book, escolha três decisões ou tensões da transição e distribua seus fatores entre controle, influência e externo, justificando cada classificação com contexto e evidência. Registre uma ação pequena sob seu controle, um pedido negociável a outra pessoa e um fator que será apenas acompanhado; anote também o que você fará se a resposta ou condição externa for diferente do esperado.",
+      "quiz": {
+        "question": "Qual exemplo usa corretamente a distinção entre controle, influência e fatores externos?",
+        "options": [
+          "Controlar a resposta de outra pessoa ao pedido feito sobre a nova rotina.",
+          "Influenciar um acordo de tarefas por meio de conversa e alternativas claras.",
+          "Tratar um prazo externo como controlável para manter motivação pessoal.",
+          "Ignorar fatores externos porque planejar já resolve toda incerteza."
+        ],
+        "answer_index": 2,
+        "explanation": "A distinção correta reconhece que você pode influenciar um acordo, mas não controlar a resposta nem transformar um prazo externo em escolha pessoal. A primeira exagera o controle; a terceira confunde motivação com poder real; a quarta abandona uma parte relevante do planejamento."
+      },
+      "references": []
+    },
+    {
+      "number": 3,
+      "title": "Âncoras, relações e continuidade mínima",
+      "outcome": "Plano de continuidade mínima que protege práticas essenciais, relações significativas e formas flexíveis de pedir ou oferecer apoio.",
+      "lesson": "Âncoras são práticas, lugares, pessoas ou sinais que ajudam a reconhecer uma continuidade quando o entorno muda. Elas não precisam ser grandes hábitos: podem ser o café sem tela, uma ligação semanal, uma caminhada curta, o cuidado com um objeto ou dez minutos de silêncio entre atividades. Uma âncora funciona quando é significativa e possível, não quando parece admirável no papel. Durante uma mudança de moradia, por exemplo, manter o mesmo horário de conversa com alguém pode oferecer mais continuidade do que tentar reproduzir toda a rotina anterior.\n\nRelações também precisam de tradução. Pessoas próximas podem não saber de que apoio você precisa, e “me ajude mais” é difícil de transformar em ação. Um pedido melhor descreve situação, contribuição concreta, duração e possibilidade de recusa ou negociação: “nas próximas três semanas, você consegue assumir a compra de terça? Se não, podemos trocar por outra tarefa”. Apoio não é apenas receber; também inclui comunicar limites para que a relação não dependa de adivinhação. Preserve privacidade e compartilhe somente o necessário para a combinação.\n\nEscolha duas âncoras de naturezas diferentes: uma individual e uma relacional. Teste-as por sete dias, sem exigir que funcionem perfeitamente. Observe se cabem no momento, se aliviam ou pesam e qual ajuste seria necessário. O risco é transformar âncora em obrigação rígida ou usar uma relação como único suporte. Por isso, registre alternativas simples e aceite que uma prática pode mudar de forma mantendo sua função. Continuidade é capacidade de adaptação com algum fio reconhecível, não repetição literal do passado.",
+      "activity": "Em 30 minutos, liste seis práticas ou relações que sustentaram você em períodos comuns e selecione duas para preservar durante a transição. Para cada uma, defina versão mínima, frequência, duração e sinal de que está sendo útil. Escreva um pedido de apoio específico para uma pessoa, sem presumir disponibilidade, e uma alternativa caso ela não possa. Artefato observável: cartão de continuidade com duas âncoras, um pedido e um plano B.",
+      "book_prompt": "No registro 3 do Book, documente duas âncoras que você quer carregar para a transição, indicando função cotidiana, versão mínima, frequência e alternativa caso a forma original não caiba. Registre uma relação a preservar, o pedido concreto que você fará, a resposta recebida ou esperada e o limite que evita transformar apoio em cobrança ou dependência exclusiva.",
+      "quiz": {
+        "question": "O que torna uma âncora pessoal mais sustentável durante uma mudança?",
+        "options": [
+          "Exigir que a prática mantenha exatamente a forma da rotina anterior.",
+          "Escolher a prática mais ambiciosa para compensar todas as perdas.",
+          "Definir uma versão significativa, pequena e adaptável ao contexto real.",
+          "Concentrar toda a continuidade em uma única pessoa de confiança."
+        ],
+        "answer_index": 3,
+        "explanation": "Uma âncora sustentável preserva função e significado em uma escala possível, podendo mudar de forma. A primeira confunde continuidade com repetição; a segunda aumenta pressão; e a quarta cria dependência excessiva e deixa o plano frágil se essa pessoa não estiver disponível."
+      },
+      "references": []
+    },
+    {
+      "number": 4,
+      "title": "Compromissos e limites para uma fase temporária",
+      "outcome": "Acordo pessoal de compromissos essenciais, adiáveis e recusáveis, com limites temporários comunicáveis e data de revisão.",
+      "lesson": "Uma transição costuma exigir uma versão temporária da vida, não uma solução definitiva imediata. Para isso, é útil revisar compromissos por função e custo. Classifique-os como essenciais agora, importantes mas adiáveis, delegáveis, reduzíveis ou não necessários neste período. “Essencial” não quer dizer tudo que parece urgente; significa algo cuja ausência produziria uma consequência que você realmente precisa evitar. Um compromisso pode ser importante e ainda assim ter frequência menor, duração reduzida ou outra pessoa envolvida.\n\nLimites são condições explícitas para proteger tempo, energia e relações. Eles ficam mais claros quando descrevem comportamento e prazo: “até o fim do mês, não assumirei novos encontros à noite; responderei propostas no sábado”. Um limite não é uma tentativa de controlar a emoção ou a reação alheia. É uma informação sobre sua disponibilidade e sobre o que você fará para respeitá-la. O risco é comunicar limites vagos, definitivos demais ou sem considerar responsabilidades compartilhadas. Por isso, trate-os como acordos temporários revisáveis, não como identidade.\n\nFaça um teste com uma semana real. Escolha um compromisso que possa ser reduzido sem prejuízo grave e aplique uma mudança concreta. Observe o que aconteceu, quem foi afetado e qual compensação foi necessária. Se algo for inegociável, registre como restrição e procure outra margem. Esse método evita o erro de montar uma agenda ideal que depende de energia inexistente. Registre também o que ficará deliberadamente fora desta fase. A pergunta não é “como manter tudo?”, e sim “o que merece proteção nesta fase e o que pode ter uma forma menor por algum tempo?”.",
+      "activity": "Em 35 minutos, faça um inventário de compromissos da próxima quinzena. Classifique cada item em essencial, importante, adiável, delegável, reduzível ou dispensável, anotando a consequência prevista. Escolha dois ajustes temporários e escreva como comunicá-los, por quanto tempo valerão e quando serão revisados. Artefato observável: quadro de compromissos com pelo menos dez itens e dois limites datados.",
+      "book_prompt": "No registro 4 do Book, revise seus compromissos da fase de transição e classifique cada um por necessidade, possibilidade de redução, delegação ou adiamento, explicando a consequência relevante. Escolha dois limites temporários: escreva a frase que comunicará, o período de validade, quem pode ser afetado, a alternativa oferecida e a data em que você decidirá manter, ajustar ou encerrar o acordo.",
+      "quiz": {
+        "question": "Qual formulação expressa um limite temporário de modo mais claro e revisável?",
+        "options": [
+          "Nunca mais aceitarei qualquer compromisso que altere minha rotina.",
+          "Vou tentar fazer menos coisas quando perceber que estou cansado.",
+          "Todos precisam entender que minha fase atual é mais importante.",
+          "Até o fim do mês, não assumirei noites novas e revisarei o acordo."
+        ],
+        "answer_index": 0,
+        "explanation": "A quarta alternativa define comportamento, período e revisão, tornando o limite comunicável sem pretender controlar outras pessoas. A primeira é definitiva e ampla; a segunda depende de um sinal vago; a terceira expressa uma expectativa sobre os demais, mas não informa uma ação própria."
+      },
+      "references": []
+    },
+    {
+      "number": 5,
+      "title": "Escolher um experimento de 30 dias",
+      "outcome": "Experimento pessoal de 30 dias com hipótese, ação mínima, indicadores cotidianos, proteção contra excesso e critério de aprendizagem.",
+      "lesson": "Um experimento de 30 dias transforma uma intenção em uma oportunidade de aprender sem exigir uma decisão para sempre. Ele precisa responder a uma pergunta concreta, como “uma preparação de dez minutos à noite reduz a correria da manhã?” ou “uma conversa semanal ajuda a manter a relação durante a mudança?”. A hipótese não é uma promessa: é uma explicação provisória que será confrontada com observação. Defina uma ação mínima, frequência, duração e contexto, para que o teste seja possível mesmo em dias imperfeitos.\n\nEscolha poucos sinais. Eles podem ser contagens simples, notas de esforço, registros de presença, atrasos evitados ou uma frase sobre o que facilitou e dificultou. Não transforme o experimento em um sistema total de medição. Um bom desenho inclui proteção contra excesso e excesso de cobrança: limite de tempo, versão reduzida para dias difíceis e regra para pausar. Se a experiência envolve outra pessoa, combine o teste e preserve a possibilidade de recusa. O resultado pode ser “não funciona assim”, “funciona em certas condições” ou “ainda não há evidência suficiente”.\n\nAntes de começar, escreva o que mudará e o que permanecerá constante, tanto quanto possível. Depois de sete, quinze e trinta dias, faça revisões curtas. O risco é abandonar o teste ao primeiro desvio ou continuar apenas para provar que a ideia estava certa. A pergunta de aprendizagem é mais valiosa que a defesa da hipótese. Um experimento pessoal deve ser pequeno o bastante para caber na vida e honesto o bastante para permitir mudança de rumo.",
+      "activity": "Em 30 minutos, escolha uma hipótese ligada às âncoras, compromissos ou limites anteriores. Escreva pergunta, ação mínima, duração de 30 dias, frequência, indicador simples, versão reduzida, regra de pausa e três datas de revisão. Verifique se outra pessoa precisa consentir ou combinar participação. Artefato observável: ficha de experimento com critérios de aprendizagem escritos antes do início.",
+      "book_prompt": "No registro 5 do Book, apresente seu experimento de 30 dias com contexto, pergunta, hipótese e ação mínima; defina frequência, duração, dois sinais observáveis, versão reduzida para dias difíceis, regra de pausa e revisões nos dias 7, 15 e 30. Explique qual evidência faria você manter, ajustar ou abandonar a hipótese, sem prometer um resultado antecipadamente.",
+      "quiz": {
+        "question": "Qual desenho oferece melhor chance de aprender com um experimento pessoal de 30 dias?",
+        "options": [
+          "Mudar várias rotinas ao mesmo tempo para acelerar qualquer resultado percebido.",
+          "Definir uma pergunta, uma ação mínima, poucos sinais e datas de revisão.",
+          "Manter a hipótese mesmo quando os registros mostrarem dificuldade persistente.",
+          "Avaliar somente no último dia, evitando que observações intermediárias influenciem."
+        ],
+        "answer_index": 1,
+        "explanation": "Uma pergunta delimitada, ação mínima, poucos sinais e revisões intermediárias tornam possível observar condições e ajustar sem confundir tudo. A primeira impede atribuir efeitos; a terceira protege a hipótese em vez de aprender; a quarta perde oportunidades de correção durante o percurso."
+      },
+      "references": []
+    },
+    {
+      "number": 6,
+      "title": "Sinais de ajuste e rede de apoio",
+      "outcome": "Painel pessoal de sinais verdes, amarelos e vermelhos, com respostas proporcionais, contatos de apoio e limites de decisão.",
+      "lesson": "Um plano de continuidade não deve depender de perceber tudo no limite. Sinais antecipados ajudam a ajustar enquanto ainda existe margem. Organize-os em três faixas: verde indica funcionamento aceitável; amarelo indica tensão repetida que pede redução, conversa ou revisão; vermelho indica que o plano precisa ser interrompido ou que é hora de buscar apoio apropriado. Os sinais devem ser observáveis, não rótulos sobre seu caráter. “Estou falhando” é amplo; “há quatro dias não consigo cumprir a âncora mínima e estou cancelando conversas importantes” fornece informação para agir.\n\nPara cada sinal, escreva uma resposta proporcional e um prazo. Um amarelo pode levar a reduzir a frequência do experimento, renegociar um compromisso ou pedir ajuda prática. Um vermelho pode exigir pausar uma decisão, sair de uma situação inadequada ou procurar um canal de apoio de confiança, conforme o contexto. Não use esta ferramenta para diagnosticar você ou outra pessoa. Ela organiza percepção e decisão; situações de risco, sofrimento intenso ou urgência pedem ajuda profissional ou serviço apropriado, e não devem ser resolvidas apenas com um plano pessoal.\n\nMapeie apoio em camadas: alguém para escuta, alguém para ajuda concreta e um recurso profissional ou comunitário que você pesquisaria se necessário. Combine privacidade: diga o que pode ser compartilhado e o que fica reservado. Teste o painel com um exemplo recente e pergunte se a resposta seria realmente executável. O risco é criar alarmes demais ou depender de uma única pessoa. Sinais úteis são poucos, específicos e ligados a ações que você aceita realizar.",
+      "activity": "Em 30 minutos, crie um painel com três sinais verdes, três amarelos e dois vermelhos relacionados ao seu experimento e à transição. Para cada sinal, escreva resposta, prazo e pessoa ou recurso de apoio possível. Faça uma simulação de um sinal amarelo e revise se a ação é proporcional, privada e executável. Artefato observável: painel de ajuste datado, com rede de apoio em pelo menos duas camadas.",
+      "book_prompt": "No registro 6 do Book, defina sinais pessoais observáveis de funcionamento, tensão e necessidade de interrupção, separando faixas verde, amarela e vermelha. Para cada sinal, registre a evidência que o mostraria, a ação proporcional, o prazo de resposta e a pessoa ou recurso de apoio; explicite limites de privacidade e quando um plano pessoal não basta para a situação.",
+      "quiz": {
+        "question": "Qual característica torna um sinal de ajuste mais útil para um plano pessoal?",
+        "options": [
+          "Ser uma avaliação ampla sobre força, disciplina ou valor pessoal.",
+          "Ser tão específico que qualquer variação seja tratada como crise.",
+          "Descrever uma observação concreta ligada a uma resposta proporcional.",
+          "Depender de uma única pessoa para decidir o que todos os sinais significam."
+        ],
+        "answer_index": 2,
+        "explanation": "Sinais observáveis e ligados a respostas proporcionais permitem ajustar antes de transformar uma dificuldade em julgamento pessoal. A primeira é vaga e moralizante; a segunda cria alarmes excessivos; a quarta concentra interpretação e apoio em uma única fonte."
+      },
+      "references": []
+    },
+    {
+      "number": 7,
+      "title": "Consolidar o plano e revisar a continuidade",
+      "outcome": "Plano pessoal integrado de continuidade, com contexto, decisões, experimento, apoios, limites, evidências e calendário de revisão.",
+      "lesson": "Consolidar não é produzir um documento bonito; é reunir decisões suficientes para atravessar uma fase com menos improviso e mais capacidade de ajuste. O plano deve responder: que transição está acontecendo, o que permanece, o que você controla ou influencia, quais âncoras e relações serão protegidas, quais compromissos assumem forma temporária, qual experimento está em curso, que sinais acionam ajustes e quem pode apoiar. Inclua datas, porque um plano sem horizonte tende a virar uma regra indefinida.\n\nSepare fato, hipótese e escolha. Fato pode ser uma mudança de horário já comunicada; hipótese pode ser que a preparação noturna reduza a correria; escolha pode ser testar essa preparação por 30 dias. Essa separação torna o documento honesto e facilita revisão. Inclua também o que o plano não cobre: responsabilidades de terceiros, eventos imprevisíveis, decisões que exigem negociação ou qualquer situação que pede apoio especializado. Limites explícitos evitam que um roteiro pessoal seja usado como resposta universal.\n\nFaça uma revisão em duas camadas. A revisão curta verifica se o plano ainda cabe na semana e se algum sinal pede ajuste imediato. A revisão de marco, ao fim do experimento ou da fase, pergunta o que funcionou, sob quais condições, qual custo teve e o que deve continuar, mudar ou ser encerrado. Preserve evidências pequenas, inclusive falhas, recusas e mudanças de contexto. A continuidade pessoal cotidiana diária não é voltar ao ponto anterior; é construir uma forma sustentável de seguir, mantendo o que importa e permitindo que o próximo ciclo seja mais informado.",
+      "activity": "Em 35 minutos, reúna os seis registros anteriores e monte um plano de uma a duas páginas. Organize-o em contexto, continuidades, círculos de ação, compromissos e limites, experimento, sinais, apoios e revisões. Marque cada afirmação como fato, hipótese ou decisão. Faça uma leitura final procurando promessas absolutas, dados sem fonte pessoal ou tarefas sem responsável. Artefato observável: versão 1.0 do plano, com data de início e duas revisões agendadas.",
+      "book_prompt": "No registro 7 do Book, consolide os seis aprendizados anteriores em um plano pessoal aplicável: contexto da transição, fatos e hipóteses, o que permanece, controles e influências, âncoras, compromissos temporários, experimento de 30 dias, sinais, apoios e limites. Registre a decisão atual, o próximo passo executável e os critérios e datas para revisar, manter, ajustar ou encerrar o plano.",
+      "quiz": {
+        "question": "Qual elemento melhor demonstra que um plano de continuidade está pronto para ser revisado, e não apenas arquivado?",
+        "options": [
+          "Uma descrição inspiradora da pessoa que você pretende se tornar.",
+          "Uma lista extensa de hábitos para cobrir todas as possibilidades.",
+          "Uma promessa de manter o plano mesmo se o contexto mudar.",
+          "Decisões datadas, sinais observáveis e critérios para manter ou ajustar."
+        ],
+        "answer_index": 3,
+        "explanation": "Datas, sinais e critérios transformam o plano em um acordo provisório que pode produzir aprendizagem e orientar decisões. A primeira inspira, mas não orienta revisão; a segunda aumenta complexidade; a terceira trata adaptação como desvio, justamente o que um plano de transição precisa acolher."
+      },
+      "references": []
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: plano pessoal de continuidade para uma transição real",
+    "challenge": "Use os sete registros do Book para construir um plano integrado para uma transição pessoal concreta, atual ou prevista, com horizonte de pelo menos 30 dias. Conecte o mapa da transição, a distinção entre controle e influência, as âncoras e relações, os compromissos temporários, o experimento, os sinais de ajuste e o apoio. Diferencie fatos, hipóteses e escolhas; declare limites do plano e defina como uma revisão poderá mudar a decisão. O artefato deve ser aplicável à vida cotidiana, não um diagnóstico, uma promessa de desempenho ou uma solução universal.",
+    "deliverable": "Entregue um plano pessoal de continuidade de 3 a 5 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres, contendo: contexto e período da transição; o que muda e o que permanece; fatos, hipóteses e lacunas; fatores sob controle, influência e fora de controle; duas âncoras e uma relação com pedido de apoio; compromissos classificados e dois limites temporários; experimento de 30 dias com ação mínima, sinais e revisões; painel de ajuste e rede de apoio; decisão atual, próximo passo e critério de revisão. Acrescente uma justificativa de no mínimo 80 caracteres explicando por que o plano é realista agora, o que ele não cobre e qual evidência poderia levar você a ajustá-lo.",
+    "rubric": [
+      "Integração e evidências: conecta os sete registros, distingue fatos, hipóteses e escolhas e usa exemplos, datas ou observações concretas sem apresentar suposições como certezas.",
+      "Aplicabilidade e cuidado: propõe âncoras, limites, experimento, apoios e respostas a sinais que cabem no contexto descrito, respeitando relações, privacidade, incertezas e limites do aconselhamento pessoal.",
+      "Revisão e aprendizagem: define próximo passo, indicadores ou sinais observáveis, critérios e datas de revisão, mostrando como manter, ajustar ou encerrar o plano diante de evidência nova."
+    ]
+  }
+}

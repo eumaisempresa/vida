@@ -1,0 +1,22 @@
+{
+  "number": 4,
+  "title": "Forças e recursos demonstrados",
+  "outcome": "Inventário de forças e recursos sustentado por episódios concretos, condições de uso e limites de transferência.",
+  "lesson": "Uma força pessoal, neste curso, não é um elogio abstrato nem uma etiqueta permanente. É uma capacidade demonstrada em uma situação concreta, com recursos que ajudaram a produzir determinado resultado. Se você conseguiu conduzir uma conversa difícil, a evidência pode incluir preparação, perguntas feitas, tempo reservado e acordo registrado. O recurso pode ser uma pessoa, ferramenta, conhecimento, ambiente, rotina ou qualidade de atenção. Descrever a combinação é mais útil do que concluir “sou bom em comunicação”.\n\nUse a estrutura situação–ação–resultado–recurso. A situação delimita o contexto; a ação mostra o que você fez; o resultado registra o que mudou, sem atribuir todo o efeito a si; o recurso identifica o apoio utilizado. Inclua também o limite: em que condições a mesma capacidade talvez não se transfira? Uma habilidade de planejamento demonstrada em uma tarefa curta não prova que um sistema funciona para toda a vida. Reconhecer dependências torna a leitura mais honesta e protege contra a pressão de performar sempre.\n\nO risco aqui é transformar forças em obrigação: “se já consegui uma vez, devo conseguir sempre”. Outro é apagar ajuda recebida para parecer autossuficiente. Para testar a utilidade do inventário, escolha uma força evidenciada e aplique apenas um componente dela em uma situação parecida, anotando condições e resultado. O objetivo é aprender onde o recurso funciona, não criar uma nota ou ranking de valor pessoal. Se o resultado variar, isso acrescenta informação sobre contexto, não prova de fracasso.\n\nTambém vale registrar resultados que dependiam de colaboração, acaso ou estrutura disponível. A força não precisa ser individual nem constante para ser útil; saber pedir, combinar e aproveitar apoio pode ser parte importante do recurso demonstrado.",
+  "activity": "Em 30 minutos, selecione três episódios recentes em que algo avançou. Para cada um, registre situação, ação, resultado observável, recurso usado, apoio recebido e limite de transferência. Identifique a evidência concreta, não apenas adjetivos. Produto observável: inventário de três forças contextualizadas e um componente a testar em situação semelhante.",
+  "book_prompt": "No registro 4 do seu Book, documente três episódios em que você contribuiu para um resultado, usando situação, ação, resultado, recurso, apoio recebido e limite de transferência. Cite evidências concretas e reconheça fatores externos. Escolha um recurso para reutilizar em contexto semelhante, descreva a decisão e o próximo passo datado, e defina qual observação indicará que ele foi útil sem prometer repetição automática.",
+  "quiz": {
+    "question": "Qual registro sustenta uma força sem transformá-la em característica permanente?",
+    "options": [
+      "Em uma reunião de terça, preparei perguntas, ouvi duas posições e registrei um acordo.",
+      "Sou excelente em conversas porque tenho facilidade natural com pessoas.",
+      "Minha principal força é liderar, mesmo quando não há resultado observável.",
+      "Consigo resolver qualquer conflito quando decido usar minha competência."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta opção apresenta situação, ações específicas e um resultado verificável, permitindo reconhecer uma capacidade contextual. As outras fazem afirmações gerais, apelam a uma característica natural ou prometem alcance ilimitado sem evidência suficiente."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

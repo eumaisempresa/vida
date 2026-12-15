@@ -1,0 +1,34 @@
+{
+  "number": 4,
+  "title": "Reconhecer limites e buscar atendimento",
+  "outcome": "Critérios pessoais de escalonamento e roteiro de busca por canais oficiais, distinguindo autocuidado, consulta e urgência.",
+  "lesson": "Autocuidado pode organizar o cotidiano, mas não deve virar barreira ao atendimento. Um limite útil é perguntar se há sofrimento persistente, piora, prejuízo relevante no funcionamento, risco à segurança, sintoma novo intenso ou necessidade que excede o que você consegue manejar. Essas perguntas não diagnosticam; ajudam a decidir o próximo canal. Mudanças em corpo, humor, sono ou comportamento têm causas variadas e não devem ser classificadas por listas da internet.\n\nNo Brasil, a Atenção Básica é uma porta de entrada do SUS, e a Rede de Atenção Psicossocial articula serviços de saúde mental. Os CAPS são serviços públicos abertos à comunidade e podem acolher pessoas em intenso sofrimento psíquico; o Ministério da Saúde informa possibilidades de procura direta e encaminhamento. Para uma situação urgente ou risco imediato, não espere o próximo registro: acione emergência local, SAMU 192 ou vá a um serviço de urgência conforme orientação oficial.\n\nPlanejar atendimento não significa declarar incapacidade. Significa reconhecer que informação, exame, escuta qualificada e proteção podem ser necessários. Liste o que levar: quando começou, o que mudou, impacto na rotina, medicamentos ou condições relevantes e perguntas. Não suspenda, inicie ou ajuste tratamento por conta própria. Se a barreira for transporte, custo, idioma, deficiência, estigma ou segurança, registre-a e procure apoio da rede, da UBS ou da Secretaria de Saúde.\n\nTeste um roteiro de decisão com um caso hipotético, não com exposição pública: ‘se piorar X, contatarei Y; se houver risco imediato, farei Z’. Revise os contatos com fonte oficial e combine, se possível, uma pessoa de confiança. O critério é tornar o caminho executável, não produzir certeza sobre a causa.",
+  "activity": "Em 30 minutos, crie um cartão de decisão em três níveis: continuar observando com cuidado, marcar atendimento e buscar urgência. Para cada nível, escreva sinais descritivos, canal oficial, informação a levar e barreira possível. Verifique contatos no site da Secretaria de Saúde ou SUS. Artefato observável: roteiro de escalonamento datado, sem rótulos diagnósticos e com plano para risco imediato.",
+  "book_prompt": "No Book 4, registre um cenário concreto ou hipotético em que o autocuidado deixa de ser suficiente. Descreva sinais e impacto sem diagnóstico, indique a decisão de canal oficial, a informação que levaria, a barreira a resolver e o próximo passo com prazo. Inclua a distinção entre consulta planejada e urgência, além de uma fonte pública verificada.",
+  "quiz": {
+    "question": "Qual é o melhor uso de critérios para decidir buscar atendimento?",
+    "options": [
+      "Usá-los para confirmar sozinho uma condição e escolher tratamento pela internet.",
+      "Usá-los para esperar indefinidamente, desde que ainda seja possível cumprir algumas tarefas.",
+      "Usá-los para orientar o canal de cuidado diante de persistência, piora, prejuízo ou risco.",
+      "Usá-los para comparar sua intensidade de sofrimento com a de outras pessoas antes de pedir ajuda."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta opção usa critérios como apoio à decisão de cuidado, sem diagnóstico e sem comparação. As demais atrasam atendimento, incentivam autodiagnóstico ou criam um limiar indevido de merecimento.",
+    "_note": "A alternativa correta está no índice 3 conforme a sequência canônica."
+  },
+  "references": [
+    {
+      "label": "Centros de Atenção Psicossocial (CAPS) — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps",
+      "description": "Explica acolhimento, procura direta, encaminhamentos, cuidado contínuo e articulação dos CAPS com UBS, SAMU e outros serviços."
+    },
+    {
+      "label": "Saúde mental — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+      "description": "Apresenta a Rede de Atenção Psicossocial e orienta que situações de crise podem ser atendidas na rede do SUS."
+    }
+  ],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

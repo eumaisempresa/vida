@@ -1,0 +1,22 @@
+{
+  "number": 3,
+  "title": "O terreno real: restrições, recursos e incertezas",
+  "outcome": "Mapa que distingue limites atuais, recursos mobilizáveis, dependências e incertezas que merecem investigação.",
+  "lesson": "Uma visão de vida precisa conversar com o terreno real. Restrições são condições que reduzem opções ou aumentam custos: tempo disponível, dinheiro, localização, responsabilidades, saúde percebida, regras, energia, acesso e compromissos. Recursos são apoios que podem ampliar alternativas: habilidades, relações, conhecimento, equipamentos, margem de tempo, experiências anteriores e espaços de descanso. Incertezas são o que ainda não sabemos, como a reação de alguém, a duração de uma transição ou o custo verdadeiro de uma escolha. Nenhuma dessas categorias define para sempre o que é possível.\n\nConsidere uma pessoa interessada em estudar à noite. Sua restrição pode ser cuidar de uma criança em três dias da semana; um recurso pode ser uma vizinha disposta a trocar apoio; uma incerteza pode ser a carga real de leitura. Se ela registrar apenas “não tenho tempo”, perde informação para negociar e testar. O mapa deve distinguir fato de interpretação: um orçamento registrado é diferente de “nunca conseguirei pagar”; uma agenda observada é diferente de “minha vida é impossível”. Também vale notar restrições negociáveis, temporárias e não negociáveis no curto prazo, sem presumir que toda barreira depende de esforço individual.\n\nO limite é que planejamento não remove condições estruturais, conflitos ou riscos por força de vontade. Não se trata de prescrever condutas nem avaliar saúde, segurança ou finanças como especialista. Um teste cuidadoso pode ser fazer uma conversa, estimar uma semana real, consultar uma fonte apropriada ou executar uma versão menor da atividade. Registre o que mudou e o que permaneceu incerto. A finalidade é tomar decisões mais honestas, não transformar limites em culpa.",
+  "activity": "Em 30 minutos, faça quatro blocos: restrições atuais, recursos existentes, recursos que poderiam ser mobilizados e incertezas. Para cada item, indique evidência, horizonte de validade e grau de controle percebido. Escolha uma incerteza e defina uma investigação de baixo custo, como conversa, observação de agenda ou orçamento simples. Produto observável: mapa com pelo menos quatro itens por bloco e um teste de incerteza agendado.",
+  "book_prompt": "No registro 3, mapeie o terreno da direção escolhida: liste restrições atuais, recursos já disponíveis, recursos que poderiam ser mobilizados, dependências de outras pessoas ou instituições e incertezas. Para cada item, indique contexto, evidência ou fonte, se é temporário ou persistente e quanto controle você tem; destaque uma hipótese que não deve ser tratada como fato. Feche com uma investigação concreta e um próximo passo compatível com seus limites.",
+  "quiz": {
+    "question": "Como registrar adequadamente uma restrição no planejamento pessoal?",
+    "options": [
+      "Descrever a condição, sua evidência, duração provável e margem de negociação existente.",
+      "Tratar toda limitação como falta de esforço que pode ser vencida rapidamente.",
+      "Ignorar o limite até definir uma meta ambiciosa que obrigue uma mudança.",
+      "Concluir que a direção escolhida é impossível sempre que surgir uma barreira."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa torna a restrição concreta e revisável, distinguindo duração e margem de negociação. As demais moralizam, ignoram o terreno ou transformam uma barreira localizada em conclusão definitiva sobre todo o futuro."
+  },
+  "references": [],
+  "course_id": "curso-03",
+  "course_title": "Visão de Vida e Planejamento Pessoal"
+}

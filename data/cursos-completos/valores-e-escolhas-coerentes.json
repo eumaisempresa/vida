@@ -1,0 +1,160 @@
+{
+  "course_id": "curso-02",
+  "slug": "valores-e-escolhas-coerentes",
+  "title": "Valores e Escolhas Coerentes",
+  "summary": "Este curso ajuda a transformar valores escolhidos em critérios observáveis para decisões, compromissos, limites e revisões. A proposta respeita diferentes modos de viver, distingue preferência de obrigação e evita tratar qualquer valor como universal.",
+  "objective": "Ao final, construir e testar um guia pessoal de decisão com valores priorizados, evidências de escolhas passadas, critérios para situações recorrentes, limites e acordos explícitos, além de um processo de revisão sem julgamento moral.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "O que escolho valorizar",
+      "outcome": "Distinguir valores, metas, preferências, expectativas alheias e obrigações contextuais, registrando uma hipótese inicial sobre o que orienta suas escolhas.",
+      "lesson": "Valores são qualidades de direção que uma pessoa decide cultivar, como cuidado, autonomia, honestidade, aprendizagem ou pertencimento. Eles não são metas com linha de chegada: concluir um curso é uma meta; aprender de modo contínuo pode ser um valor. Preferência descreve gosto ou conveniência em uma situação; valor pode influenciar escolhas repetidas, mas não transforma todo desejo em dever. Uma expectativa alheia é o que alguém espera de você, e uma obrigação depende de um acordo, papel ou regra aplicável. Misturar essas categorias costuma produzir culpa ou decisões automáticas.\n\nConsidere Ana, que aceita horas extras para ajudar a equipe. Ela pode estar expressando colaboração, buscando aprovação, cumprindo um acordo de plantão ou apenas evitando conflito. O mesmo comportamento não prova um valor único. Perguntar “o que estou tentando preservar?”, “quem espera isso?” e “o que aconteceria se eu recusasse?” ajuda a separar motivação, pressão e consequência. Nenhuma lista externa deve decidir quais valores são legítimos para você; palavras são hipóteses a serem testadas na própria vida.\n\nHá riscos em transformar valores em rótulos fixos. Dizer “sou uma pessoa livre” pode virar justificativa para ignorar compromissos; dizer “família sempre vem primeiro” pode apagar necessidades próprias ou situações concretas. O teste desta aula é escolher duas situações reais e escrever três interpretações possíveis para cada uma: valor, preferência e expectativa. Compare quais têm evidência no comportamento e quais são apenas narrativas. O objetivo não é encontrar uma essência definitiva, mas ganhar linguagem para decidir com mais consciência.\n\nAo registrar esse teste, observe também se a linguagem usada deixa espaço para mudança: um valor pode orientar sem funcionar como rótulo, e uma decisão pode ser revisada quando novas informações aparecerem.",
+      "activity": "Em 30 minutos, faça três colunas: valor possível, meta ou preferência, expectativa ou obrigação. Liste dez frases que você costuma usar para explicar escolhas recentes, sem julgá-las. Reescreva cada frase em uma categoria provisória e anote a pergunta que falta responder. Produto observável: uma tabela datada com pelo menos seis classificações justificadas e duas hipóteses de valores para investigar.",
+      "book_prompt": "No registro 1 do seu Book, escolha duas escolhas recentes e descreva o contexto, as opções disponíveis, o que você decidiu e quem ou o que influenciou a decisão. Para cada escolha, separe valor possível, meta, preferência, expectativa alheia e obrigação contextual, marcando o que é fato e o que é hipótese. Termine com duas perguntas e um próximo passo pequeno para observar se a hipótese de valor aparece novamente.",
+      "quiz": {
+        "question": "Qual formulação distingue melhor valor de meta e expectativa alheia?",
+        "options": [
+          "Concluir uma formação é uma direção contínua, enquanto aprender é uma cobrança externa.",
+          "Aprender continuamente é uma direção, concluir a formação é um resultado, e aprovação é expectativa.",
+          "Ser aprovado é um valor pessoal, concluir a formação é uma preferência, e aprender é uma meta.",
+          "Ajudar colegas é sempre uma obrigação, enquanto colaboração é apenas uma preferência passageira."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa separa uma qualidade de direção (aprender), um resultado delimitado (concluir) e uma expectativa social (aprovação). As demais trocam categorias ou tratam comportamentos como obrigações universais."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Evidências das escolhas vividas",
+      "outcome": "Reconstruir escolhas passadas com fatos, contexto, pressões, consequências e sinais de coerência, sem usar memória como prova perfeita.",
+      "lesson": "Uma lista de valores pode soar bonita e ainda ter pouca relação com a vida cotidiana. Evidências de escolhas passadas não revelam uma verdade escondida sobre quem você é; ajudam a investigar padrões. Para isso, reconstrua episódios concretos: quando aconteceu, qual era a situação, quais opções existiam, o que você fez, que custo aceitou e que resultado observou. Registre também o que não sabe. Memória é seletiva, e uma escolha isolada pode refletir urgência, medo, informação limitada ou uma obrigação específica.\n\nImagine Bruno, que recusou uma promoção para preservar tempo com seus filhos. A decisão pode indicar cuidado, prioridade familiar, cansaço, desconfiança da liderança ou uma combinação. Em vez de concluir “meu valor é família”, ele pode comparar outros episódios: como escolheu férias, como respondeu a mensagens fora do horário e o que fez quando alguém precisou de apoio. A repetição de critérios, custos aceitos e arrependimentos oferece pistas mais úteis que uma narrativa única.\n\nO risco é transformar retrospectiva em tribunal: elogiar toda escolha alinhada e condenar toda escolha desalinhada. Coerência não significa nunca mudar de ideia nem obter um resultado perfeito. Teste uma reconstrução com alguma evidência externa disponível, como agenda, mensagem, documento ou relato autorizado, sem expor dados de outras pessoas. Depois escreva uma alternativa que você não escolheu e o que ela teria protegido. Esse contraste mostra trade-offs e impede que a análise trate o passado como inevitável.\n\nA comparação fica mais confiável quando você anota também o que teria sido diferente com mais tempo, apoio ou informação; isso evita atribuir ao valor uma escolha que talvez tenha sido produzida apenas pela circunstância.",
+      "activity": "Em 30–35 minutos, selecione três decisões dos últimos seis meses e reconstrua cada uma em seis passos: contexto, opções, escolha, influência, consequência observada e informação ausente. Consulte uma agenda ou registro para confirmar pelo menos uma data. Produto observável: três fichas comparáveis, com um padrão recorrente e uma exceção identificados.",
+      "book_prompt": "No registro 2 do Book, reconstrua três escolhas passadas com contexto, opções reais, decisão tomada, influência de outras pessoas ou circunstâncias, custo aceito e consequência observada. Marque fatos confirmados por agenda, mensagem ou documento e separe hipóteses sobre motivação. Compare os episódios, registre um padrão e uma exceção, e defina um próximo passo para obter evidência sem invadir a privacidade de ninguém.",
+      "quiz": {
+        "question": "Qual uso de escolhas passadas produz evidência mais cuidadosa sobre valores?",
+        "options": [
+          "Escolher o episódio mais marcante e tratá-lo como retrato definitivo da pessoa.",
+          "Avaliar cada decisão como certa ou errada conforme um conjunto fixo de valores.",
+          "Comparar episódios, contextos, custos aceitos, consequências e informações ausentes.",
+          "Perguntar a outras pessoas qual valor elas enxergam e aceitar a resposta como prova."
+        ],
+        "answer_index": 2,
+        "explanation": "Comparar episódios e contextos produz pistas mais robustas sem transformar memória ou opinião alheia em prova definitiva. Um único caso, um julgamento fixo ou uma leitura externa isolada simplificam demais a decisão."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Prioridades quando valores colidem",
+      "outcome": "Explicitar tensões entre valores e escolher uma prioridade provisória com trade-off, condição de proteção e possibilidade de revisão.",
+      "lesson": "Valores úteis podem apontar para direções diferentes na mesma situação. Autonomia pode entrar em tensão com pertencimento; descanso com responsabilidade; transparência com privacidade; estabilidade com experimentação. O conflito não prova que um valor é falso. Ele mostra que decidir exige priorizar em um contexto, considerando consequências e limites. Uma hierarquia universal não resolve isso, porque a prioridade pode mudar conforme a pessoa, o momento e o impacto sobre terceiros.\n\nPense em Carla, convidada a assumir um projeto urgente no fim de semana. Ela valoriza colaboração e recuperação. Pode recusar, aceitar parte do trabalho, negociar prazo ou indicar outra pessoa. Uma boa análise nomeia o que cada opção protege, o que sacrifica, quem é afetado e quais condições tornam o sacrifício aceitável. “Colaboração primeiro” é vago; “aceito uma urgência uma vez, com compensação e aviso prévio nas próximas” é um critério mais observável.\n\nHá risco em chamar toda preferência de conflito moral ou em usar “equilíbrio” para não escolher nada. Faça um teste de priorização: escreva duas opções, o valor protegido por cada uma e o custo que você está disposto a aceitar. Depois formule uma condição de proteção para o valor que ficará em segundo plano e uma data ou sinal para revisar. A prioridade é provisória, não uma sentença sobre seu caráter. Se houver segurança, direitos ou responsabilidades legais envolvidos, não reduza a questão a uma matriz pessoal; procure orientação apropriada.\n\nSe a prioridade envolver outra pessoa, registre sua perspectiva apenas com autorização e sem transformar sua leitura em diagnóstico; o critério deve permanecer aberto a negociação, contexto e revisão posterior.",
+      "activity": "Em 30 minutos, escolha uma decisão recorrente com dois valores em tensão. Desenhe uma matriz com opções, valores protegidos, custos, pessoas afetadas, condição de proteção e sinal de revisão. Compare duas soluções e selecione uma prioridade provisória. Produto observável: matriz preenchida e uma frase de critério no formato ‘quando..., priorizo..., desde que...’. ",
+      "book_prompt": "No registro 3 do Book, documente uma situação concreta em que dois valores escolhidos entram em tensão. Registre contexto, opções, pessoas afetadas, valor protegido e custo de cada opção, distinguindo fatos de hipóteses. Escolha uma prioridade provisória, escreva uma condição que proteja parcialmente o valor secundário e indique o próximo passo, além do sinal ou data que justificará uma revisão.",
+      "quiz": {
+        "question": "Diante de uma tensão entre colaboração e descanso, qual critério é mais observável?",
+        "options": [
+          "Sempre escolher colaboração, porque ajudar pessoas deve superar qualquer necessidade pessoal.",
+          "Escolher descanso quando possível, sem considerar prazo, acordo ou impacto sobre a equipe.",
+          "Buscar equilíbrio em cada caso, evitando declarar qual valor terá prioridade concreta.",
+          "Aceitar urgência limitada com compensação e negociar previamente novos prazos semelhantes."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta alternativa transforma a tensão em condição verificável: delimita a urgência, prevê compensação e cria uma regra de negociação. As outras absolutizam um valor, ignoram contexto ou deixam o critério vago."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Critérios para decisões recorrentes",
+      "outcome": "Converter valores priorizados em critérios simples, sinais de entrada, opções de resposta e regras de exceção para uma decisão repetida.",
+      "lesson": "Um critério de decisão conecta uma situação observável a uma resposta que você está disposto a sustentar. Ele não precisa eliminar a reflexão; serve para reduzir improviso em situações recorrentes, como aceitar convites, responder mensagens de trabalho ou escolher compromissos. Comece pelo gatilho: que sinal indica que a decisão está diante de você? Depois defina perguntas, opções e uma condição de recusa, adiamento ou negociação. O valor entra como qualidade observável, não como slogan.\n\nRafa quer valorizar presença e aprendizagem. Para convites profissionais, seu critério pode perguntar: há tempo protegido na agenda? O encontro oferece aprendizagem relevante? Posso participar sem prometer entrega que não cabe? Se duas respostas forem negativas, ele recusa ou pede outro formato. Isso não transforma toda decisão em planilha; uma exceção pode ser aceita por cuidado com alguém, desde que o custo seja reconhecido e a revisão registrada.\n\nCritérios também falham. Podem ficar rígidos, ignorar mudanças de contexto ou criar falsa precisão com pontuações arbitrárias. Teste por uma semana em uma decisão de baixo risco: aplique o critério, registre a escolha, a surpresa e o que faltou. Não use um critério pessoal para decidir por terceiros nem para contornar acordos legítimos. Ao revisar, preserve a intenção do valor e ajuste o comportamento observável. Um bom critério é curto o bastante para ser lembrado e específico o bastante para orientar uma ação diferente.\n\nDepois do teste, marque quais perguntas foram fáceis de responder e quais exigiram informação ausente; essa diferença mostra se o critério está realmente observável ou apenas parece preciso no papel.",
+      "activity": "Em 30–35 minutos, escolha uma decisão que se repete semanalmente. Escreva o gatilho, três perguntas de triagem, duas respostas possíveis, uma regra de negociação e uma exceção justificada. Simule o critério em dois casos reais recentes. Produto observável: um cartão de decisão de uma página, pronto para testar durante sete dias.",
+      "book_prompt": "No registro 4 do Book, transforme um valor priorizado em um critério para decisão recorrente: descreva o contexto e o sinal de entrada, liste três perguntas observáveis, duas respostas possíveis, uma condição de recusa ou negociação e uma exceção que exigirá julgamento. Teste o cartão em dois casos, registre a decisão e o próximo ajuste necessário, distinguindo resultado observado de expectativa.",
+      "quiz": {
+        "question": "O que torna um valor útil como critério para uma decisão recorrente?",
+        "options": [
+          "Uma frase inspiradora que indique a identidade desejada sem orientar comportamentos específicos.",
+          "Um gatilho observável, perguntas de triagem, resposta possível e regra para exceções.",
+          "Uma pontuação fixa que determine automaticamente a escolha em qualquer contexto semelhante.",
+          "Uma promessa de nunca aceitar custos, conflitos ou mudanças depois de escolher um valor."
+        ],
+        "answer_index": 0,
+        "explanation": "Um critério precisa ligar sinais e perguntas a uma ação revisável, mantendo espaço para exceções. Frases vagas, automação rígida e promessas absolutas não traduzem bem um valor em decisão prática."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Limites, acordos e reciprocidade",
+      "outcome": "Formular limites e acordos que expressem valores sem controlar outras pessoas, incluindo pedido, consequência sob controle próprio e revisão.",
+      "lesson": "Limite é uma declaração sobre o que você fará, aceitará ou interromperá para cuidar de uma condição importante. Acordo é uma coordenação entre pessoas, com expectativas explícitas e possibilidade de renegociação. Ambos podem expressar valores, mas não autorizam controlar a vontade alheia. “Não aceito mensagens de trabalho depois das 20h; responderei no próximo período útil” é limite. “Você está proibido de me escrever” tenta governar a outra pessoa e pode não ser executável.\n\nEm uma república, Luiza valoriza previsibilidade e convivência. Em vez de reclamar que todos são desorganizados, ela propõe um acordo: compras comuns registradas até quarta, divisão definida e revisão no fim do mês. Se alguém não cumprir, ela pode não antecipar a compra ou pedir ajuste, consequências que estão sob seu controle. O acordo precisa considerar poder, dependência e segurança; nem toda relação oferece condições simétricas para negociar.\n\nUm risco é usar linguagem de valores para mascarar punição, isolamento ou superioridade moral. Outro é anunciar um limite que você não consegue sustentar, gerando mais conflito. Teste uma formulação em quatro partes: situação observável, necessidade ou valor, ação que você fará e convite a um acordo quando houver espaço. Registre a resposta sem diagnosticar intenções. Em temas de violência, ameaça, coerção ou risco, priorize canais especializados e segurança; não trate uma conversa como solução suficiente.\n\nUm limite pode ser comunicado com firmeza e respeito, mas sua eficácia depende das condições reais da relação; registre o que você consegue fazer, o que depende de acordo e que apoio seria necessário.",
+      "activity": "Em 30 minutos, escolha uma situação recorrente de convivência. Escreva uma versão de limite e uma de acordo usando situação, valor, ação sob seu controle, pedido e data de revisão. Verifique se a frase evita controlar a outra pessoa e se você consegue cumpri-la. Produto observável: duas formulações revisadas e um plano de comunicação respeitosa.",
+      "book_prompt": "No registro 5 do Book, descreva uma situação concreta em que um valor precisa virar limite ou acordo. Separe fatos de interpretações, escreva o que você fará sob seu controle, formule um pedido ou proposta de reciprocidade e indique consequência realista, contexto de poder e data de revisão. Registre como comunicar e qual será o próximo passo se não houver adesão, sem presumir intenção da outra pessoa.",
+      "references": [
+        {
+          "label": "Ligue 180 — Central de Atendimento à Mulher",
+          "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+          "description": "Canal oficial brasileiro de orientação e denúncia para situações de violência contra mulheres; usado aqui para lembrar que segurança e apoio especializado têm prioridade em situações de risco."
+        }
+      ],
+      "quiz": {
+        "question": "Qual frase expressa melhor um limite sem tentar controlar a outra pessoa?",
+        "options": [
+          "Você não pode me enviar mensagens fora do horário que considero adequado.",
+          "Se receber mensagens após as 20h, responderei somente no próximo período útil.",
+          "Quem respeita a convivência deveria saber sozinho quando pode falar comigo.",
+          "Vou exigir que todos assinem minha regra antes de qualquer conversa futura."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda frase define a ação da própria pessoa e um horário observável. As demais tentam impor comportamento, dependem de leitura de intenção ou ampliam a regra sem negociação. Em situação de risco, é importante buscar apoio especializado."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Revisar sem tribunal moral",
+      "outcome": "Revisar uma escolha com dados, contexto, impacto, aprendizagem e ajuste, distinguindo responsabilidade prática de condenação da pessoa.",
+      "lesson": "Revisar uma escolha é investigar se o critério funcionou nas condições reais, não decidir se você é uma pessoa boa ou ruim. Comece pelo que aconteceu, pelo que você sabia na hora, pelo impacto observado e pelo que ficou fora do seu controle. Depois compare intenção e efeito: uma decisão pode ter sido cuidadosa e ainda produzir um resultado indesejado. Responsabilidade prática pergunta o que reparar, comunicar ou ajustar; julgamento moral totalizante transforma um episódio em identidade.\n\nDepois de recusar um convite, Diego percebe que protegeu descanso, mas perdeu uma conversa importante. Uma revisão útil não diz “sou egoísta” nem “meu descanso sempre vem primeiro”. Ela registra o critério usado, a informação disponível, o resultado, a surpresa e uma mudança possível: pedir a pauta antes, aceitar parte do encontro ou explicar melhor o limite. Também pode concluir que o critério funcionou e que um custo era aceitável.\n\nHá risco em usar autocompaixão para evitar reparo ou usar culpa para parecer responsável. A revisão precisa incluir pessoas afetadas quando apropriado, sem prometer controle sobre a reação delas. Teste um roteiro de cinco perguntas: o que ocorreu? o que eu sabia? o que o critério protegeu? qual impacto observo? o que ajusto e quando revejo? Se a situação envolver sofrimento intenso ou risco à segurança, este exercício não substitui apoio profissional ou canal oficial; ele é uma ferramenta reflexiva limitada.\n\nSe a escolha afetou alguém, considere uma conversa ou reparo proporcional, sem exigir que a outra pessoa confirme sua narrativa; revisar inclui reconhecer impacto e respeitar limites alheios.",
+      "activity": "Em 30–35 minutos, aplique o roteiro de cinco perguntas a uma decisão recente que deixou dúvida. Consulte um registro factual, descreva impacto e surpresa, identifique o que estava sob seu controle e escolha um ajuste pequeno. Produto observável: uma página de revisão com decisão mantida, ajustada ou reparada e data para reavaliar.",
+      "book_prompt": "No registro 6 do Book, revise uma escolha recente sem classificar seu caráter: descreva o que ocorreu, o que você sabia no momento, qual valor e critério orientaram a ação, qual impacto foi observado e o que permaneceu fora do seu controle. Diferencie fato, hipótese e aprendizado; registre eventual reparo, ajuste concreto e próximo passo com data de revisão.",
+      "quiz": {
+        "question": "Qual pergunta promove revisão responsável sem transformar uma escolha em julgamento da pessoa?",
+        "options": [
+          "O que este resultado prova sobre meu caráter e sobre quem eu realmente sou?",
+          "Como posso evitar sentir qualquer desconforto ao lembrar desta decisão?",
+          "O que ocorreu, o que eu sabia, qual impacto houve e o que ajustarei agora?",
+          "Qual valor universal deveria ter sido seguido para eliminar qualquer possibilidade de erro?"
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira pergunta combina fatos, informação disponível, impacto e ação de ajuste. As demais buscam uma identidade definitiva, evitam a aprendizagem ou inventam uma regra universal para eliminar a complexidade."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Seu guia pessoal de decisão",
+      "outcome": "Integrar valores, evidências, prioridades, critérios, limites e revisão em um guia pessoal curto, aplicável e revisável.",
+      "lesson": "Um guia pessoal de decisão é um artefato de apoio, não um código moral para outras pessoas. Ele reúne poucos valores escolhidos, sinais de que estão sendo praticados, critérios para decisões recorrentes, limites sustentáveis e um ciclo de revisão. O guia deve ser curto o bastante para consultar antes de um compromisso e concreto o bastante para orientar uma ação. Inclua também o que o guia não decide: situações novas, deveres compartilhados, riscos relevantes e temas que exigem conhecimento especializado.\n\nMarina organiza seu guia em cinco blocos: valores que quer praticar; evidências que observou; tensões frequentes e prioridades provisórias; cartões de decisão; limites e acordos. Para cada bloco, acrescenta uma pergunta de revisão. Em vez de “ser uma pessoa equilibrada”, escreve “proteger dois períodos semanais sem compromissos e renegociar quando uma urgência consumir ambos”. O guia não elimina arrependimento nem conflito; torna explícito como ela pretende responder e aprender.\n\nO risco final é transformar o documento em mais uma meta de desempenho ou copiar uma linguagem que não representa sua vida. Faça um teste de uso com uma decisão real de baixo risco: consulte o guia antes, registre se ele ajudou e revise uma frase ambígua. Peça feedback apenas a alguém seguro e explique que o guia é seu, não uma regra para essa pessoa. Coerência aqui significa conexão revisável entre valores escolhidos e ações, com espaço para contexto, mudança e responsabilidade.\n\nO guia deve funcionar como apoio leve em momentos de dúvida, não como prova de desempenho; se uma regra gerar mais confusão ou rigidez, essa própria experiência é evidência para a revisão.",
+      "activity": "Em 35 minutos, reúna os seis registros anteriores e monte um guia de uma a duas páginas. Inclua três valores, uma evidência para cada, duas tensões, três critérios recorrentes, dois limites ou acordos e um ciclo de revisão mensal. Teste uma decisão real de baixo risco. Produto observável: guia datado com uma anotação sobre o teste e um ajuste previsto.",
+      "book_prompt": "No registro 7 do Book, integre os aprendizados em um guia pessoal: declare até três valores escolhidos e evidências concretas, descreva duas tensões e prioridades provisórias, escreva três critérios para decisões recorrentes, dois limites ou acordos e um método de revisão. Indique o contexto em que o guia será testado, uma decisão real, o próximo passo e o que faria você ajustar o documento.",
+      "quiz": {
+        "question": "Qual conjunto caracteriza melhor um guia pessoal de decisão aplicável?",
+        "options": [
+          "Uma lista de valores desejáveis, sem exemplos, limites, critérios ou momento de revisão.",
+          "Um código fixo que avalia escolhas de outras pessoas e define quem está agindo corretamente.",
+          "Uma coleção de metas mensais, com pontuação de desempenho e recompensa por cumprimento.",
+          "Valores escolhidos, evidências, critérios, limites, contexto de uso e revisão prevista."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta alternativa integra direção, evidência e comportamento observável, mantendo contexto e revisão. As outras reduzem valores a slogans, controle moral sobre terceiros ou desempenho mensurável."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: guia pessoal de decisão coerente",
+    "challenge": "Use os sete registros do Book para construir um guia pessoal aplicável a uma área real da sua vida, como compromissos, trabalho, estudos, cuidado, convivência ou uso do tempo. Conecte a distinção entre valores e expectativas, as evidências de escolhas passadas, as tensões priorizadas, os critérios recorrentes, os limites e acordos e a revisão sem julgamento. Diferencie fatos de hipóteses, preserve limites de escopo e não apresente seus valores como obrigação universal. A entrega deve ser própria, realista e revisável, não uma promessa de perfeição.",
+    "deliverable": "Entregue um guia pessoal de decisão de 3 a 5 páginas ou equivalente digital, com no mínimo 150 caracteres, contendo: (1) contexto e finalidade; (2) até três valores escolhidos, cada um apoiado por evidência concreta dos registros; (3) distinção entre fato, hipótese, preferência, expectativa e obrigação; (4) duas tensões e prioridades provisórias, com custos e condições de proteção; (5) três critérios para decisões recorrentes; (6) dois limites ou acordos formulados como ações sob seu controle; (7) um roteiro de revisão sem julgamento moral; e (8) data, sinal ou condição para revisar o guia. Escreva uma justificativa de pelo menos 80 caracteres explicando por que o guia é aplicável no contexto escolhido, quais são seus limites e qual será o próximo teste realista.",
+    "rubric": [
+      "Evidência e distinção: conecta os sete registros a fatos contextualizados, separa hipóteses de conclusões e não transforma preferência pessoal em obrigação universal.",
+      "Tradução prática: converte valores em prioridades, critérios, limites e acordos observáveis, realistas e aplicáveis a decisões concretas.",
+      "Revisão responsável: explicita custos, limites, impacto, próximo teste e condição de revisão, aprendendo com escolhas sem julgamento moral totalizante."
+    ]
+  }
+}

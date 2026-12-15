@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Adaptar o plano a tempo e recursos",
+  "outcome": "Um plano mínimo viável de prática, com alternativas para diferentes tempos, recursos, energia, acessibilidade e interrupções previsíveis.",
+  "lesson": "Um plano sustentável cabe na vida real, inclusive nos períodos em que a disponibilidade muda. Em vez de pressupor uma rotina ideal, desenhe três versões do mesmo ciclo: mínima, padrão e ampliada. A versão mínima pode ser observar um exemplo e registrar uma tentativa de cinco minutos; a padrão inclui prática e feedback; a ampliada acrescenta comparação de fontes ou uma situação mais complexa. Todas devem apontar para o mesmo critério central, para que reduzir o tempo não signifique abandonar completamente a direção.\n\nMapeie recursos e restrições: espaço, conexão, dispositivo, materiais, dinheiro, transporte, idioma, acessibilidade, responsabilidades e energia. Recursos gratuitos ou emprestados podem ser suficientes para um primeiro teste; comprar algo novo não é sinônimo de aprender melhor. Combine gatilho e escolha: “quando houver uma janela de vinte minutos, farei o bloco 2; se houver cinco, farei a versão mínima”. Reserve também um momento de revisão, sem transformar calendário em cobrança moral.\n\nO risco é adaptar tanto que a prática perde desafio ou, no extremo oposto, interpretar uma interrupção como fracasso pessoal. Use um critério de continuidade: o que precisa permanecer para a competência continuar sendo treinada? Teste o plano durante uma semana com dois cenários diferentes e registre o que realmente coube. Se o plano depende de condições que não estão disponíveis, revise a tarefa, peça apoio ou adie conscientemente; não prometa resultados que dependem de terceiros.",
+  "activity": "Em 30 minutos, construa três versões do próximo bloco: mínima, padrão e ampliada. Liste recursos necessários, barreiras previsíveis, adaptação de acessibilidade ou formato e um gatilho de início para cada versão. Execute pelo menos a versão mínima e a padrão em dias ou condições diferentes. Artefato observável: tabela de adaptação com registros reais e uma regra de revisão após uma semana.",
+  "book_prompt": "No registro 6 do Book, explique como seu plano foi adaptado às condições reais de tempo, energia, recursos, acessibilidade e interrupções. Apresente versões mínima, padrão e ampliada do próximo bloco, indique o critério que permanece em todas, registre o que aconteceu ao testar pelo menos duas versões e justifique uma mudança. Inclua uma restrição que não está sob seu controle, o apoio possível e o próximo passo com uma janela realista.",
+  "quiz": {
+    "question": "Qual adaptação preserva melhor a continuidade da aprendizagem quando o tempo diminui?",
+    "options": [
+      "Usar uma versão mínima que preserve o critério central e registrar a condição.",
+      "Manter o mesmo plano completo e compensar depois com uma sessão muito maior.",
+      "Trocar sempre de competência para aproveitar qualquer conteúdo disponível.",
+      "Cancelar a prática até surgir uma semana sem interrupções ou restrições."
+    ],
+    "answer_index": 0,
+    "explanation": "A quarta alternativa reduz escopo sem perder a direção nem esconder a condição real, permitindo ajustar o próximo passo com evidência. Compensar, trocar de tema ou esperar condições perfeitas torna o plano dependente de um cenário improvável."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

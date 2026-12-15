@@ -1,0 +1,22 @@
+{
+  "number": 6,
+  "title": "Sinais de ajuste e rede de apoio",
+  "outcome": "Painel pessoal de sinais verdes, amarelos e vermelhos, com respostas proporcionais, contatos de apoio e limites de decisão.",
+  "lesson": "Um plano de continuidade não deve depender de perceber tudo no limite. Sinais antecipados ajudam a ajustar enquanto ainda existe margem. Organize-os em três faixas: verde indica funcionamento aceitável; amarelo indica tensão repetida que pede redução, conversa ou revisão; vermelho indica que o plano precisa ser interrompido ou que é hora de buscar apoio apropriado. Os sinais devem ser observáveis, não rótulos sobre seu caráter. “Estou falhando” é amplo; “há quatro dias não consigo cumprir a âncora mínima e estou cancelando conversas importantes” fornece informação para agir.\n\nPara cada sinal, escreva uma resposta proporcional e um prazo. Um amarelo pode levar a reduzir a frequência do experimento, renegociar um compromisso ou pedir ajuda prática. Um vermelho pode exigir pausar uma decisão, sair de uma situação inadequada ou procurar um canal de apoio de confiança, conforme o contexto. Não use esta ferramenta para diagnosticar você ou outra pessoa. Ela organiza percepção e decisão; situações de risco, sofrimento intenso ou urgência pedem ajuda profissional ou serviço apropriado, e não devem ser resolvidas apenas com um plano pessoal.\n\nMapeie apoio em camadas: alguém para escuta, alguém para ajuda concreta e um recurso profissional ou comunitário que você pesquisaria se necessário. Combine privacidade: diga o que pode ser compartilhado e o que fica reservado. Teste o painel com um exemplo recente e pergunte se a resposta seria realmente executável. O risco é criar alarmes demais ou depender de uma única pessoa. Sinais úteis são poucos, específicos e ligados a ações que você aceita realizar.",
+  "activity": "Em 30 minutos, crie um painel com três sinais verdes, três amarelos e dois vermelhos relacionados ao seu experimento e à transição. Para cada sinal, escreva resposta, prazo e pessoa ou recurso de apoio possível. Faça uma simulação de um sinal amarelo e revise se a ação é proporcional, privada e executável. Artefato observável: painel de ajuste datado, com rede de apoio em pelo menos duas camadas.",
+  "book_prompt": "No registro 6 do Book, defina sinais pessoais observáveis de funcionamento, tensão e necessidade de interrupção, separando faixas verde, amarela e vermelha. Para cada sinal, registre a evidência que o mostraria, a ação proporcional, o prazo de resposta e a pessoa ou recurso de apoio; explicite limites de privacidade e quando um plano pessoal não basta para a situação.",
+  "quiz": {
+    "question": "Qual característica torna um sinal de ajuste mais útil para um plano pessoal?",
+    "options": [
+      "Ser uma avaliação ampla sobre força, disciplina ou valor pessoal.",
+      "Ser tão específico que qualquer variação seja tratada como crise.",
+      "Descrever uma observação concreta ligada a uma resposta proporcional.",
+      "Depender de uma única pessoa para decidir o que todos os sinais significam."
+    ],
+    "answer_index": 2,
+    "explanation": "Sinais observáveis e ligados a respostas proporcionais permitem ajustar antes de transformar uma dificuldade em julgamento pessoal. A primeira é vaga e moralizante; a segunda cria alarmes excessivos; a quarta concentra interpretação e apoio em uma única fonte."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

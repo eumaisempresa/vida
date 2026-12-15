@@ -1,0 +1,22 @@
+{
+  "number": 7,
+  "title": "Auditar, ajustar e manter o sistema vivo",
+  "outcome": "Auditoria pessoal baseada em evidências, com ajustes pequenos, critérios de revisão e versão atual do sistema documentada.",
+  "lesson": "Um sistema pessoal não é uma identidade nem um contrato permanente; é uma hipótese de funcionamento. Auditar significa observar se ele captura o que importa, torna ações reconhecíveis, mostra compromissos no lugar certo, cabe na capacidade e é revisado com frequência possível. Procure evidências: itens capturados em canais paralelos, tarefas que reaparecem sem decisão, calendário superlotado, esperas esquecidas, listas que não são consultadas e revisões que sempre ultrapassam o tempo previsto. Evite concluir que a pessoa é o problema quando o desenho não corresponde ao contexto.\n\nAjuste uma variável por vez quando possível. Pode ser reduzir contextos, mudar o momento da revisão, separar esperas, encurtar o formato da próxima ação ou retirar campos que não orientam decisões. Antes de mudar, formule uma hipótese: “se eu colocar esperas em uma visão semanal, encontrarei respostas pendentes antes da sexta-feira”. Defina duração do teste e evidência que confirmaria ou enfraqueceria a hipótese. Assim, o sistema evolui por aprendizagem, não por entusiasmo com novidades.\n\nTambém há limites de privacidade e confiança. Registre apenas o que é necessário, escolha ambientes adequados ao tipo de informação e não copie dados de outras pessoas sem necessidade ou autorização. Este curso não prescreve uma ferramenta: papel, arquivo local ou serviço digital podem funcionar em contextos distintos, desde que o sistema seja acessível e revisável. Faça uma auditoria mensal de 30 minutos e mantenha uma versão datada do desenho. O melhor sistema é o que pode ser retomado depois de uma semana difícil.\n\nA auditoria deve procurar sinais do ambiente e do desenho, não medir o valor ou a disciplina da pessoa. Essa postura permite ajustar o sistema sem transformar uma semana difícil em julgamento sobre identidade.",
+  "activity": "Em 35 minutos, audite o sistema usado nos módulos anteriores. Verifique captura, clareza, destinos, revisão, capacidade e fricção; anote duas evidências favoráveis, dois sinais de falha e uma hipótese de ajuste. Escolha uma alteração pequena para testar por duas semanas e defina data, indicador simples e critério de manter, adaptar ou remover. Artefato observável: auditoria datada e versão 1.1 do desenho do sistema.",
+  "book_prompt": "No registro 7 do Book, apresente a auditoria do seu sistema: evidências de que ele funciona, evidências de falha, contexto em que cada uma apareceu e limites de interpretação. Escolha um ajuste, explique a decisão e a hipótese, defina o próximo passo, a duração do teste e o critério de revisão que dirá se você deve manter, adaptar ou remover a mudança.",
+  "quiz": {
+    "question": "Qual é a forma mais útil de ajustar um sistema pessoal?",
+    "options": [
+      "Trocar todos os componentes de uma vez para começar com uma versão ideal.",
+      "Observar evidências, formular uma hipótese e testar uma mudança pequena com revisão.",
+      "Manter o sistema inalterado para preservar consistência, mesmo quando falha.",
+      "Copiar o método de outra pessoa e medir apenas quantas tarefas foram feitas."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa trata o sistema como hipótese testável e permite aprender com evidências sem aumentar o risco da mudança. As outras ignoram contexto, preservam falhas ou medem apenas volume de tarefas."
+  },
+  "references": [],
+  "course_id": "curso-04",
+  "course_title": "Organização Pessoal e Sistemas de Captura"
+}

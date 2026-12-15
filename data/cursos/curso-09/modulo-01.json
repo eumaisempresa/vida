@@ -1,0 +1,28 @@
+{
+  "number": 1,
+  "title": "Ler a própria rotina sem se diagnosticar",
+  "outcome": "Mapa inicial de sobrecargas, apoios, proteções e perguntas abertas, distinguindo observação de interpretação.",
+  "lesson": "Bem-estar não é uma nota fixa nem a obrigação de sentir-se bem o tempo todo. É uma leitura situada de como corpo, emoções, relações, ambiente e demandas se combinam. Para começar sem diagnosticar, troque rótulos por descrições: em vez de ‘sou desorganizado’, registre ‘nas últimas duas semanas, aceitei tarefas sem reservar tempo de recuperação’. Essa linguagem preserva curiosidade e reduz culpa. O objetivo é reconhecer padrões cotidianos que podem ser ajustados ou compartilhados.\n\nFaça um inventário em três colunas: fontes de sobrecarga, fontes de apoio e condições que protegem sua margem de escolha. Inclua coisas concretas, como notificações à noite, deslocamento, conversa com uma pessoa confiável, acesso a uma UBS ou um espaço de silêncio. Uma mesma situação pode ocupar colunas diferentes: cuidar de alguém pode gerar cansaço e também sentido. Não transforme a lista em ranking moral; ela é um mapa inicial, não uma explicação total.\n\nHá limites importantes. Cansaço, tristeza, irritação ou alteração de rotina podem ter muitas causas, e um registro pessoal não confirma condição clínica. Se sofrimento persistente, risco, prejuízo importante ou mudança abrupta aparecerem, a decisão adequada é buscar um serviço de saúde, não interpretar sozinho. Evite expor dados íntimos em aplicativos ou planilhas compartilhadas; anote somente o necessário e proteja o acesso.\n\nTeste hoje uma observação de cinco minutos: descreva um episódio recente usando situação, efeito percebido, apoio disponível e uma pergunta em aberto. Compare a descrição com um rótulo que você usaria e veja qual delas oferece um próximo passo mais seguro. O resultado esperado é precisão suficiente para organizar cuidado, sem prometer controle completo.",
+  "activity": "Em 30 minutos, escolha os últimos sete dias e faça um inventário com quatro áreas: demandas, efeitos percebidos, apoios e proteções. Para cada item, escreva data ou contexto e marque fato observado, hipótese ou lacuna. Revise retirando rótulos e dados íntimos desnecessários. Artefato observável: mapa datado com pelo menos cinco itens, duas perguntas abertas e uma pessoa ou serviço que poderia ampliar o apoio.",
+  "book_prompt": "No Book 1, registre uma situação concreta de sobrecarga e conecte-a a efeitos percebidos, apoios disponíveis e uma proteção possível. Separe fato, hipótese e lacuna, indique contexto e data, explique qual decisão pequena isso informa e escreva um próximo passo que possa ser testado sem diagnóstico, culpa ou exposição desnecessária.",
+  "quiz": {
+    "question": "Qual registro melhor inicia uma auto-observação responsável?",
+    "options": [
+      "Nas últimas duas semanas, dormi em horários variados e perdi duas pausas planejadas.",
+      "Tenho um transtorno de ansiedade porque fico irritado quando a agenda muda.",
+      "Minha personalidade é fraca, então preciso controlar melhor todas as tarefas.",
+      "O aplicativo diz que meu nível de estresse está alto e confirma a causa."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira opção descreve fatos situados e verificáveis sem concluir uma condição. As demais transformam sensação ou dado isolado em diagnóstico, julgamento pessoal ou certeza causal."
+  },
+  "references": [
+    {
+      "label": "Saúde mental — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+      "description": "Apresenta a saúde mental como resultado de fatores biológicos, psicológicos e sociais e informa caminhos da rede pública."
+    }
+  ],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

@@ -1,0 +1,22 @@
+{
+  "number": 3,
+  "title": "Âncoras, relações e continuidade mínima",
+  "outcome": "Plano de continuidade mínima que protege práticas essenciais, relações significativas e formas flexíveis de pedir ou oferecer apoio.",
+  "lesson": "Âncoras são práticas, lugares, pessoas ou sinais que ajudam a reconhecer uma continuidade quando o entorno muda. Elas não precisam ser grandes hábitos: podem ser o café sem tela, uma ligação semanal, uma caminhada curta, o cuidado com um objeto ou dez minutos de silêncio entre atividades. Uma âncora funciona quando é significativa e possível, não quando parece admirável no papel. Durante uma mudança de moradia, por exemplo, manter o mesmo horário de conversa com alguém pode oferecer mais continuidade do que tentar reproduzir toda a rotina anterior.\n\nRelações também precisam de tradução. Pessoas próximas podem não saber de que apoio você precisa, e “me ajude mais” é difícil de transformar em ação. Um pedido melhor descreve situação, contribuição concreta, duração e possibilidade de recusa ou negociação: “nas próximas três semanas, você consegue assumir a compra de terça? Se não, podemos trocar por outra tarefa”. Apoio não é apenas receber; também inclui comunicar limites para que a relação não dependa de adivinhação. Preserve privacidade e compartilhe somente o necessário para a combinação.\n\nEscolha duas âncoras de naturezas diferentes: uma individual e uma relacional. Teste-as por sete dias, sem exigir que funcionem perfeitamente. Observe se cabem no momento, se aliviam ou pesam e qual ajuste seria necessário. O risco é transformar âncora em obrigação rígida ou usar uma relação como único suporte. Por isso, registre alternativas simples e aceite que uma prática pode mudar de forma mantendo sua função. Continuidade é capacidade de adaptação com algum fio reconhecível, não repetição literal do passado.",
+  "activity": "Em 30 minutos, liste seis práticas ou relações que sustentaram você em períodos comuns e selecione duas para preservar durante a transição. Para cada uma, defina versão mínima, frequência, duração e sinal de que está sendo útil. Escreva um pedido de apoio específico para uma pessoa, sem presumir disponibilidade, e uma alternativa caso ela não possa. Artefato observável: cartão de continuidade com duas âncoras, um pedido e um plano B.",
+  "book_prompt": "No registro 3 do Book, documente duas âncoras que você quer carregar para a transição, indicando função cotidiana, versão mínima, frequência e alternativa caso a forma original não caiba. Registre uma relação a preservar, o pedido concreto que você fará, a resposta recebida ou esperada e o limite que evita transformar apoio em cobrança ou dependência exclusiva.",
+  "quiz": {
+    "question": "O que torna uma âncora pessoal mais sustentável durante uma mudança?",
+    "options": [
+      "Exigir que a prática mantenha exatamente a forma da rotina anterior.",
+      "Escolher a prática mais ambiciosa para compensar todas as perdas.",
+      "Definir uma versão significativa, pequena e adaptável ao contexto real.",
+      "Concentrar toda a continuidade em uma única pessoa de confiança."
+    ],
+    "answer_index": 3,
+    "explanation": "Uma âncora sustentável preserva função e significado em uma escala possível, podendo mudar de forma. A primeira confunde continuidade com repetição; a segunda aumenta pressão; e a quarta cria dependência excessiva e deixa o plano frágil se essa pessoa não estiver disponível."
+  },
+  "references": [],
+  "course_id": "curso-10",
+  "course_title": "Transições e Plano de Continuidade Pessoal"
+}

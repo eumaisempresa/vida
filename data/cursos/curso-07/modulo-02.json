@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Pedidos que podem ser compreendidos e respondidos",
+  "outcome": "Pedidos claros, específicos e negociáveis, com contexto, prazo, possibilidade de recusa e alternativa realista.",
+  "lesson": "Pedido não é cobrança disfarçada nem teste de amor. Para ser compreensível, ele precisa indicar a ação desejada, o contexto e, quando relevante, prazo, duração ou padrão de qualidade. “Seja mais presente” expressa uma necessidade, mas deixa muitas interpretações. “Você pode me avisar até 18h quando não puder cumprir o combinado?” torna a ação observável. Uma estrutura simples é: situação, impacto ou necessidade, pedido e espaço para resposta. Ela não garante um “sim”; apenas permite que o outro saiba ao que está respondendo.\n\nImagine uma casa compartilhada em que louça acumulada gera tensão. Em vez de “você nunca ajuda”, tente: “Quando a pia fica cheia durante a noite, eu começo o dia sobrecarregado. Você pode lavar sua louça até 21h, ou prefere que a gente combine um revezamento?”. A alternativa não deve ser uma falsa escolha que pune a recusa. Um pedido legítimo pode receber “não”, contraproposta ou pedido de tempo; então a conversa passa à negociação de necessidades e consequências práticas, sem ameaça ou chantagem.\n\nO risco é usar linguagem técnica para esconder assimetria de poder, exigir resposta imediata ou transformar qualquer limite do outro em falta moral. Pedidos sobre corpo, intimidade, dinheiro, localização ou acesso a mensagens exigem atenção redobrada a consentimento, privacidade e autonomia. Não há obrigação de convencer alguém a aceitar. Teste um pedido pequeno: escreva a versão vaga, transforme-a em ação observável e acrescente “você pode ou quer propor outra forma?”. Depois compare se a resposta obtida realmente informa disponibilidade.\n\nUma pergunta de checagem como “o que você ouviu neste pedido?” revela rapidamente se a formulação ficou clara ou apenas pareceu clara para quem falou.",
+  "activity": "Em 25–35 minutos, escolha três frases vagas ou acusatórias que você costuma usar. Para cada uma, reescreva em quatro partes: situação observável, impacto ou necessidade, pedido específico e espaço para recusa ou contraproposta. Leia em voz alta e elimine palavras como “sempre” e “nunca” quando não forem necessárias. Artefato observável: tabela com três pedidos revisados e uma resposta alternativa aceitável para cada um.",
+  "book_prompt": "No registro 2, escolha uma situação em que você precisa de colaboração e descreva o contexto sem generalizações. Registre a frase que costuma dizer, a necessidade que ela tenta expressar, um pedido observável com prazo ou condição e duas respostas que você aceitará como negociação, incluindo uma recusa. Decida como protegerá a autonomia da outra pessoa e qual próximo passo tomará se o pedido não puder ser atendido.",
+  "quiz": {
+    "question": "Qual formulação transforma melhor uma necessidade em pedido negociável?",
+    "options": [
+      "Você poderia demonstrar mais consideração a partir de agora?",
+      "Se realmente se importasse, saberia o que fazer sem eu pedir.",
+      "Quando a mudança atrasar, avise até 18h; pode fazer assim ou sugerir outra forma?",
+      "Pare de me decepcionar e cumpra suas responsabilidades corretamente."
+    ],
+    "answer_index": 3,
+    "explanation": "A terceira alternativa é específica sobre situação e ação, além de abrir espaço para contraproposta. As outras permanecem vagas, atribuem intenção ou misturam pedido com julgamento, dificultando uma resposta concreta."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}

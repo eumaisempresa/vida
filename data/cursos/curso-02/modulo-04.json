@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Critérios para decisões recorrentes",
+  "outcome": "Converter valores priorizados em critérios simples, sinais de entrada, opções de resposta e regras de exceção para uma decisão repetida.",
+  "lesson": "Um critério de decisão conecta uma situação observável a uma resposta que você está disposto a sustentar. Ele não precisa eliminar a reflexão; serve para reduzir improviso em situações recorrentes, como aceitar convites, responder mensagens de trabalho ou escolher compromissos. Comece pelo gatilho: que sinal indica que a decisão está diante de você? Depois defina perguntas, opções e uma condição de recusa, adiamento ou negociação. O valor entra como qualidade observável, não como slogan.\n\nRafa quer valorizar presença e aprendizagem. Para convites profissionais, seu critério pode perguntar: há tempo protegido na agenda? O encontro oferece aprendizagem relevante? Posso participar sem prometer entrega que não cabe? Se duas respostas forem negativas, ele recusa ou pede outro formato. Isso não transforma toda decisão em planilha; uma exceção pode ser aceita por cuidado com alguém, desde que o custo seja reconhecido e a revisão registrada.\n\nCritérios também falham. Podem ficar rígidos, ignorar mudanças de contexto ou criar falsa precisão com pontuações arbitrárias. Teste por uma semana em uma decisão de baixo risco: aplique o critério, registre a escolha, a surpresa e o que faltou. Não use um critério pessoal para decidir por terceiros nem para contornar acordos legítimos. Ao revisar, preserve a intenção do valor e ajuste o comportamento observável. Um bom critério é curto o bastante para ser lembrado e específico o bastante para orientar uma ação diferente.\n\nDepois do teste, marque quais perguntas foram fáceis de responder e quais exigiram informação ausente; essa diferença mostra se o critério está realmente observável ou apenas parece preciso no papel.",
+  "activity": "Em 30–35 minutos, escolha uma decisão que se repete semanalmente. Escreva o gatilho, três perguntas de triagem, duas respostas possíveis, uma regra de negociação e uma exceção justificada. Simule o critério em dois casos reais recentes. Produto observável: um cartão de decisão de uma página, pronto para testar durante sete dias.",
+  "book_prompt": "No registro 4 do Book, transforme um valor priorizado em um critério para decisão recorrente: descreva o contexto e o sinal de entrada, liste três perguntas observáveis, duas respostas possíveis, uma condição de recusa ou negociação e uma exceção que exigirá julgamento. Teste o cartão em dois casos, registre a decisão e o próximo ajuste necessário, distinguindo resultado observado de expectativa.",
+  "quiz": {
+    "question": "O que torna um valor útil como critério para uma decisão recorrente?",
+    "options": [
+      "Uma frase inspiradora que indique a identidade desejada sem orientar comportamentos específicos.",
+      "Um gatilho observável, perguntas de triagem, resposta possível e regra para exceções.",
+      "Uma pontuação fixa que determine automaticamente a escolha em qualquer contexto semelhante.",
+      "Uma promessa de nunca aceitar custos, conflitos ou mudanças depois de escolher um valor."
+    ],
+    "answer_index": 0,
+    "explanation": "Um critério precisa ligar sinais e perguntas a uma ação revisável, mantendo espaço para exceções. Frases vagas, automação rígida e promessas absolutas não traduzem bem um valor em decisão prática."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

@@ -1,0 +1,177 @@
+{
+  "course_id": "curso-05",
+  "slug": "tempo-atencao-e-limites-digitais",
+  "title": "Tempo, Atenção e Limites Digitais",
+  "summary": "Observe como seu tempo, sua atenção e seus ambientes digitais se organizam, sem exigir falsa precisão ou culpa. Ao longo de sete sessões, você transformará registros cotidianos em limites testáveis, acordos de disponibilidade e práticas de privacidade e higiene digital compatíveis com suas necessidades.",
+  "objective": "Construir e testar um plano pessoal de uso do tempo e dos ambientes digitais, baseado em sete registros de evidência, com janelas de foco e pausa, notificações configuradas, acordos de disponibilidade, medidas básicas de privacidade e indicadores de bem-estar que permitam revisão flexível.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Ver o tempo como ele acontece",
+      "outcome": "Registro leve de uma amostra da semana, distinguindo observações, estimativas, contexto e interpretações sem buscar precisão impossível.",
+      "lesson": "Observar o uso do tempo não é transformar a vida em uma planilha nem produzir um número perfeito de horas produtivas. É criar uma amostra suficientemente boa para notar padrões e fazer perguntas melhores. Um registro pode dizer que, na terça entre 9h e 10h, você alternou entre uma tarefa, mensagens e uma interrupção doméstica; não precisa afirmar que cada minuto teve uma causa única. Também é útil registrar o contexto: energia percebida, tipo de tarefa, local, companhia e urgências. Esses elementos ajudam a não confundir tempo disponível com tempo realmente utilizável.\n\nUma pessoa que cuida de familiares talvez tenha blocos quebrados por necessidades legítimas. Outra pode trabalhar em turnos, ter deficiência, usar tecnologia assistiva ou dividir um dispositivo com alguém. O método precisa acomodar essas realidades, não tratá-las como falhas de disciplina. Evite comparar registros entre pessoas ou usar o resultado como julgamento moral. Fato observado, estimativa e hipótese devem ficar separados: “abri o aplicativo três vezes” é observação; “perdi concentração por causa do celular” é hipótese a investigar.\n\nTeste por uma janela curta: escolha dois dias e registre apenas início aproximado, atividade, interrupção e como você se sentiu ao retomar. Ao final, procure uma pergunta, não uma sentença sobre si: em quais situações o tempo se fragmentou? Se o registro aumentar ansiedade ou virar vigilância, reduza campos, pare e escolha uma forma mais confortável, como notas de fim de bloco. O objetivo é obter informação útil para uma escolha pequena na próxima sessão. Essa postura protege contra a tentação de transformar um retrato parcial em identidade permanente.",
+      "activity": "Em 30 minutos, escolha dois dias recentes e faça um inventário amostral em seis a oito blocos aproximados. Para cada bloco, anote atividade, contexto, interrupções percebidas, energia em escala simples de três pontos e se o horário é observado ou estimado. Separe fatos de hipóteses e não tente reconstruir cada minuto. Artefato observável: uma tabela datada com pelo menos seis blocos, duas lacunas assumidas e três perguntas sobre padrões, sem conclusões sobre caráter ou valor pessoal.",
+      "book_prompt": "No registro 1 do Book, documente uma amostra de dois dias com blocos aproximados de tempo, atividade, contexto, interrupções e energia percebida. Marque o que foi observado, estimado ou interpretado, explique uma lacuna e descreva uma decisão pequena que essa evidência permite testar na próxima semana, incluindo quando você revisará o registro.",
+      "quiz": {
+        "question": "Qual registro inicial observa o uso do tempo sem criar falsa precisão?",
+        "options": [
+          "Blocos aproximados, contexto, interrupções e distinção entre fato e hipótese.",
+          "Minutagem completa, classificação de valor e comparação diária com outras pessoas.",
+          "Total exato de horas, nota de produtividade e explicação única para cada desvio.",
+          "Memória do dia inteiro, sem lacunas, para evitar que estimativas contaminem o resultado."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira opção usa uma amostra contextualizada e admite incerteza, tornando o registro útil sem transformar estimativas em fatos. As demais buscam completude, comparação ou causas únicas que o registro não consegue sustentar."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Reconhecer ciclos de atenção e interrupção",
+      "outcome": "Mapa de ciclos de atenção, transições e interrupções, incluindo o custo percebido de retomar diferentes tipos de tarefa.",
+      "lesson": "Atenção não é um reservatório constante. Ela oscila com o tipo de tarefa, o ambiente, o sono, a fome, o estresse, o interesse, a acessibilidade e as demandas de outras pessoas. Neste curso, “ciclo” significa uma sequência observável: entrar em uma tarefa, permanecer nela, mudar de contexto, tentar retomar e encerrar ou abandonar. Não é diagnóstico de capacidade nem explicação clínica. O mesmo alerta pode ser irrelevante em um momento e exigir uma mudança completa em outro.\n\nInterrupção também não significa apenas notificação. Pode ser uma pergunta presencial, uma lembrança interna, uma aba aberta, uma transição de transporte ou a necessidade de adaptar uma ferramenta. Registre o evento e o retorno: o que interrompeu, qual tarefa foi deixada, quanto tempo aproximado levou para reencontrar o ponto e que apoio ajudou. Um exemplo: ao escrever um relatório, uma mensagem não urgente levou a abrir o aplicativo, depois uma busca, e o retorno ocorreu apenas quando a pergunta original foi relida. Isso mostra uma cadeia, não uma culpa.\n\nFaça um teste de baixa exigência. Durante um bloco de 40 minutos, use uma marca simples sempre que mudar de contexto e outra quando conseguir retomar. No fim, descreva o padrão em linguagem provisória: “parece que…” ou “nesta amostra…”. Se marcar tudo for invasivo ou impraticável, faça uma reconstrução breve depois. A finalidade é descobrir onde uma mudança ambiental pode ajudar, não provar uma teoria sobre sua mente. Ao notar sofrimento intenso ou prejuízo persistente, o curso não diagnostica nem substitui avaliação profissional; procure um serviço de saúde ou apoio adequado à sua situação.",
+      "activity": "Em 25–35 minutos, observe um bloco real de trabalho, estudo ou cuidado. Marque cada mudança de contexto, registre o gatilho, a tarefa deixada, a forma de retorno e o esforço percebido para retomar. Depois agrupe os eventos em três tipos, como alerta, demanda humana e transição. Artefato observável: um mapa de pelo menos cinco eventos com um padrão provisório e uma pergunta que ainda precisa de teste.",
+      "book_prompt": "No registro 2 do Book, descreva um ciclo de atenção observado em um bloco real: tarefa de entrada, mudanças de contexto, interrupções, modo de retomada e esforço percebido. Separe fato de hipótese, indique qual padrão parece repetido nesta amostra e registre uma decisão ambiental pequena para testar, com limite e data de revisão.",
+      "quiz": {
+        "question": "Qual leitura de uma interrupção é mais cuidadosa e útil para o próximo teste?",
+        "options": [
+          "Toda interrupção prova falta de disciplina e deve ser eliminada imediatamente.",
+          "A interrupção é um evento contextual; vale registrar gatilho, retomada e hipótese provisória.",
+          "Só alertas digitais contam, pois demandas presenciais não alteram ciclos de atenção.",
+          "O tempo de retorno explica sozinho a causa e permite generalizar para todos os dias."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda opção trata interrupção como evento situado e observa também a retomada, sem culpa nem generalização. As outras reduzem o fenômeno a caráter, tecnologia ou uma única medida."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Desenhar foco, pausas e transições possíveis",
+      "outcome": "Rascunho de uma semana com janelas de foco, pausas e transições ajustadas a energia, responsabilidades e acessibilidade.",
+      "lesson": "Priorizar janelas de foco não significa ocupar toda a agenda com concentração intensa. Significa escolher alguns intervalos protegidos para tarefas que se beneficiam de continuidade e deixar espaço explícito para pausas, cuidado, deslocamento, administração e imprevistos. Uma janela pode durar 20 minutos, ser compartilhada com outra pessoa ou incluir pausas planejadas. O critério é compatibilidade com a vida real, não um modelo universal de produtividade.\n\nComece pela necessidade da tarefa: escrever, conversar, decidir, criar, ler, responder ou recuperar energia pedem condições diferentes. Combine a janela com um sinal de entrada e um sinal de saída. Por exemplo, preparar água e fechar uma aba antes de 25 minutos de leitura; ao terminar, anotar o próximo passo e levantar. Para quem tem dor, fadiga, cuidado ou acesso instável, microblocos e pausas mais frequentes podem ser mais viáveis. Pausa não é prêmio por desempenho; é parte do desenho. Evite prescrever durações rígidas ou interpretar dificuldade como falta de vontade.\n\nTeste uma única janela em um dia já existente, sem reorganizar a semana inteira. Antes, escreva a tarefa mínima e o critério de encerramento. Depois, registre se a janela foi possível, o que ajudou, o que impediu e como você se sentiu ao concluir. Se não funcionou, mude uma variável: horário, local, duração, apoio ou escopo. Uma experiência que falha informa o desenho. Caso o planejamento comece a produzir culpa, substitua metas de quantidade por perguntas de condição: o que tornou possível começar e o que permite parar com segurança? Planejar também inclui deixar margem para o que não pode ser previsto.",
+      "activity": "Em 30 minutos, examine os próximos cinco dias e escolha duas tarefas que precisam de continuidade. Para cada uma, defina uma janela realista, pausa, sinal de entrada, critério de saída, alternativa caso surja uma demanda e forma de encerramento. Inclua ao menos um bloco de recuperação ou cuidado que não dependa de concluir trabalho. Artefato observável: quadro semanal com duas janelas testáveis e seus planos de contingência.",
+      "book_prompt": "No registro 3 do Book, transforme os achados de atenção em duas janelas de foco e pausa para uma semana real. Para cada janela, explique a necessidade atendida, duração flexível, sinal de entrada, critério de saída, acessibilidade ou apoio requerido e alternativa diante de interrupção; finalize com a decisão de quando revisar o teste.",
+      "quiz": {
+        "question": "O que caracteriza uma janela de foco e pausa compatível com necessidades reais?",
+        "options": [
+          "Uma duração fixa aplicada igualmente, para tornar a rotina comparável.",
+          "Um bloco sem qualquer pausa, porque pausas reduzem a continuidade da tarefa.",
+          "Uma janela vinculada à tarefa, com entrada, saída, pausa e alternativa ajustáveis.",
+          "Uma meta de ocupar todos os horários livres para aumentar o aproveitamento do dia."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira opção conecta a janela à tarefa e inclui limites ajustáveis, pausas e contingência. As demais confundem compatibilidade com rigidez, ausência de descanso ou ocupação total do tempo."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Configurar notificações que respeitem o contexto",
+      "outcome": "Política pessoal de notificações com categorias, horários, exceções e revisão, sem depender de desligamento total.",
+      "lesson": "Notificação é uma decisão de entrada de informação: faz um canal disputar o ambiente de atenção naquele momento. O problema não é a existência de mensagens, e sim a falta de escolha sobre quando, como e por que elas chegam. Separe canais por função: urgência real, coordenação importante, informação útil e conteúdo que pode esperar. Em seguida, escolha o modo mais adequado: som, vibração, banner, resumo agendado, silenciamento ou consulta manual. Não existe configuração correta para todos. Quem cuida de outra pessoa pode precisar de exceções; quem trabalha em plantão pode ter regras diferentes do período de descanso.\n\nUma configuração robusta contém também um caminho de retorno. Se mensagens não urgentes ficam silenciosas, defina duas janelas de consulta ou informe um canal alternativo para assuntos realmente importantes. Evite prometer disponibilidade contínua. Verifique ainda prévias na tela bloqueada, permissões de aplicativos e sincronização entre dispositivos, porque o conteúdo pode aparecer em um ambiente compartilhado. O objetivo é reduzir surpresa e exposição, não tornar você inacessível.\n\nFaça um teste de 48 horas com uma única categoria. Antes, anote o que você espera preservar e qual risco pretende evitar. Depois, compare interrupções percebidas, atrasos relevantes e sensação de controle, sem transformar os números em medida absoluta de bem-estar. Se a regra gerar ansiedade ou perda de informação importante, ajuste a exceção, o horário ou o canal. Uma política deve ser reversível e explícita. Não culpe quem envia: o limite é uma combinação entre configuração, acordo e contexto; ele pode ser renegociado quando as condições mudarem.",
+      "activity": "Em 25–35 minutos, inventarie os canais que notificam seu dispositivo principal. Classifique cada um por urgência e necessidade de resposta, configure um modo para três categorias e defina duas janelas de consulta, exceções e canal alternativo. Verifique prévias na tela bloqueada em um ambiente seguro. Artefato observável: uma política de notificações de uma página, com data de início e condição de revisão.",
+      "book_prompt": "No registro 4 do Book, catalogue seus canais de notificação e classifique-os por urgência, resposta necessária e exposição de conteúdo. Registre a configuração escolhida, duas janelas de consulta, exceções e canal alternativo; explique qual risco ou interrupção pretende reduzir e qual evidência fará você manter, ajustar ou desfazer a regra.",
+      "quiz": {
+        "question": "Qual desenho de notificações preserva limites sem ignorar necessidades legítimas?",
+        "options": [
+          "Desligar tudo e deixar que cada pessoa descubra sozinha como alcançar você.",
+          "Manter todos os alertas, pois disponibilidade constante evita qualquer atraso.",
+          "Usar a mesma configuração em todos os contextos para não criar exceções.",
+          "Separar urgências, programar consultas e manter exceções e canal alternativo claros."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta opção combina filtragem, consultas e caminhos de exceção, preservando disponibilidade necessária sem impor alerta contínuo. As demais são absolutas ou deixam o acordo implícito."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Negociar acordos de disponibilidade",
+      "outcome": "Acordo de disponibilidade escrito, compreensível e revisável, distinguindo urgência, prazo, canal e capacidade de resposta.",
+      "lesson": "Disponibilidade é uma relação, não apenas uma configuração de aplicativo. Um acordo torna visíveis expectativas que antes ficavam implícitas: em quais horários responder, que canal usar, o que é urgente, qual prazo é razoável e como sinalizar uma exceção. Isso vale para trabalho, família, estudos, amizades e grupos comunitários. Acordo não é promessa de resposta perfeita; é uma combinação situada entre pessoas com poderes, responsabilidades e limitações diferentes.\n\nEscreva em linguagem operacional. “Estou disponível das 10h às 12h para assuntos que podem esperar; depois consulto às 16h. Se houver risco imediato ou prazo inadiável, ligue.” A frase precisa ser adaptada: para algumas pessoas, ligação é barreira; para outras, mensagem de texto não é acessível. Inclua uma forma de confirmar entendimento e uma alternativa para períodos de ausência. Evite transformar limite em punição, julgamento ou cobrança. Se existir relação hierárquica, reconheça que uma negociação pode exigir proteção institucional, sindicato, liderança ou canal formal; o curso não substitui orientação jurídica ou profissional.\n\nTeste um acordo com uma pessoa ou grupo durante uma semana. Observe se houve confusão, urgências mal classificadas, atrasos ou alívio. Pergunte o que ficou claro e o que não ficou. Revise o texto em vez de concluir que alguém “não respeita limites” com base em um episódio. Limites podem precisar ser mais firmes, mais acessíveis ou mais flexíveis conforme cuidado, saúde, segurança e trabalho. O resultado desejado é previsibilidade suficiente para todos, não isolamento. Um acordo vivo pode ser curto, claro e suficientemente bom para ser melhorado. Clareza compartilhada também reduz cobranças inesperadas.",
+      "activity": "Em 30 minutos, escolha uma relação ou grupo em que disponibilidade costuma ficar ambígua. Escreva um acordo com horários, canais, urgência, prazo, exceções, alternativa de acessibilidade e data de revisão. Compartilhe de modo respeitoso, convide a pessoa a apontar riscos e registre a versão final. Artefato observável: texto do acordo e nota de uma página sobre o que mudou após a conversa.",
+      "book_prompt": "No registro 5 do Book, documente um acordo de disponibilidade real: contexto e pessoas envolvidas, horários, canais acessíveis, definição de urgência, prazo de resposta, exceções e alternativa para ausência. Registre a decisão tomada, a reação ou evidência observada e o próximo ajuste que será discutido na data de revisão.",
+      "quiz": {
+        "question": "Qual elemento torna um acordo de disponibilidade mais aplicável e revisável?",
+        "options": [
+          "Uma promessa ampla de responder sempre, para evitar qualquer mal-entendido.",
+          "Horários, canais, urgência, prazo, exceções e modo de revisar com as pessoas envolvidas.",
+          "Um limite unilateral sem explicação, pois explicar necessidades enfraquece a decisão.",
+          "A regra de usar um único canal, independentemente de acessibilidade ou contexto."
+        ],
+        "answer_index": 0,
+        "explanation": "A alternativa correta é a primeira: um compromisso amplo de resposta permanente é menos realista e não define revisão. As demais opções não atendem ao desenho pedido; um bom acordo explicita condições e pode ser revisto."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Reduzir exposição com higiene digital",
+      "outcome": "Checklist pessoal de redução de exposição de dados e higiene digital, com prioridades, limites e encaminhamento para fontes oficiais.",
+      "lesson": "Privacidade e higiene digital são práticas de redução de risco, não uma prova de que alguém fez tudo certo. Dados pessoais podem aparecer em contas, fotos, contatos, localização, documentos, histórico e mensagens. Comece perguntando: que informação este aplicativo ou serviço realmente precisa? Quem pode vê-la? Por quanto tempo? O que acontece se o dispositivo for perdido ou a conta for comprometida? A resposta depende do serviço e do contexto; não compartilhe senhas ou documentos em uma atividade de curso.\n\nUma revisão básica pode incluir atualizações, bloqueio de tela, senhas únicas e fortes, autenticação adicional quando disponível, cópias de segurança, permissões de aplicativos e privacidade de notificações. Remova acessos que já não são necessários e evite publicar detalhes de rotina que facilitem localizar você ou outra pessoa. O CERT.br e a ANPD oferecem materiais oficiais para aprofundar. Se houver suspeita de incidente, preserve evidências, não tente investigar sozinho e procure o canal oficial adequado. A comunicação de incidente à ANPD é atribuição de controlador ou representante em situações previstas; uma pessoa titular deve usar o canal de atendimento indicado pela própria ANPD.\n\nFaça um teste de 30 minutos em uma conta ou dispositivo escolhido. Priorize uma ação reversível e uma de proteção estrutural, registre o que mudou e onde encontrou a orientação. Não transforme segurança em medo nem prometa risco zero. Se a situação envolver ameaça, violência, fraude, exposição íntima ou risco imediato, procure serviços públicos e apoio especializado; este curso não é canal de emergência, não oferece diagnóstico e não substitui orientação jurídica ou de segurança.",
+      "activity": "Em 30–35 minutos, faça uma revisão sem compartilhar credenciais: liste cinco dados ou permissões relevantes, verifique atualizações, bloqueio, recuperação de conta, autenticação adicional, prévias de notificações e acessos de aplicativos. Escolha duas mudanças de baixo risco, registre fonte oficial consultada e anote qualquer questão para suporte. Artefato observável: checklist datado com status, prioridade, limite e próximo encaminhamento.",
+      "book_prompt": "No registro 6 do Book, mapeie cinco pontos de exposição de dados em um dispositivo ou conta sem registrar senhas. Para cada ponto, explique o contexto e a decisão tomada, cite a fonte oficial consultada, indique o risco que permanece e o próximo passo de proteção ou suporte; registre também um limite sobre o que você não consegue concluir sozinho.",
+      "references": [
+        {
+          "label": "ANPD — Guia orientativo sobre segurança da informação para agentes de tratamento de pequeno porte",
+          "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+          "description": "Página oficial com guia e checklist de medidas de segurança da informação e proteção de dados pessoais."
+        },
+        {
+          "label": "CERT.br no Governo Digital — Cartilha de Segurança para Internet",
+          "url": "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/cert.br",
+          "description": "Página oficial que reúne fascículos sobre autenticação, privacidade, proteção de dados, celulares, golpes e outros temas."
+        },
+        {
+          "label": "ANPD — Comunicação de Incidente de Segurança",
+          "url": "https://www.gov.br/anpd/pt-br/assuntos/comunicacao-de-incidentes-de-seguranca-cis",
+          "description": "Orientação oficial sobre comunicação de incidentes, atribuições de controladores e canais para titulares de dados."
+        }
+      ],
+      "quiz": {
+        "question": "Qual prática reduz exposição de dados sem prometer segurança absoluta?",
+        "options": [
+          "Publicar menos informações, revisar permissões e usar fontes oficiais para decidir próximos passos.",
+          "Instalar qualquer aplicativo de segurança, pois ferramentas automáticas eliminam todos os riscos.",
+          "Compartilhar uma senha de recuperação com pessoas próximas para facilitar o acesso em emergências.",
+          "Apagar todas as contas imediatamente, porque privacidade só existe sem presença digital."
+        ],
+        "answer_index": 1,
+        "explanation": "A opção correta é a primeira: reduz dados expostos, revisa acessos e usa orientação confiável, sem alegar risco zero. As outras alternativas criam novos riscos ou apresentam soluções absolutas e impraticáveis."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Avaliar mudanças com flexibilidade",
+      "outcome": "Painel de revisão com indicadores de bem-estar, funcionamento e exposição, além de critérios para manter, ajustar ou interromper cada limite.",
+      "lesson": "Uma mudança de rotina precisa ser avaliada pelo que tornou possível, pelo que custou e pelo que ficou diferente, não apenas por quantidade de tarefas concluídas. Indicadores de funcionamento podem incluir número aproximado de retomadas, cumprimento de janelas, atrasos relevantes ou clareza dos acordos. Indicadores de bem-estar podem ser uma nota curta de energia, tensão, sensação de controle, descanso ou presença, sempre entendidos como relato situado, não como diagnóstico. Indicadores de privacidade podem registrar permissões revistas ou contas protegidas.\n\nEscolha poucos indicadores e defina uma linha de base simples. Por exemplo: durante uma semana, houve quatro janelas planejadas, três realizadas; a sensação de controle foi “baixa” em dois dias e “melhor” após o acordo de notificações. Isso não prova que uma configuração causou um resultado, pois clima, demandas e saúde variam. Registre hipóteses e fatores externos. Um limite pode funcionar em dias comuns e precisar de exceção em uma semana de cuidado ou viagem. Flexibilidade é critério de qualidade, não desistência.\n\nFaça uma revisão de 20 minutos no fim do ciclo escolhido. Pergunte: o que preservou atenção? O que aumentou barreira ou exposição? Quem foi afetado? O que manter por mais uma semana, ajustar agora ou interromper? Se mudanças de sono, humor, ansiedade, dor ou funcionamento persistirem e preocuparem você, procure profissional ou serviço de saúde; os indicadores deste curso não diagnosticam condições. O plano final deve conter uma data de retorno e uma regra para reduzir exigência quando a capacidade disponível mudar. A revisão deve considerar também o que foi preservado, não somente o que aumentou.",
+      "activity": "Em 30 minutos, reúna os seis registros anteriores e crie um painel de revisão para sete dias. Escolha até quatro indicadores, registre uma linha de base aproximada, o resultado, fatores externos e decisão para cada prática. Inclua uma regra de flexibilidade e uma data de revisão; peça a uma pessoa de confiança que leia o acordo, se fizer sentido. Artefato observável: painel de uma página com manter, ajustar e interromper claramente separados.",
+      "book_prompt": "No registro 7 do Book, revise os seis registros anteriores em um painel: contexto e período, até quatro indicadores de funcionamento, bem-estar e exposição, linha de base, evidência observada, hipótese sobre a mudança, fatores externos e decisão de manter, ajustar ou interromper. Defina o próximo passo, uma regra de flexibilidade e a data de revisão sem transformar os indicadores em diagnóstico.",
+      "references": [
+        {
+          "label": "Ministério da Saúde — Saúde mental no SUS",
+          "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+          "description": "Página oficial com informações públicas e caminhos de cuidado em saúde mental; os indicadores do curso não substituem avaliação profissional."
+        }
+      ],
+      "quiz": {
+        "question": "Como avaliar uma mudança digital sem transformá-la em diagnóstico ou regra universal?",
+        "options": [
+          "Usar apenas quantidade de tarefas, pois bem-estar é subjetivo demais para ser considerado.",
+          "Comparar seu resultado com o de outras pessoas e adotar a prática vencedora.",
+          "Combinar poucos indicadores situados, fatores externos, hipótese e data de revisão flexível.",
+          "Manter a regra até funcionar perfeitamente, sem alterar o plano diante de semanas diferentes."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira opção combina evidência situada, bem-estar, contexto e revisão, sem transformar o resultado em diagnóstico ou padrão universal. As demais excluem informações relevantes, dependem de comparação ou tratam a regra como absoluta."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: mapa pessoal de atenção, limites e privacidade",
+    "challenge": "Integre os sete registros do Book em um plano pessoal aplicável a uma semana real. Conecte a amostra de tempo, os ciclos de interrupção, as janelas de foco e pausa, a política de notificações, o acordo de disponibilidade, o checklist de higiene digital e o painel de revisão. Explique o contexto em que o plano vale, diferencie fato observado de hipótese, reconheça limites e riscos, e defina um critério de revisão. Não apresente um método universal, diagnóstico ou promessa de desempenho; entregue uma proposta flexível, reversível e compatível com suas necessidades.",
+    "deliverable": "Entregue um artefato pessoal de 3 a 5 páginas, quadro digital equivalente ou documento acessível, com no mínimo 150 caracteres, contendo: síntese dos sete Book entries; mapa de tempo e atenção com amostra e lacunas; duas janelas de foco e pausa; política de notificações; acordo de disponibilidade; checklist de privacidade e higiene digital sem credenciais; painel com até quatro indicadores; distinção explícita entre fatos e hipóteses; limites, fatores externos, risco remanescente e critério de revisão. Inclua uma justificativa de no mínimo 80 caracteres explicando por que o plano é compatível com suas necessidades, qual próximo passo será testado e em que data será revisto.",
+    "rubric": [
+      "Evidência e discernimento: integra os sete registros, separa observação, estimativa e hipótese, explicita lacunas, fontes, limites e riscos sem alegações clínicas.",
+      "Aplicabilidade inclusiva: propõe janelas, notificações, acordo e higiene digital ajustados ao contexto, com alternativas, acessibilidade, reversibilidade e respeito às necessidades envolvidas.",
+      "Revisão responsável: define indicadores situados de funcionamento e bem-estar, próximo passo, data de revisão e critérios claros para manter, ajustar ou interromper o plano."
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "course_id": "curso-07",
+  "slug": "comunicacao-vinculos-e-acordos",
+  "title": "Comunicação, Vínculos e Acordos Cotidianos",
+  "summary": "Um percurso prático para conversar com mais clareza, escutar sem presumir, negociar limites e reparar desencontros em relações cotidianas. O curso também ajuda a reconhecer sinais de insegurança, consentimento e necessidade de apoio externo, sem substituir orientação profissional.",
+  "objective": "Ao final, elaborar e testar um plano pessoal de conversa e acordos revisáveis para uma relação cotidiana escolhida, registrando evidências, hipóteses, limites, pausas, pedidos, reparações, critérios de segurança e próximos passos de apoio quando necessário.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Antes da conversa: presença e escuta sem presunção",
+      "outcome": "Um mapa de contexto e uma prática de escuta que distingue fatos observados, interpretações, emoções e perguntas abertas.",
+      "lesson": "Uma conversa cuidadosa começa antes da primeira frase. Contexto inclui tempo disponível, privacidade possível, objetivo, relação de confiança e condições de cada pessoa. Escutar não é concordar nem descobrir imediatamente a causa do que o outro sente; é tentar compreender o que foi vivido sem preencher lacunas com suposições. Uma distinção útil é separar fato observável, interpretação, emoção e necessidade. “Você chegou às 20h” é observação; “você não se importa” é interpretação; “fiquei frustrado” nomeia uma emoção; “preciso combinar melhor” aponta uma necessidade possível. A distinção não torna a conversa fria: ela reduz acusações e abre espaço para confirmação.\n\nEm uma situação concreta, alguém envia uma mensagem curta e você imagina que está irritado. Antes de responder no mesmo tom, faça uma pausa e pergunte: “Entendi que você está com pressa; é isso ou estou presumindo?”. Use perguntas abertas, devolva um resumo breve e deixe a outra pessoa corrigir. Também observe sua própria capacidade de atenção: cansaço, pressa ou medo podem limitar a escuta. Não é obrigatório continuar uma conversa quando há gritos, ameaça, exposição ou risco; segurança vem antes de desempenho comunicativo.\n\nO risco desta prática é transformar “escuta ativa” em técnica para obter concessão ou em cobrança para que a pessoa revele tudo. Ninguém deve ser pressionado a contar algo íntimo, e silêncio pode significar muitas coisas. Teste em uma conversa de baixa tensão: peça que a outra pessoa conte um acontecimento simples, faça um resumo de duas frases e pergunte o que você entendeu errado. Registre a correção, não apenas sua impressão inicial.",
+      "activity": "Reserve 25–35 minutos. Escolha uma situação cotidiana recente e faça quatro colunas: observações, interpretações, emoções possíveis e perguntas abertas. Depois, ensaie com alguém de confiança ou por escrito uma abertura que informe contexto, objetivo e disponibilidade para ouvir. Termine registrando uma frase de resumo e a correção que você espera obter. Artefato observável: uma ficha datada com pelo menos três distinções e uma abertura de conversa.",
+      "book_prompt": "No registro 1 do seu Book, descreva uma relação e uma conversa real que você pretende preparar, sem expor dados desnecessários. Registre o contexto, três fatos observáveis, suas interpretações, emoções e perguntas que ainda precisam de confirmação; anote também uma condição que favorece a escuta e uma que a limita. Decida qual abertura usará, qual correção está disposto a ouvir e qual será seu próximo passo depois da resposta da outra pessoa.",
+      "quiz": {
+        "question": "Qual abertura demonstra escuta sem transformar uma interpretação em fato?",
+        "options": [
+          "Você está distante porque claramente não se importa comigo.",
+          "Imagino que esteja irritado; pode me dizer como está vendo isso?",
+          "Sei exatamente o que você quis dizer e vou responder agora.",
+          "Você precisa explicar tudo antes que eu consiga continuar."
+        ],
+        "answer_index": 2,
+        "explanation": "A alternativa correta apresenta a leitura como hipótese e convida a outra pessoa a confirmar ou corrigir. As demais afirmam uma intenção sem checar, encerram a possibilidade de escuta ou pressionam por exposição total."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Pedidos que podem ser compreendidos e respondidos",
+      "outcome": "Pedidos claros, específicos e negociáveis, com contexto, prazo, possibilidade de recusa e alternativa realista.",
+      "lesson": "Pedido não é cobrança disfarçada nem teste de amor. Para ser compreensível, ele precisa indicar a ação desejada, o contexto e, quando relevante, prazo, duração ou padrão de qualidade. “Seja mais presente” expressa uma necessidade, mas deixa muitas interpretações. “Você pode me avisar até 18h quando não puder cumprir o combinado?” torna a ação observável. Uma estrutura simples é: situação, impacto ou necessidade, pedido e espaço para resposta. Ela não garante um “sim”; apenas permite que o outro saiba ao que está respondendo.\n\nImagine uma casa compartilhada em que louça acumulada gera tensão. Em vez de “você nunca ajuda”, tente: “Quando a pia fica cheia durante a noite, eu começo o dia sobrecarregado. Você pode lavar sua louça até 21h, ou prefere que a gente combine um revezamento?”. A alternativa não deve ser uma falsa escolha que pune a recusa. Um pedido legítimo pode receber “não”, contraproposta ou pedido de tempo; então a conversa passa à negociação de necessidades e consequências práticas, sem ameaça ou chantagem.\n\nO risco é usar linguagem técnica para esconder assimetria de poder, exigir resposta imediata ou transformar qualquer limite do outro em falta moral. Pedidos sobre corpo, intimidade, dinheiro, localização ou acesso a mensagens exigem atenção redobrada a consentimento, privacidade e autonomia. Não há obrigação de convencer alguém a aceitar. Teste um pedido pequeno: escreva a versão vaga, transforme-a em ação observável e acrescente “você pode ou quer propor outra forma?”. Depois compare se a resposta obtida realmente informa disponibilidade.\n\nUma pergunta de checagem como “o que você ouviu neste pedido?” revela rapidamente se a formulação ficou clara ou apenas pareceu clara para quem falou.",
+      "activity": "Em 25–35 minutos, escolha três frases vagas ou acusatórias que você costuma usar. Para cada uma, reescreva em quatro partes: situação observável, impacto ou necessidade, pedido específico e espaço para recusa ou contraproposta. Leia em voz alta e elimine palavras como “sempre” e “nunca” quando não forem necessárias. Artefato observável: tabela com três pedidos revisados e uma resposta alternativa aceitável para cada um.",
+      "book_prompt": "No registro 2, escolha uma situação em que você precisa de colaboração e descreva o contexto sem generalizações. Registre a frase que costuma dizer, a necessidade que ela tenta expressar, um pedido observável com prazo ou condição e duas respostas que você aceitará como negociação, incluindo uma recusa. Decida como protegerá a autonomia da outra pessoa e qual próximo passo tomará se o pedido não puder ser atendido.",
+      "quiz": {
+        "question": "Qual formulação transforma melhor uma necessidade em pedido negociável?",
+        "options": [
+          "Você poderia demonstrar mais consideração a partir de agora?",
+          "Se realmente se importasse, saberia o que fazer sem eu pedir.",
+          "Quando a mudança atrasar, avise até 18h; pode fazer assim ou sugerir outra forma?",
+          "Pare de me decepcionar e cumpra suas responsabilidades corretamente."
+        ],
+        "answer_index": 3,
+        "explanation": "A terceira alternativa é específica sobre situação e ação, além de abrir espaço para contraproposta. As outras permanecem vagas, atribuem intenção ou misturam pedido com julgamento, dificultando uma resposta concreta."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Limites, disponibilidade e consentimento cotidiano",
+      "outcome": "Um roteiro para declarar limites, verificar disponibilidade e distinguir preferência, limite próprio, regra negociada e controle sobre o outro.",
+      "lesson": "Limite descreve o que você fará para cuidar de si quando uma condição ocorrer; não é uma ferramenta para controlar cada escolha alheia. “Se houver gritos, vou encerrar a conversa e retomá-la amanhã” é diferente de “você nunca pode discordar”. Preferência é algo que você gostaria; acordo é uma combinação entre pessoas; limite é uma decisão sobre sua participação. Nomear a diferença evita que toda frustração seja apresentada como violação e evita que um pedido seja tratado como obrigação automática.\n\nDisponibilidade também varia. Antes de pedir ajuda, contato físico, conversa difícil ou acesso a algo pessoal, verifique se a pessoa quer e pode participar. Um “sim” sob medo, pressão ou insistência não é uma base segura para um acordo; tampouco um silêncio deve ser interpretado como autorização. Em uma visita, por exemplo, alguém pode dizer: “Hoje não consigo receber. Posso falar por mensagem amanhã?”. Respeitar a resposta inclui não punir, ridicularizar ou insistir até obter concordância.\n\nO risco é usar “limite” para justificar ameaça, isolamento, vigilância ou retaliação. Limites não substituem canais de proteção quando existe coerção, violência ou risco. Também não é necessário revelar tudo para que um limite seja válido. Teste a fórmula “quando X acontecer, eu farei Y, e podemos retomar em Z”, em uma situação de baixa tensão. Veja se Y está sob seu controle, se Z é realista e se a outra pessoa consegue entender o que está sendo combinado sem adivinhar.\n\nUm limite pode ser comunicado com gentileza e firmeza ao mesmo tempo; explicar demais não o torna mais legítimo e pode abrir espaço para negociação daquilo que não está em negociação.",
+      "activity": "Reserve 25–35 minutos. Liste cinco situações de disponibilidade variável e classifique cada uma como preferência, pedido, acordo ou limite próprio. Escolha duas e escreva o roteiro “quando..., eu...; podemos retomar...”. Ensaiar inclui dizer não sem justificar em excesso e ouvir um não sem insistir. Artefato observável: um cartão de limites com duas frases aplicáveis, condições de revisão e um canal seguro para pedir apoio se necessário.",
+      "book_prompt": "No registro 3, documente duas situações em que disponibilidade ou consentimento precisam ser verificados. Para cada uma, diferencie preferência, pedido, acordo e limite próprio; escreva a frase que você usará, a resposta que respeitará e a ação sob seu controle caso o limite seja ultrapassado. Inclua contexto, uma hipótese sobre o que pode dificultar a conversa e um próximo passo que preserve autonomia e segurança.",
+      "quiz": {
+        "question": "Qual frase expressa um limite próprio sem controlar a discordância da outra pessoa?",
+        "options": [
+          "Você não pode discordar de mim quando estivermos conversando.",
+          "Se você sair, vou divulgar o que me contou para aprender.",
+          "Só continuarei se você concordar imediatamente com meu ponto.",
+          "Se houver gritos, vou pausar e retomar quando houver condições."
+        ],
+        "answer_index": 0,
+        "explanation": "A quarta alternativa descreve uma ação sob controle da própria pessoa e uma condição de retomada. As outras tentam governar a fala, punem a autonomia ou impõem concordância, confundindo limite com controle."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Divergência com pausa, emoção e responsabilidade",
+      "outcome": "Um protocolo de pausa e retomada que reconhece emoções sem usá-las para justificar ataque, silêncio punitivo ou decisão precipitada.",
+      "lesson": "Divergir não significa necessariamente que uma relação está falhando. Pessoas podem ter fatos diferentes, prioridades incompatíveis ou necessidades legítimas que não cabem na mesma solução. Emoções oferecem informação sobre a experiência, mas não são prova automática sobre a intenção do outro. Dizer “estou com medo” é diferente de concluir “você quer me prejudicar”; a primeira frase comunica estado interno, a segunda exige evidência. Essa distinção permite validar o impacto sem declarar uma causa ainda não verificada.\n\nQuando a ativação sobe, uma pausa combinada pode proteger a conversa. Ela deve conter três elementos: sinal claro de interrupção, duração aproximada ou momento de retorno e ação de cuidado que não seja punição. “Preciso de 20 minutos; volto às 19h30 para decidir o próximo passo” é diferente de desaparecer por dias para provocar ansiedade. Se não for seguro retomar, a prioridade é buscar distância e apoio, não cumprir um protocolo de comunicação.\n\nO risco é transformar pausa em fuga permanente, exigir que a outra pessoa se acalme no seu ritmo ou usar emoção para obter concessão. Também há diferença entre responsabilidade e culpa: você pode reconhecer que sua fala feriu alguém sem aceitar uma narrativa que não corresponde aos fatos. Teste o protocolo numa divergência pequena. Depois da pausa, cada pessoa nomeia o que observou, o que sentiu, o que precisa e uma proposta; se a conversa voltar a escalar, encerre e revise o formato, não apenas o conteúdo.\n\nSe a pausa fizer parte do acordo, combine também como lidar com o retorno perdido e como registrar uma nova tentativa sem transformar o atraso em punição.",
+      "activity": "Em 25–35 minutos, crie um cartão de pausa com sinal, duração, hora de retorno, cuidado durante o intervalo e condição para não retomar sozinho. Aplique o ensaio a um conflito de baixa intensidade, escrevendo duas versões: uma que valida emoção sem atribuir intenção e outra que assume sua parte sem aceitar culpa total. Artefato observável: protocolo de pausa datado e uma nota de revisão após o ensaio.",
+      "book_prompt": "No registro 4, reconstrua uma divergência recente separando fatos, interpretações, emoções, necessidades e impactos. Descreva onde a conversa escalou, escolha um sinal e uma duração de pausa, defina o retorno e registre uma frase de responsabilidade proporcional. Inclua o limite que impede uma retomada insegura, a evidência que sustenta sua hipótese sobre o desencontro e o próximo passo para testar um formato menos reativo.",
+      "quiz": {
+        "question": "Qual pausa tende a preservar responsabilidade e possibilidade de retomada?",
+        "options": [
+          "Sumir até que a outra pessoa perceba o próprio erro.",
+          "Sinalizar a pausa, indicar retorno e retomar apenas com condições adequadas.",
+          "Continuar falando até alguém ceder, evitando deixar o assunto incompleto.",
+          "Encerrar a relação no calor da emoção para impedir nova divergência."
+        ],
+        "answer_index": 1,
+        "explanation": "A segunda alternativa torna a pausa previsível e responsável, sem prometer uma retomada insegura. As demais usam silêncio punitivo, insistência ou decisão irreversível antes de a ativação baixar."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Reparar o desencontro sem apagar o impacto",
+      "outcome": "Uma conversa de reparação que reconhece impacto, esclarece intenção sem se defender primeiro e combina mudança observável.",
+      "lesson": "Reparação não é apagar o que aconteceu nem obter perdão rápido. É um processo de reconhecer o evento, escutar o impacto, assumir a parte que cabe, corrigir o dano possível e combinar uma mudança verificável. Intenção e impacto podem divergir: alguém pode não ter pretendido excluir, mas ainda assim ter interrompido repetidamente. Dizer “não foi minha intenção” pode ser informação útil, porém não responde sozinho ao efeito produzido. Primeiro vem o reconhecimento; depois, a explicação curta, se ela ajudar a reparar.\n\nUma sequência prática é: nomear o que você fez, reconhecer o impacto sem discutir a percepção, pedir desculpas pelo que é seu, perguntar o que seria reparador e propor uma mudança específica. Se você compartilhou uma informação privada, por exemplo, pode remover a publicação, avisar quem recebeu, aceitar que a confiança levará tempo e mudar como pede autorização. Reparar não autoriza exigir que a outra pessoa volte a confiar, nem obriga a convivência imediata.\n\nO risco é usar pedido de desculpas como estratégia para encerrar o assunto, pedir conforto a quem foi afetado ou prometer uma transformação ampla que não será acompanhada. Também é possível que a conversa revele incompatibilidade ou padrão repetido; nesse caso, reparar inclui estabelecer distância e buscar apoio, não insistir em mais uma conversa. Teste com um pequeno desencontro seu: escreva o impacto provável, uma frase de reconhecimento e uma ação concreta. Depois pergunte se a ação foi suficiente ou se ainda há dano pendente.\n\nA reparação é proporcional ao dano e ao acesso que você tem para corrigi-lo; uma fala privada não pede o mesmo gesto que uma exposição pública.",
+      "activity": "Reserve 25–35 minutos. Escolha um mal-entendido de baixo risco e preencha quatro etapas: fato que você reconhece, impacto possível, parte de sua responsabilidade e reparação observável. Escreva também o que você não pode prometer e como aceitará uma resposta diferente da desejada. Artefato observável: roteiro de reparação com prazo de revisão e registro do que foi aprendido.",
+      "book_prompt": "No registro 5, escolha um desencontro concreto e descreva o que aconteceu, o impacto relatado ou inferido e a intenção que não deve apagar esse impacto. Escreva um pedido de desculpas específico, uma ação de reparação sob seu controle, o que você não exigirá da outra pessoa e um indicador simples de mudança. Feche com contexto, evidência disponível, hipótese ainda incerta e o próximo passo de acompanhamento.",
+      "quiz": {
+        "question": "Qual atitude inicia uma reparação sem transformar intenção em defesa?",
+        "options": [
+          "Explicar longamente sua intenção antes de ouvir qualquer impacto.",
+          "Pedir que a pessoa esqueça o caso para demonstrar confiança.",
+          "Reconhecer o que fez, ouvir o impacto e propor mudança verificável.",
+          "Prometer que nunca mais haverá conflito para encerrar a conversa."
+        ],
+        "answer_index": 2,
+        "explanation": "A terceira alternativa conecta reconhecimento, escuta e mudança possível. As demais priorizam defesa, apagam o impacto ou fazem promessas absolutas que não constituem reparação confiável."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Quando a relação pede proteção e apoio externo",
+      "outcome": "Um mapa de sinais de insegurança, recursos de apoio e decisão de escalada que não confunde mediação cotidiana com situação de violência.",
+      "lesson": "Nem todo conflito deve ser resolvido por mais uma conversa. Relações podem envolver medo, ameaça, coerção, humilhação recorrente, controle de dinheiro ou circulação, invasão de privacidade, perseguição, violência física ou sexual. O ponto didático não é diagnosticar alguém, mas reconhecer quando a liberdade de recusar, sair ou pedir ajuda está comprometida. Consentimento exige possibilidade real de escolha; insistência, medo ou retaliação mudam a avaliação de segurança. Em risco imediato, afaste-se quando puder, acione o serviço de emergência adequado e procure uma pessoa ou serviço confiável.\n\nNo Brasil, o gov.br informa que o Ligue 180 oferece orientação sobre direitos e serviços, registra e encaminha denúncias e funciona gratuitamente 24 horas; em emergência, a página oficial orienta acionar a Polícia Militar pelo 190. O canal pode ser usado pela mulher em situação de violência ou por quem busca informação e ajuda. Isso não substitui avaliação de profissionais, autoridades ou serviços locais. Preserve sua segurança digital: não compartilhe localização, plano de saída ou registro sensível em aparelho monitorado sem avaliar o risco.\n\nNão confronte uma pessoa potencialmente violenta para “testar” um acordo, não prometa sigilo que impeça proteção e não pressione alguém a denunciar em seu ritmo. Apoiar pode significar acreditar no relato, perguntar o que a pessoa considera seguro, oferecer companhia e respeitar decisões informadas. Teste apenas uma ação de baixo risco: faça um mapa privado de contatos, locais e canais oficiais, sem colocar outra pessoa em perigo. Se o cenário for seu, procure apoio profissional ou serviço público; o curso não faz avaliação individual nem substitui atendimento.",
+      "activity": "Em 25–35 minutos, sem registrar detalhes que possam aumentar seu risco, desenhe um mapa de apoio com três pessoas ou serviços, um local seguro, um canal oficial e uma regra de privacidade. Classifique cada ação como baixo, médio ou alto risco e elimine qualquer passo que dependa de confrontar alguém. Artefato observável: plano de apoio mínimo, datado, com contatos verificados e critério para buscar ajuda profissional ou emergência.",
+      "book_prompt": "No registro 6, analise uma situação fictícia ou real apenas no nível seguro para você: descreva fatos observáveis, sinais de autonomia ou coerção, sua hipótese sobre o nível de risco e o que permanece desconhecido. Monte um mapa de apoio com pessoas, serviços oficiais, local e canal de contato; defina o que não fará por segurança e um critério de escalada. Registre o próximo passo sem expor dados que possam ser monitorados ou usados contra alguém.",
+      "references": [
+        {
+          "label": "Ligue 180 — Central de Atendimento à Mulher",
+          "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+          "description": "Página oficial com orientação sobre direitos e serviços, canais do Ligue 180, funcionamento 24 horas e indicação do 190 para emergências."
+        },
+        {
+          "label": "Denunciar e buscar ajuda a vítimas de violência contra mulheres",
+          "url": "https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres",
+          "description": "Serviço gov.br que explica quem pode buscar informação, como registrar e acompanhar denúncias e quais canais de prestação existem."
+        },
+        {
+          "label": "Lei nº 11.340/2006 — Lei Maria da Penha",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
+          "description": "Texto oficial atualizado da legislação federal sobre mecanismos de prevenção, assistência e medidas protetivas em violência doméstica e familiar contra a mulher."
+        }
+      ],
+      "quiz": {
+        "question": "Qual conduta é mais cuidadosa quando há sinais de coerção ou risco?",
+        "options": [
+          "Insistir em uma conversa conjunta para esclarecer rapidamente os fatos.",
+          "Prometer sigilo absoluto e evitar qualquer serviço externo.",
+          "Pedir que a pessoa confronte o outro para confirmar a intenção dele.",
+          "Priorizar segurança, perguntar o que é seguro e indicar apoio oficial."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta alternativa reconhece que segurança vem antes da mediação e combina escuta da pessoa afetada com apoio qualificado. As demais podem aumentar exposição, isolamento ou perigo e tratam risco como mero mal-entendido."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Acordos vivos: combinar, registrar e revisar",
+      "outcome": "Um acordo cotidiano com responsabilidades, exceções, consentimento, evidências de funcionamento e data de revisão.",
+      "lesson": "Acordo bom não é promessa vaga nem contrato para impedir mudanças; é uma combinação compreensível, possível e revisável. Ele responde: quem fará o quê, em qual situação, por qual canal, até quando, como avisar exceções e quando revisar. Em uma amizade, “vamos nos falar mais” pode virar “uma chamada de 30 minutos às quartas; se alguém não puder, avisa até o meio-dia e propõe outra data”. A especificidade reduz adivinhação, mas não elimina a necessidade de perguntar como cada pessoa está.\n\nRegistre acordos importantes com consentimento e preserve privacidade. Um quadro simples pode conter compromisso, responsável, condição de exceção, limite, evidência de funcionamento e data de revisão. A revisão não deve ser usada para reabrir toda decisão a cada desconforto; deve responder a mudanças de rotina, efeitos inesperados ou evidências de que a combinação é injusta ou inviável. Se uma pessoa tem mais poder, dinheiro ou dependência, o “acordo” pode não ser livre; nesse caso, inclua possibilidade de apoio e não trate assinatura ou silêncio como prova de consentimento.\n\nO risco é transformar registro em vigilância, criar metas impossíveis ou usar a palavra “acordo” para normalizar controle. Também é necessário distinguir fato de hipótese: “três avisos chegaram depois do prazo em quatro semanas” é evidência; “a pessoa não se importa” é interpretação. Teste um acordo de baixa consequência por sete dias. Ao revisar, pergunte o que funcionou, qual custo apareceu, que exceção faltou, se todos puderam recusar e qual mudança será experimentada no próximo ciclo.\n\nUm acordo escrito pode ser curto, acessível e adaptado à rotina; sua qualidade está na compreensão compartilhada, não na formalidade do documento.",
+      "activity": "Em 25–35 minutos, escolha uma rotina compartilhada e elabore um acordo de uma página: objetivo, responsabilidades, canal, prazo, exceções, limites, evidência e data de revisão. Leia com a outra pessoa, peça correções e confirme que a recusa ou contraproposta é possível. Artefato observável: acordo revisável datado e uma tabela de revisão para sete dias.",
+      "book_prompt": "No registro 7, consolide os aprendizados anteriores em um acordo aplicável: descreva contexto e objetivo, responsabilidades de cada pessoa, pedido ou limite relacionado, canal e prazo, exceções, critério de segurança, evidências que serão observadas e data de revisão. Separe fato de hipótese, registre o que ainda não foi testado e indique o próximo passo do ciclo. Inclua como qualquer pessoa poderá recusar, renegociar ou buscar apoio sem retaliação.",
+      "quiz": {
+        "question": "O que torna um acordo cotidiano realmente revisável?",
+        "options": [
+          "Definir ações, responsáveis, exceções, evidências e data de revisão.",
+          "Registrar uma promessa ampla e evitar mudanças para preservar estabilidade.",
+          "Concentrar a decisão em quem tem mais disponibilidade para executar.",
+          "Medir apenas se a outra pessoa cumpriu, sem avaliar custos ou segurança."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira alternativa cria condições para observar e renegociar o acordo com contexto. As demais tornam a combinação rígida, desigual ou cega a custos, autonomia e segurança."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: mapa pessoal de conversa e acordos revisáveis",
+    "challenge": "Integre os sete registros do Book em um artefato pessoal aplicável a uma relação cotidiana escolhida, sem expor dados identificáveis nem tentar resolver por conta própria uma situação insegura. Conecte contexto e escuta, pedido, limite e consentimento, pausa, reparação, mapa de apoio e acordo revisável. Diferencie fatos observados, hipóteses e lacunas; explicite limites do curso e defina quando buscar orientação profissional ou canal oficial. O artefato deve orientar um teste pequeno e revisável, não prometer mudar a outra pessoa.",
+    "deliverable": "Entregue uma carta de decisão ou plano integrado de 3 a 5 páginas, com no mínimo 150 caracteres, contendo: contexto e objetivo da relação; evidências dos sete Book entries; distinção visível entre fato, hipótese e pergunta; roteiro de abertura, pedido, limite, consentimento e pausa; proposta de reparação; mapa de segurança e apoio externo quando aplicável; acordo com responsabilidades, exceções e privacidade; teste de 7 a 14 dias; critério de revisão e próximo passo. Na justificativa escrita no portal, com no mínimo 80 caracteres, explique por que escolheu esse teste, quais limites reconhece e que evidência faria mudar sua decisão.",
+    "rubric": [
+      "Integração e evidências: conecta os sete registros, distingue fatos de hipóteses e lacunas e usa exemplos concretos sem expor dados desnecessários.",
+      "Cuidado relacional e segurança: formula pedidos, limites, consentimento, pausas e reparação com respeito à autonomia, reconhecendo quando apoio externo é necessário.",
+      "Aplicabilidade e revisão: apresenta acordo executável, responsabilidades, exceções, critério observável, prazo de teste, limites do plano e decisão de revisão."
+    ]
+  }
+}

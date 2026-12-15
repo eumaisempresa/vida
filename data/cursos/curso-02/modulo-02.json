@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Evidências das escolhas vividas",
+  "outcome": "Reconstruir escolhas passadas com fatos, contexto, pressões, consequências e sinais de coerência, sem usar memória como prova perfeita.",
+  "lesson": "Uma lista de valores pode soar bonita e ainda ter pouca relação com a vida cotidiana. Evidências de escolhas passadas não revelam uma verdade escondida sobre quem você é; ajudam a investigar padrões. Para isso, reconstrua episódios concretos: quando aconteceu, qual era a situação, quais opções existiam, o que você fez, que custo aceitou e que resultado observou. Registre também o que não sabe. Memória é seletiva, e uma escolha isolada pode refletir urgência, medo, informação limitada ou uma obrigação específica.\n\nImagine Bruno, que recusou uma promoção para preservar tempo com seus filhos. A decisão pode indicar cuidado, prioridade familiar, cansaço, desconfiança da liderança ou uma combinação. Em vez de concluir “meu valor é família”, ele pode comparar outros episódios: como escolheu férias, como respondeu a mensagens fora do horário e o que fez quando alguém precisou de apoio. A repetição de critérios, custos aceitos e arrependimentos oferece pistas mais úteis que uma narrativa única.\n\nO risco é transformar retrospectiva em tribunal: elogiar toda escolha alinhada e condenar toda escolha desalinhada. Coerência não significa nunca mudar de ideia nem obter um resultado perfeito. Teste uma reconstrução com alguma evidência externa disponível, como agenda, mensagem, documento ou relato autorizado, sem expor dados de outras pessoas. Depois escreva uma alternativa que você não escolheu e o que ela teria protegido. Esse contraste mostra trade-offs e impede que a análise trate o passado como inevitável.\n\nA comparação fica mais confiável quando você anota também o que teria sido diferente com mais tempo, apoio ou informação; isso evita atribuir ao valor uma escolha que talvez tenha sido produzida apenas pela circunstância.",
+  "activity": "Em 30–35 minutos, selecione três decisões dos últimos seis meses e reconstrua cada uma em seis passos: contexto, opções, escolha, influência, consequência observada e informação ausente. Consulte uma agenda ou registro para confirmar pelo menos uma data. Produto observável: três fichas comparáveis, com um padrão recorrente e uma exceção identificados.",
+  "book_prompt": "No registro 2 do Book, reconstrua três escolhas passadas com contexto, opções reais, decisão tomada, influência de outras pessoas ou circunstâncias, custo aceito e consequência observada. Marque fatos confirmados por agenda, mensagem ou documento e separe hipóteses sobre motivação. Compare os episódios, registre um padrão e uma exceção, e defina um próximo passo para obter evidência sem invadir a privacidade de ninguém.",
+  "quiz": {
+    "question": "Qual uso de escolhas passadas produz evidência mais cuidadosa sobre valores?",
+    "options": [
+      "Escolher o episódio mais marcante e tratá-lo como retrato definitivo da pessoa.",
+      "Avaliar cada decisão como certa ou errada conforme um conjunto fixo de valores.",
+      "Comparar episódios, contextos, custos aceitos, consequências e informações ausentes.",
+      "Perguntar a outras pessoas qual valor elas enxergam e aceitar a resposta como prova."
+    ],
+    "answer_index": 2,
+    "explanation": "Comparar episódios e contextos produz pistas mais robustas sem transformar memória ou opinião alheia em prova definitiva. Um único caso, um julgamento fixo ou uma leitura externa isolada simplificam demais a decisão."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

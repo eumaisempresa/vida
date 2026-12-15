@@ -1,0 +1,70 @@
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.EUPlusProgress = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const BOOK_MIN_CHARS = 80;
+  const ASSESSMENT_MIN_CHARS = 150;
+  const ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80;
+
+  function hasMinimumText(value, minimum) {
+    return typeof value === 'string' && value.trim().length >= minimum;
+  }
+
+  function shuffleOptionOrder(length, random = Math.random) {
+    const order = Array.from({ length: Math.max(0, Number(length) || 0) }, (_, index) => index);
+    for (let index = order.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(random() * (index + 1));
+      [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+    }
+    return order;
+  }
+
+  function isValidOptionOrder(order, length) {
+    return Array.isArray(order) && order.length === length && new Set(order).size === length
+      && order.every((item) => Number.isInteger(item) && item >= 0 && item < length);
+  }
+
+  function shuffleQuizOptions(options, random = Math.random) {
+    return shuffleOptionOrder(Array.isArray(options) ? options.length : 0, random)
+      .map((originalIndex) => ({ text: options[originalIndex], originalIndex }));
+  }
+
+  function courseProgress(course, state = {}) {
+    const modules = Array.isArray(course.modules) ? course.modules : [];
+    const courseId = course.course_id;
+    const passedModules = modules.filter((module) => state.modules?.[courseId]?.[String(module.number)]?.passed === true).length;
+    const savedBookAnswers = state.books?.[courseId];
+    const bookAnswers = savedBookAnswers && typeof savedBookAnswers === 'object' ? savedBookAnswers : {};
+    const completedBooks = modules.filter((module) => hasMinimumText(bookAnswers[String(module.number)], BOOK_MIN_CHARS)).length;
+    const savedAssessment = state.assessments?.[courseId] || {};
+    const criteria = Array.isArray(course.final_assessment?.rubric) ? course.final_assessment.rubric : [];
+    const rubricComplete = criteria.length > 0 && criteria.every((_, index) => savedAssessment.rubric?.[String(index)] === true);
+    const assessment = savedAssessment.completed === true
+      && hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)
+      && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS)
+      && rubricComplete;
+    return {
+      modules: passedModules,
+      books: completedBooks,
+      total: modules.length,
+      assessment,
+      complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length && assessment,
+    };
+  }
+
+  return {
+    BOOK_MIN_CHARS,
+    ASSESSMENT_MIN_CHARS,
+    ASSESSMENT_JUSTIFICATION_MIN_CHARS,
+    MIN_BOOK_CHARS: BOOK_MIN_CHARS,
+    MIN_ASSESSMENT_CHARS: ASSESSMENT_MIN_CHARS,
+    hasMinimumText,
+    shuffleOptionOrder,
+    isValidOptionOrder,
+    shuffleQuizOptions,
+    courseProgress,
+  };
+});

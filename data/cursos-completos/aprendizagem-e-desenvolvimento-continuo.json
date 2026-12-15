@@ -1,0 +1,165 @@
+{
+  "course_id": "curso-08",
+  "slug": "aprendizagem-e-desenvolvimento-continuo",
+  "title": "Aprendizagem e Desenvolvimento Contínuo",
+  "summary": "Construa uma prática pessoal de aprendizagem orientada por uma competência relevante, prática deliberada, feedback e evidências de progresso. Ao longo de sete sessões, você transformará intenção em um ciclo adaptável, com fontes organizadas, uso responsável de recursos digitais e um próximo passo verificável.",
+  "objective": "Ao final, elaborar e testar um plano pessoal de desenvolvimento de uma competência, com objetivo observável, linha de base contextualizada, blocos de prática, critérios, feedback, fontes e notas organizadas, adaptação a tempo e recursos, evidências de progresso e critério explícito para iniciar o próximo ciclo.",
+  "estimated_workload_hours": 9,
+  "modules": [
+    {
+      "number": 1,
+      "title": "Escolher uma competência que importa",
+      "outcome": "Uma escolha de competência ligada a uma situação real, com resultado desejado, motivo, escopo inicial e sinal observável de avanço.",
+      "lesson": "Aprender continuamente começa menos por acumular conteúdos e mais por escolher uma competência que faça diferença em uma situação concreta. Competência combina conhecimento, habilidade e julgamento aplicados a uma tarefa; “quero estudar fotografia” é amplo, enquanto “produzir retratos internos com luz natural e enquadramento intencional” já orienta escolhas. A pergunta útil é: em que contexto eu gostaria de agir melhor, para quem isso importa e qual resultado poderia ser observado? Uma motivação pode ser pessoal, profissional, comunitária ou de cuidado consigo, sem precisar virar projeto de negócio ou promessa de transformação total.\n\nDelimitar é uma forma de respeito ao próprio tempo. Escolha uma situação recorrente, um público ou interlocutor e um horizonte curto, como quatro a seis semanas. Distingua o que está sob seu controle do que depende de outras pessoas ou de condições externas. Por exemplo, você pode praticar explicar um tema em três minutos; não pode garantir que todos compreenderão da mesma maneira. Também registre por que essa competência importa agora e que alternativa ficou de fora. O risco é escolher por comparação social ou por uma imagem idealizada, confundindo desejo legítimo com urgência inventada.\n\nFaça um teste de dez minutos: escreva duas versões da competência, uma vaga e outra observável, e peça a si mesmo que descreva uma cena em que a segunda apareceria. Se não houver cena, reduza o escopo. Ao longo do curso, a escolha poderá ser revisada; compromisso não é rigidez. O primeiro artefato é uma hipótese de direção, não um rótulo definitivo sobre quem você é ou sobre seu potencial.",
+      "activity": "Em 30 minutos, liste três situações reais em que gostaria de agir melhor. Para cada uma, escreva a competência envolvida, quem é afetado, o resultado observável, o que está sob seu controle e o que fica fora dele. Compare as três por relevância atual, acesso a oportunidades de prática e possibilidade de observar progresso; escolha uma e registre também uma opção adiada. Artefato observável: ficha de escolha datada, com escopo, motivo e sinal de avanço.",
+      "book_prompt": "No registro 1 do Book, documente a competência escolhida em uma situação concreta: descreva o contexto, a ação que deseja realizar melhor, para quem isso importa, o resultado observável, o motivo de ser relevante agora, o que está sob seu controle e uma alternativa que foi adiada. Explique a decisão com duas evidências do seu contexto (experiência, demanda ou oportunidade), marque hipóteses como hipóteses e termine com o primeiro próximo passo de prática e sua data.",
+      "quiz": {
+        "question": "Qual formulação oferece melhor ponto de partida para um ciclo pessoal de aprendizagem?",
+        "options": [
+          "Quero dominar comunicação para me tornar uma pessoa mais completa.",
+          "Vou consumir conteúdos sobre comunicação sempre que encontrar tempo.",
+          "Quero aprender tudo sobre apresentações antes de tentar uma delas.",
+          "Quero explicar um tema em três minutos, com estrutura e exemplo, numa reunião."
+        ],
+        "answer_index": 3,
+        "explanation": "A quarta alternativa define uma ação, um contexto e sinais observáveis de qualidade, permitindo escolher prática e evidência. As demais expressam identidade ampla, consumo sem critério ou preparação indefinida; podem indicar interesse, mas não orientam um ciclo verificável."
+      }
+    },
+    {
+      "number": 2,
+      "title": "Mapear o ponto de partida e o contexto",
+      "outcome": "Um mapa de linha de base que diferencia evidências, hipóteses, condições de prática, apoios e restrições sem transformar o retrato atual em diagnóstico pessoal.",
+      "lesson": "Uma linha de base é um retrato situado do que você consegue fazer agora, em quais condições e com quais apoios. Ela não é uma sentença sobre capacidade nem precisa ser um teste padronizado. Para uma pessoa que quer escrever mensagens mais claras, a linha de base pode incluir dois textos recentes, o tempo gasto, a intenção declarada e um retorno recebido. Para alguém que quer cozinhar, pode incluir uma receita familiar executada em determinada cozinha, com utensílios e tempo disponíveis. O contexto importa porque desempenho varia com pressão, familiaridade, acessibilidade, energia e recursos.\n\nSepare observação de interpretação. “Usei quatro parágrafos e a pessoa pediu esclarecimento” é evidência; “não tenho talento para escrever” é uma conclusão ampla. Registre também condições favoráveis e obstáculos: horários, idioma, tecnologia, dor ou fadiga relatada por você, responsabilidades e acesso a interlocutores. Não é necessário coletar dados íntimos para aprender. Se uma dificuldade persistente envolver sofrimento, segurança ou saúde, o curso não substitui avaliação profissional; limite a prática ao que é seguro e procure canais apropriados.\n\nFaça uma amostra pequena e comparável: produza uma tentativa curta, guarde o original, anote contexto e peça um retorno específico quando possível. O risco é medir somente o que é fácil contar ou comparar seu rascunho com o resultado editado de outra pessoa. Teste a utilidade do mapa perguntando: ele ajuda a decidir o primeiro bloco de prática? Se não, acrescente contexto ou reduza a ambição, sem transformar a linha de base em julgamento de valor pessoal.",
+      "activity": "Em 30–35 minutos, escolha uma tarefa representativa da competência e faça uma tentativa curta em condições reais. Registre data, duração, contexto, recursos usados, o que conseguiu fazer, onde hesitou e uma evidência externa ou observável, se houver. Separe cada anotação em fato, hipótese ou pergunta. Artefato observável: linha de base de uma página com amostra preservada e duas restrições de contexto explicitadas.",
+      "book_prompt": "No registro 2 do Book, apresente sua linha de base com uma amostra datada da competência em situação real. Descreva contexto, tempo, recursos, ação realizada e evidências observáveis; se houver feedback, registre quem o ofereceu e o que foi dito sem extrapolar. Separe fatos, hipóteses e lacunas, nomeie duas condições que facilitam ou dificultam a prática e explique a decisão de qual aspecto será trabalhado primeiro. Feche com um próximo passo seguro e verificável.",
+      "quiz": {
+        "question": "O que torna uma linha de base mais útil para planejar a prática?",
+        "options": [
+          "Uma amostra datada, com contexto, ação observável, apoios e limitações registrados.",
+          "Uma nota única comparada com o desempenho ideal de uma pessoa experiente.",
+          "Uma descrição geral da personalidade que explique por que a habilidade é difícil.",
+          "Uma lista extensa de conteúdos que ainda precisam ser estudados antes da prática."
+        ],
+        "answer_index": 0,
+        "explanation": "A primeira alternativa mostra o que foi feito e em que condições, oferecendo informação para decidir o próximo exercício. A nota isolada, o rótulo de personalidade e a lista de conteúdos não mostram suficientemente a situação nem as condições que influenciam a prática."
+      }
+    },
+    {
+      "number": 3,
+      "title": "Projetar blocos de prática e critérios",
+      "outcome": "Um roteiro de prática deliberada com blocos pequenos, dificuldade ajustada, critérios de qualidade e registro de tentativas.",
+      "lesson": "Prática deliberada não é simplesmente repetir muitas vezes. É escolher uma parte específica da competência, tentar com atenção, observar o resultado e ajustar a próxima tentativa. Divida o desempenho em blocos que possam ser praticados em vinte minutos: identificar a ideia central, ordenar três pontos, executar uma transição, revisar um movimento ou resolver uma classe de problemas. Um bloco bom é pequeno o bastante para permitir repetição e significativo o bastante para produzir informação.\n\nCritérios tornam a qualidade discutível e não apenas intuitiva. Em uma fala curta, critérios podem ser estrutura compreensível, exemplo pertinente e encerramento no tempo combinado. Em uma habilidade manual, podem ser sequência, precisão e segurança do procedimento. Use de dois a quatro critérios, descrevendo sinais de insuficiente, adequado e próximo desafio quando possível. A dificuldade deve ser ajustada: se tudo sai sem atenção, aumente uma variável; se a pessoa trava sempre, reduza escopo, velocidade ou complexidade.\n\nO risco é transformar critérios em perfeccionismo ou em uma planilha que substitui a ação. Critério é instrumento de aprendizagem, não prova de valor pessoal. Faça um teste com três tentativas do mesmo bloco, alterando somente uma variável, e registre o que mudou. Se não conseguir explicar por que a terceira tentativa foi diferente da primeira, o bloco ou o critério está amplo demais. Também reconheça acessibilidade: adaptar ferramenta, tempo ou formato não diminui a validade da aprendizagem; pode ser justamente o que torna a prática possível.",
+      "activity": "Em 30 minutos, decomponha a competência em três a cinco blocos praticáveis. Escolha um bloco inicial, escreva de dois a quatro critérios observáveis e defina uma variação fácil e uma mais difícil. Faça três tentativas curtas, registrando o que mudou entre elas e o tempo usado. Artefato observável: roteiro de prática com sequência, critérios e log das três tentativas.",
+      "book_prompt": "No registro 3 do Book, transforme a competência em uma sequência de três a cinco blocos de prática deliberada. Para o primeiro bloco, defina a tarefa, dois a quatro critérios observáveis, o que contará como adequado, uma adaptação para menor dificuldade e uma progressão para maior desafio. Registre três tentativas com duração, condição, resultado e ajuste realizado; explique a decisão do próximo bloco e indique um critério que você ainda precisa calibrar com feedback.",
+      "quiz": {
+        "question": "Qual desenho representa melhor um bloco de prática deliberada?",
+        "options": [
+          "Repetir a competência inteira por uma hora, confiando na sensação de esforço.",
+          "Escolher uma parte específica, tentar, observar critérios e ajustar a próxima tentativa.",
+          "Assistir a várias aulas sobre o tema antes de realizar qualquer tentativa.",
+          "Comparar seu resultado com um modelo avançado e copiar todos os seus procedimentos."
+        ],
+        "answer_index": 1,
+        "explanation": "A terceira alternativa cria um ciclo de foco, tentativa, observação e ajuste em uma parte delimitada. Repetição ampla, consumo sem prática e cópia de um modelo não garantem que a pessoa saiba o que está treinando ou como adaptar a próxima tentativa."
+      }
+    },
+    {
+      "number": 4,
+      "title": "Aprender com tentativa e feedback",
+      "outcome": "Um ciclo de feedback que transforma erros e retornos em ajustes específicos, preservando autonomia, respeito e registro de decisões.",
+      "lesson": "Feedback é informação sobre uma tentativa em relação a um objetivo ou critério; não é um veredito sobre a pessoa. Um retorno útil descreve o que foi observado, o efeito percebido e uma possibilidade de ajuste. Em vez de “ficou confuso”, alguém pode dizer: “a ideia principal apareceu só no segundo minuto; experimente anunciá-la na abertura e retomar no final”. A pessoa que aprende continua responsável por decidir o que testar, porque um feedback pode ser parcial, contraditório ou inadequado ao contexto.\n\nProcure feedback no momento e no formato certos. Uma pergunta específica, como “qual parte você conseguiu repetir e onde perdeu clareza?”, produz mais informação que “o que achou?”. Combine escuta com autoavaliação antes de receber o retorno; assim você compara percepção e evidência. Se a atividade envolve outras pessoas, peça consentimento e evite expor informações desnecessárias. Em relações de poder, assédio, humilhação ou risco, não trate o retorno como exigência pedagógica; priorize segurança e canais adequados. Este curso não diagnostica emoções nem substitui apoio profissional.\n\nO risco é buscar opiniões demais e mudar de direção a cada comentário. Escolha uma ou duas perguntas, agrupe padrões e teste uma mudança por vez. Uma microexperiência pode ser repetir o mesmo bloco com a abertura reorganizada. Compare a tentativa com o critério original e registre se o retorno foi confirmado, enfraquecido ou inconclusivo. Errar aqui significa produzir informação; persistir sem observar ou abandonar ao primeiro desconforto são problemas diferentes.",
+      "activity": "Em 25–35 minutos, faça uma nova tentativa do bloco escolhido e obtenha um feedback específico de uma fonte adequada, ou use auto-observação estruturada se não houver outra pessoa. Antes do retorno, registre sua previsão; depois, separe observação, interpretação e sugestão. Escolha um único ajuste, repita uma parte e compare. Artefato observável: ficha de feedback com tentativa inicial, retorno, decisão e resultado da repetição.",
+      "book_prompt": "No registro 4 do Book, compare uma tentativa com uma segunda tentativa após feedback. Descreva o objetivo e os critérios, registre sua previsão antes do retorno, a observação recebida (ou o método de auto-observação), o que você interpretou, o ajuste escolhido e o resultado. Explique por que aceitou, adaptou ou descartou parte do feedback, considerando contexto e limites, e termine com a próxima pergunta que sua prática precisa responder.",
+      "quiz": {
+        "question": "Qual resposta usa feedback de modo mais construtivo?",
+        "options": [
+          "Aceitar toda sugestão imediatamente para evitar repetir o mesmo erro.",
+          "Ignorar críticas e confiar apenas na própria percepção de progresso.",
+          "Relacionar um retorno específico ao critério, testar um ajuste e observar o efeito.",
+          "Pedir opiniões amplas de muitas pessoas antes de fazer nova tentativa."
+        ],
+        "answer_index": 2,
+        "explanation": "A quarta alternativa trata feedback como informação situada: relaciona retorno e critério, preserva a decisão da pessoa e cria uma tentativa comparável. Aceitar tudo, ignorar tudo ou acumular opiniões não mostra quais mudanças produziram efeito."
+      }
+    },
+    {
+      "number": 5,
+      "title": "Organizar fontes, notas e letramento digital",
+      "outcome": "Um sistema leve de fontes e notas que registra origem, finalidade, confiança, síntese própria e uso responsável de ferramentas digitais.",
+      "lesson": "Fontes ajudam quando respondem a uma pergunta concreta, não quando apenas aumentam a pilha de abas. Comece definindo o que precisa saber para o próximo bloco: uma explicação, um procedimento, um exemplo ou um critério. Registre título, autoria institucional ou pessoal, data quando disponível, endereço, trecho ou ideia relevante e como a fonte será usada. Compare fontes independentes quando a decisão for importante. Uma página oficial pode ser adequada para uma orientação pública; uma experiência pessoal pode inspirar uma hipótese, mas não sustenta sozinha uma afirmação geral.\n\nLetramento digital aqui significa agir com atenção ao acesso, à análise, à avaliação e à criação de informação em ambientes digitais. Verifique quem publica, qual é a finalidade, que evidência é apresentada, se há atualização e se o texto distingue fato, opinião e publicidade. Ferramentas de busca e IA podem sugerir caminhos, resumir material autorizado ou ajudar a localizar padrões, mas podem omitir contexto, reproduzir erro e apresentar referência inexistente. Preserve a fonte original, confira a passagem e não envie dados pessoais ou confidenciais sem necessidade.\n\nO risco é transformar organização em arquivamento ou usar uma fonte oficial fora de seu escopo. Faça um teste de quinze minutos: escolha duas fontes sobre a mesma pergunta, preencha uma ficha de comparação e escreva uma frase que você pode sustentar, outra que continua hipótese e uma informação que falta. Para privacidade e segurança de dados, consulte orientações oficiais e, quando houver dúvida sobre direitos ou incidente, procure o órgão competente; este curso não oferece aconselhamento jurídico.",
+      "activity": "Em 30 minutos, escolha uma pergunta do seu plano e encontre duas fontes, priorizando uma fonte oficial quando a questão envolver orientação pública, privacidade ou segurança. Registre origem, data, finalidade, evidência, limites e uso pretendido; escreva uma síntese com suas palavras e marque o que não foi verificado. Artefato observável: mapa de fontes com comparação e uma nota de decisão.\n\n",
+      "book_prompt": "No registro 5 do Book, organize as fontes que sustentaram uma decisão do seu plano. Para cada uma, registre pergunta atendida, autoria ou instituição, data, URL, trecho ou ideia, finalidade, limites e o que foi conferido na fonte original; se usar ferramenta digital, descreva o uso sem tratá-la como autoridade. Explique qual fonte influenciou sua decisão, qual afirmação continua hipótese e qual é o próximo passo de prática, preservando dados pessoais e respeitando o escopo de fontes oficiais.",
+      "references": [
+        {
+          "label": "UNESCO — Media and Information Literacy",
+          "url": "https://www.unesco.org/en/media-information-literacy",
+          "description": "Página oficial da UNESCO sobre competências para acessar, analisar, avaliar e criar informação e mídia de modo crítico e responsável."
+        },
+        {
+          "label": "Governo Digital — Privacidade e Segurança da Informação",
+          "url": "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca",
+          "description": "Página oficial do Governo Federal que apresenta o programa de privacidade e segurança da informação e seus temas institucionais."
+        }
+      ],
+      "quiz": {
+        "question": "Qual prática combina organização de fontes e letramento digital responsável?",
+        "options": [
+          "Salvar muitos links e escolher depois o que parece confirmar sua opinião.",
+          "Usar uma ferramenta de IA como fonte final quando a resposta parecer bem escrita.",
+          "Preferir sempre a página mais recente, mesmo que não trate do contexto da decisão.",
+          "Definir a pergunta, verificar origem e finalidade, conferir a fonte original e registrar limites."
+        ],
+        "answer_index": 3,
+        "explanation": "A segunda alternativa liga a fonte à pergunta, verifica sua procedência e escopo e mantém limites visíveis. Acumular confirmações, aceitar texto bem escrito ou priorizar apenas recência pode ocultar erro, finalidade inadequada e falta de contexto."
+      }
+    },
+    {
+      "number": 6,
+      "title": "Adaptar o plano a tempo e recursos",
+      "outcome": "Um plano mínimo viável de prática, com alternativas para diferentes tempos, recursos, energia, acessibilidade e interrupções previsíveis.",
+      "lesson": "Um plano sustentável cabe na vida real, inclusive nos períodos em que a disponibilidade muda. Em vez de pressupor uma rotina ideal, desenhe três versões do mesmo ciclo: mínima, padrão e ampliada. A versão mínima pode ser observar um exemplo e registrar uma tentativa de cinco minutos; a padrão inclui prática e feedback; a ampliada acrescenta comparação de fontes ou uma situação mais complexa. Todas devem apontar para o mesmo critério central, para que reduzir o tempo não signifique abandonar completamente a direção.\n\nMapeie recursos e restrições: espaço, conexão, dispositivo, materiais, dinheiro, transporte, idioma, acessibilidade, responsabilidades e energia. Recursos gratuitos ou emprestados podem ser suficientes para um primeiro teste; comprar algo novo não é sinônimo de aprender melhor. Combine gatilho e escolha: “quando houver uma janela de vinte minutos, farei o bloco 2; se houver cinco, farei a versão mínima”. Reserve também um momento de revisão, sem transformar calendário em cobrança moral.\n\nO risco é adaptar tanto que a prática perde desafio ou, no extremo oposto, interpretar uma interrupção como fracasso pessoal. Use um critério de continuidade: o que precisa permanecer para a competência continuar sendo treinada? Teste o plano durante uma semana com dois cenários diferentes e registre o que realmente coube. Se o plano depende de condições que não estão disponíveis, revise a tarefa, peça apoio ou adie conscientemente; não prometa resultados que dependem de terceiros.",
+      "activity": "Em 30 minutos, construa três versões do próximo bloco: mínima, padrão e ampliada. Liste recursos necessários, barreiras previsíveis, adaptação de acessibilidade ou formato e um gatilho de início para cada versão. Execute pelo menos a versão mínima e a padrão em dias ou condições diferentes. Artefato observável: tabela de adaptação com registros reais e uma regra de revisão após uma semana.",
+      "book_prompt": "No registro 6 do Book, explique como seu plano foi adaptado às condições reais de tempo, energia, recursos, acessibilidade e interrupções. Apresente versões mínima, padrão e ampliada do próximo bloco, indique o critério que permanece em todas, registre o que aconteceu ao testar pelo menos duas versões e justifique uma mudança. Inclua uma restrição que não está sob seu controle, o apoio possível e o próximo passo com uma janela realista.",
+      "quiz": {
+        "question": "Qual adaptação preserva melhor a continuidade da aprendizagem quando o tempo diminui?",
+        "options": [
+          "Usar uma versão mínima que preserve o critério central e registrar a condição.",
+          "Manter o mesmo plano completo e compensar depois com uma sessão muito maior.",
+          "Trocar sempre de competência para aproveitar qualquer conteúdo disponível.",
+          "Cancelar a prática até surgir uma semana sem interrupções ou restrições."
+        ],
+        "answer_index": 0,
+        "explanation": "A quarta alternativa reduz escopo sem perder a direção nem esconder a condição real, permitindo ajustar o próximo passo com evidência. Compensar, trocar de tema ou esperar condições perfeitas torna o plano dependente de um cenário improvável."
+      }
+    },
+    {
+      "number": 7,
+      "title": "Apresentar evidências e iniciar o próximo ciclo",
+      "outcome": "Uma síntese de progresso que conecta objetivo, tentativas, feedback e contexto, distingue fatos de hipóteses e define critério para revisão e próximo ciclo.",
+      "lesson": "Progresso não é apenas sensação de confiança nem precisa ser linear. É uma conclusão provisória apoiada por evidências comparáveis: uma tarefa realizada com menos apoio, mais clareza, maior consistência ou em contexto um pouco mais exigente. Reúna a linha de base, os registros de prática, feedbacks e adaptações. Mostre o que mudou, em quais condições e o que ainda não foi testado. Uma pessoa pode melhorar a estrutura de uma apresentação em ambiente conhecido e ainda precisar de prática quando surgem perguntas; ambas as afirmações podem ser verdadeiras.\n\nAo apresentar evidências, diferencie fato, interpretação e hipótese. “Na tentativa 4, concluí em três minutos e usei dois exemplos” é fato registrado; “estou pronto para qualquer público” é uma generalização que exige outras situações. Inclua limites: amostra pequena, critério ainda subjetivo, contexto protegido, feedback de uma única fonte ou interrupções. Limite não invalida o avanço; torna a decisão honesta e útil para o próximo ciclo.\n\nFeche com uma decisão: consolidar, aumentar dificuldade, mudar contexto, buscar novo feedback ou revisar a própria competência escolhida. Defina um critério e uma data de revisão, não uma promessa de perfeição. Faça um teste final de quinze minutos: compare a primeira e a última amostra usando os mesmos critérios e escreva três frases — o que sei, o que suponho e o que farei a seguir. Se a evidência não sustentar avanço, isso também é resultado: ajuste o método, o bloco ou a linha de base sem reduzir sua dignidade ao desempenho.",
+      "activity": "Em 30–35 minutos, selecione a amostra inicial e a mais recente, além de dois registros de tentativa ou feedback. Compare-as com os mesmos critérios, escreva três avanços ou achados, duas limitações e uma hipótese para o próximo ciclo. Defina uma decisão, um próximo bloco e uma data de revisão. Artefato observável: síntese de progresso de uma página com evidências anexadas ou vinculadas.",
+      "book_prompt": "No registro 7 do Book, apresente a comparação entre sua linha de base e a evidência mais recente, usando os mesmos critérios e indicando contexto, data e apoios. Separe fatos, interpretações e hipóteses; descreva o que mudou, o que não mudou, duas limitações da amostra e a decisão para o próximo ciclo. Termine com um objetivo revisado, o próximo bloco de prática, a evidência esperada e a data em que você decidirá manter, ampliar ou mudar o plano.",
+      "quiz": {
+        "question": "Qual síntese sustenta melhor uma decisão sobre o próximo ciclo de desenvolvimento?",
+        "options": [
+          "Sinto que evoluí bastante, então vou aumentar a dificuldade sem revisar os registros.",
+          "Comparei amostras com critérios iguais, registrei contexto e limites e defini uma revisão.",
+          "A primeira tentativa foi inferior à última, logo a competência está completamente consolidada.",
+          "Recebi elogios, portanto não preciso de outro feedback nem de um novo teste."
+        ],
+        "answer_index": 1,
+        "explanation": "A terceira alternativa conecta evidência, critério, contexto e limite a uma decisão revisável. Sensação, uma comparação isolada ou elogios podem ser sinais úteis, mas não sustentam sozinhos uma conclusão ampla nem indicam como continuar."
+      }
+    }
+  ],
+  "final_assessment": {
+    "title": "Mini-prova: ciclo pessoal de desenvolvimento com evidências",
+    "challenge": "Use os sete registros do Book para construir um ciclo pessoal aplicável a uma competência que importa em sua vida. Integre escolha e contexto, linha de base, blocos de prática, feedback, fontes e notas, adaptações e síntese de progresso. A entrega deve distinguir fato, hipótese e decisão, explicitar limites e mostrar como o próximo ciclo será revisado; não é um diagnóstico, aconselhamento clínico, método universal de produtividade, pitch ou plano de negócio. Reserve cerca de 1–2 horas para consolidar as evidências e escrever uma justificativa curta.",
+    "deliverable": "Entregue no portal um plano-relato editável de 3 a 5 páginas, ou equivalente digital, contendo: competência e situação; linha de base com amostra e contexto; roteiro de três a cinco blocos com critérios; pelo menos duas tentativas e um feedback ou método de auto-observação; mapa de fontes e notas com URLs quando aplicável; versões mínima, padrão e ampliada do plano; comparação de evidências; limites e distinção entre fato e hipótese; e próximo ciclo com critério e data de revisão. A entrega deve ter no mínimo 150 caracteres técnicos. Escreva também uma justificativa de no mínimo 80 caracteres explicando uma decisão e o próximo passo. Remova dados pessoais desnecessários e, quando uma questão envolver saúde, segurança, privacidade ou direitos, indique a fonte ou canal oficial apropriado sem prescrever.",
+    "rubric": [
+      "Objetivo e prática: define uma competência situada, conecta blocos a critérios observáveis e mostra tentativas, feedback e ajustes coerentes.",
+      "Evidências e limites: integra registros do Book, fontes e contexto, separa fatos de hipóteses e explicita limitações, apoios e condições.",
+      "Continuidade aplicável: adapta o plano a recursos reais e apresenta próximo ciclo, evidência esperada, responsável pela decisão e data de revisão."
+    ]
+  }
+}

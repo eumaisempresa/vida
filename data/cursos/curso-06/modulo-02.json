@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Sinais e ações pequenas",
+  "outcome": "Plano de implementação com um sinal existente, uma ação inicial pequena, definição de conclusão e margem para adaptação.",
+  "lesson": "Um hábito fica mais testável quando a ação está ligada a um sinal que já acontece. A fórmula “depois de X, farei Y em Z lugar” não é uma promessa de automatismo; é um lembrete operacional. X deve ser observável, Y deve caber em poucos minutos e Z deve reduzir a dúvida sobre onde começar. “Cuidar melhor de mim” é amplo demais para testar. “Depois de fechar o notebook, colocar a agenda na mesa e escolher uma prioridade de amanhã” é específico, mas ainda pode ser reduzido se a noite estiver apertada.\n\nO tamanho inicial importa porque uma ação pequena produz informação: mostra se o sinal ocorre, se o local está disponível, se o começo é claro e se a ação cabe na vida real. Uma pessoa que quer retomar leitura pode ligar “depois de escovar os dentes” a abrir duas páginas no livro já deixado na cabeceira. O resultado do teste não é apenas fazer ou não fazer; também é descobrir se o sinal foi perdido, se a ação estava ambígua ou se houve uma barreira externa. Defina o que conta como concluído e uma versão mínima possível.\n\nNão há um sinal ou tamanho universal. Sinais muito vagos, como “quando eu lembrar”, dependem justamente da lembrança que se quer apoiar; sinais raros geram poucas oportunidades. A ação pequena também não resolve uma rotina incompatível com descanso, cuidado, trabalho ou acessibilidade. Teste por três ocorrências, não por uma promessa de trinta dias: escreva o sinal, a ação, o local, a duração aproximada e a versão mínima. Depois anote se o sinal apareceu e o que precisou ser ajustado.",
+  "activity": "Em 30 minutos, escolha uma ação que você quer experimentar e reduza-a ao primeiro passo concluível em até cinco minutos. Escreva três versões de sinal, selecione a mais observável, defina local, critério de conclusão e versão mínima. Simule mentalmente três contextos diferentes e faça um teste imediato de uma ocorrência. Artefato observável: cartão de implementação com plano principal, versão mínima e ajuste previsto.",
+  "book_prompt": "No Book 2, documente a decisão de ligar uma ação pequena a um sinal existente: explique qual necessidade ou intenção está por trás, descreva três sinais considerados, escolha um com justificativa contextual, defina local, duração, critério de conclusão e versão mínima. Registre o resultado de uma ocorrência e indique o próximo teste em três oportunidades, incluindo o que fará se o sinal não aparecer.",
+  "quiz": {
+    "question": "Qual plano transforma melhor uma intenção ampla em um teste observável?",
+    "options": [
+      "Depois de algum tempo livre, cuidar da organização pelo período que for necessário.",
+      "Ao notar que estou atrasado, reorganizar todas as prioridades antes de qualquer tarefa.",
+      "Depois de fechar o notebook, guardar um item e anotar a próxima ação na agenda.",
+      "Quando eu estiver motivado, cumprir a rotina completa sem adaptar nenhuma etapa."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira alternativa conecta um sinal observável a duas ações pequenas, em contexto definido e com começo claro. As outras dependem de estados vagos, ampliam demais a tarefa ou eliminam adaptação."
+  },
+  "course_id": "curso-06",
+  "course_title": "Hábitos e Rotina Sustentável"
+}

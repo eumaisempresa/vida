@@ -1,0 +1,33 @@
+{
+  "number": 5,
+  "title": "Organizar fontes, notas e letramento digital",
+  "outcome": "Um sistema leve de fontes e notas que registra origem, finalidade, confiança, síntese própria e uso responsável de ferramentas digitais.",
+  "lesson": "Fontes ajudam quando respondem a uma pergunta concreta, não quando apenas aumentam a pilha de abas. Comece definindo o que precisa saber para o próximo bloco: uma explicação, um procedimento, um exemplo ou um critério. Registre título, autoria institucional ou pessoal, data quando disponível, endereço, trecho ou ideia relevante e como a fonte será usada. Compare fontes independentes quando a decisão for importante. Uma página oficial pode ser adequada para uma orientação pública; uma experiência pessoal pode inspirar uma hipótese, mas não sustenta sozinha uma afirmação geral.\n\nLetramento digital aqui significa agir com atenção ao acesso, à análise, à avaliação e à criação de informação em ambientes digitais. Verifique quem publica, qual é a finalidade, que evidência é apresentada, se há atualização e se o texto distingue fato, opinião e publicidade. Ferramentas de busca e IA podem sugerir caminhos, resumir material autorizado ou ajudar a localizar padrões, mas podem omitir contexto, reproduzir erro e apresentar referência inexistente. Preserve a fonte original, confira a passagem e não envie dados pessoais ou confidenciais sem necessidade.\n\nO risco é transformar organização em arquivamento ou usar uma fonte oficial fora de seu escopo. Faça um teste de quinze minutos: escolha duas fontes sobre a mesma pergunta, preencha uma ficha de comparação e escreva uma frase que você pode sustentar, outra que continua hipótese e uma informação que falta. Para privacidade e segurança de dados, consulte orientações oficiais e, quando houver dúvida sobre direitos ou incidente, procure o órgão competente; este curso não oferece aconselhamento jurídico.",
+  "activity": "Em 30 minutos, escolha uma pergunta do seu plano e encontre duas fontes, priorizando uma fonte oficial quando a questão envolver orientação pública, privacidade ou segurança. Registre origem, data, finalidade, evidência, limites e uso pretendido; escreva uma síntese com suas palavras e marque o que não foi verificado. Artefato observável: mapa de fontes com comparação e uma nota de decisão.\n\n",
+  "book_prompt": "No registro 5 do Book, organize as fontes que sustentaram uma decisão do seu plano. Para cada uma, registre pergunta atendida, autoria ou instituição, data, URL, trecho ou ideia, finalidade, limites e o que foi conferido na fonte original; se usar ferramenta digital, descreva o uso sem tratá-la como autoridade. Explique qual fonte influenciou sua decisão, qual afirmação continua hipótese e qual é o próximo passo de prática, preservando dados pessoais e respeitando o escopo de fontes oficiais.",
+  "references": [
+    {
+      "label": "UNESCO — Media and Information Literacy",
+      "url": "https://www.unesco.org/en/media-information-literacy",
+      "description": "Página oficial da UNESCO sobre competências para acessar, analisar, avaliar e criar informação e mídia de modo crítico e responsável."
+    },
+    {
+      "label": "Governo Digital — Privacidade e Segurança da Informação",
+      "url": "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca",
+      "description": "Página oficial do Governo Federal que apresenta o programa de privacidade e segurança da informação e seus temas institucionais."
+    }
+  ],
+  "quiz": {
+    "question": "Qual prática combina organização de fontes e letramento digital responsável?",
+    "options": [
+      "Salvar muitos links e escolher depois o que parece confirmar sua opinião.",
+      "Usar uma ferramenta de IA como fonte final quando a resposta parecer bem escrita.",
+      "Preferir sempre a página mais recente, mesmo que não trate do contexto da decisão.",
+      "Definir a pergunta, verificar origem e finalidade, conferir a fonte original e registrar limites."
+    ],
+    "answer_index": 3,
+    "explanation": "A segunda alternativa liga a fonte à pergunta, verifica sua procedência e escopo e mantém limites visíveis. Acumular confirmações, aceitar texto bem escrito ou priorizar apenas recência pode ocultar erro, finalidade inadequada e falta de contexto."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

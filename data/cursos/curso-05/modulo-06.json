@@ -1,0 +1,38 @@
+{
+  "number": 6,
+  "title": "Reduzir exposição com higiene digital",
+  "outcome": "Checklist pessoal de redução de exposição de dados e higiene digital, com prioridades, limites e encaminhamento para fontes oficiais.",
+  "lesson": "Privacidade e higiene digital são práticas de redução de risco, não uma prova de que alguém fez tudo certo. Dados pessoais podem aparecer em contas, fotos, contatos, localização, documentos, histórico e mensagens. Comece perguntando: que informação este aplicativo ou serviço realmente precisa? Quem pode vê-la? Por quanto tempo? O que acontece se o dispositivo for perdido ou a conta for comprometida? A resposta depende do serviço e do contexto; não compartilhe senhas ou documentos em uma atividade de curso.\n\nUma revisão básica pode incluir atualizações, bloqueio de tela, senhas únicas e fortes, autenticação adicional quando disponível, cópias de segurança, permissões de aplicativos e privacidade de notificações. Remova acessos que já não são necessários e evite publicar detalhes de rotina que facilitem localizar você ou outra pessoa. O CERT.br e a ANPD oferecem materiais oficiais para aprofundar. Se houver suspeita de incidente, preserve evidências, não tente investigar sozinho e procure o canal oficial adequado. A comunicação de incidente à ANPD é atribuição de controlador ou representante em situações previstas; uma pessoa titular deve usar o canal de atendimento indicado pela própria ANPD.\n\nFaça um teste de 30 minutos em uma conta ou dispositivo escolhido. Priorize uma ação reversível e uma de proteção estrutural, registre o que mudou e onde encontrou a orientação. Não transforme segurança em medo nem prometa risco zero. Se a situação envolver ameaça, violência, fraude, exposição íntima ou risco imediato, procure serviços públicos e apoio especializado; este curso não é canal de emergência, não oferece diagnóstico e não substitui orientação jurídica ou de segurança.",
+  "activity": "Em 30–35 minutos, faça uma revisão sem compartilhar credenciais: liste cinco dados ou permissões relevantes, verifique atualizações, bloqueio, recuperação de conta, autenticação adicional, prévias de notificações e acessos de aplicativos. Escolha duas mudanças de baixo risco, registre fonte oficial consultada e anote qualquer questão para suporte. Artefato observável: checklist datado com status, prioridade, limite e próximo encaminhamento.",
+  "book_prompt": "No registro 6 do Book, mapeie cinco pontos de exposição de dados em um dispositivo ou conta sem registrar senhas. Para cada ponto, explique o contexto e a decisão tomada, cite a fonte oficial consultada, indique o risco que permanece e o próximo passo de proteção ou suporte; registre também um limite sobre o que você não consegue concluir sozinho.",
+  "references": [
+    {
+      "label": "ANPD — Guia orientativo sobre segurança da informação para agentes de tratamento de pequeno porte",
+      "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte",
+      "description": "Página oficial com guia e checklist de medidas de segurança da informação e proteção de dados pessoais."
+    },
+    {
+      "label": "CERT.br no Governo Digital — Cartilha de Segurança para Internet",
+      "url": "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/centro-de-excelencia-em-privacidade-e-seguranca/cert.br",
+      "description": "Página oficial que reúne fascículos sobre autenticação, privacidade, proteção de dados, celulares, golpes e outros temas."
+    },
+    {
+      "label": "ANPD — Comunicação de Incidente de Segurança",
+      "url": "https://www.gov.br/anpd/pt-br/assuntos/comunicacao-de-incidentes-de-seguranca-cis",
+      "description": "Orientação oficial sobre comunicação de incidentes, atribuições de controladores e canais para titulares de dados."
+    }
+  ],
+  "quiz": {
+    "question": "Qual prática reduz exposição de dados sem prometer segurança absoluta?",
+    "options": [
+      "Publicar menos informações, revisar permissões e usar fontes oficiais para decidir próximos passos.",
+      "Instalar qualquer aplicativo de segurança, pois ferramentas automáticas eliminam todos os riscos.",
+      "Compartilhar uma senha de recuperação com pessoas próximas para facilitar o acesso em emergências.",
+      "Apagar todas as contas imediatamente, porque privacidade só existe sem presença digital."
+    ],
+    "answer_index": 1,
+    "explanation": "A opção correta é a primeira: reduz dados expostos, revisa acessos e usa orientação confiável, sem alegar risco zero. As outras alternativas criam novos riscos ou apresentam soluções absolutas e impraticáveis."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

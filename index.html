@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1b2a">
+  <meta name="description" content="EU+ Vida: uma trilha prática de clareza, organização pessoal, desenvolvimento humano e rotina sustentável.">
+  <title>EU+ Vida — Mais clareza. Mais espaço. Mais vida.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="progress.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Pular para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="#trilha" aria-label="EU+ Vida — início">
+      <span class="brand-mark">EU<span>⁺</span></span>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-copy"><strong>VIDA</strong><small>CLAREZA · ORGANIZAÇÃO · DESENVOLVIMENTO</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#trilha" data-nav="trilha">Trilha</a>
+      <a href="#volume" data-nav="volume">Meu volume</a>
+    </nav>
+  </header>
+  <div class="save-strip">
+    <span id="save-status" aria-live="polite" role="status">Seu progresso fica salvo neste navegador.</span>
+    <details class="save-menu">
+      <summary>Dados locais</summary>
+      <div class="save-menu-actions">
+        <button id="export-backup" type="button" class="text-button">Baixar cópia</button>
+        <button id="clear-data" type="button" class="text-button">Apagar meus dados</button>
+      </div>
+    </details>
+  </div>
+  <main id="app" tabindex="-1">
+    <section class="loading-panel" aria-live="polite">
+      <p class="eyebrow">EU+ VIDA</p>
+      <h1>Preparando sua trilha</h1>
+      <p>Os cursos e materiais estão sendo carregados.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-hierarchy">
+      <a href="https://www.eumaisempresa.com.br">Ecossistema EU+</a><span aria-hidden="true">›</span>
+      <a href="https://eumaisempresa.github.io/empreender/">EU+ Empreender</a><span aria-hidden="true">›</span>
+      <a href="https://eumaisempresa.github.io/negocio/">EU+ Negócio</a><span aria-hidden="true">›</span>
+      <a href="https://eumaisempresa.github.io/gestor/">EU+ Gestor</a><span aria-hidden="true">›</span>
+      <a href="https://eumaisempresa.github.io/missao/">EU+ Missão</a>
+    </div>
+    <p>Mais clareza. Mais espaço. Mais vida.</p>
+    <p class="footer-signature">EU+ Empresa · Bruno Vieira, Administrador · CRA: número a preencher</p>
+    <small>Sem cadastro ou sincronização: seu progresso e os Books permanecem neste navegador até que uma URL de backend seja definida.</small>
+  </footer>
+</body>
+</html>

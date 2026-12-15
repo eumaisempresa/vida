@@ -1,0 +1,22 @@
+{
+  "number": 5,
+  "title": "Apostas reversíveis e experimentos de baixo compromisso",
+  "outcome": "Duas apostas reversíveis priorizadas por aprendizado, custo, risco, reversibilidade e critério de pausa ou ajuste.",
+  "lesson": "Uma aposta é uma escolha feita sob incerteza para aprender ou avançar em uma direção. Quando é reversível, você consegue pausar, reduzir, adaptar ou retornar sem comprometer desproporcionalmente recursos, relações ou opções futuras. Isso não significa que toda aposta seja sem risco; significa que o compromisso é dimensionado e acompanhado. Diferencie experimentar, preparar e decidir. Fazer três conversas sobre uma área é diferente de matricular-se em um curso longo; proteger duas manhãs é diferente de abandonar uma fonte de renda.\n\nUma boa aposta curta tem pergunta, duração, ação, recursos necessários e sinais de aprendizado. Por exemplo: “Durante duas semanas, vou conversar com quatro profissionais e realizar uma tarefa introdutória para descobrir se gosto do tipo de problema, quanto tempo exige e que lacunas tenho”. O resultado não precisa ser “sim” ou “não”; pode indicar ajuste, curiosidade ou custo alto demais agora. Inclua um critério de pausa, especialmente quando a aposta envolve dinheiro, exposição, conflitos ou cansaço.\n\nO limite é que reversibilidade não elimina consequências nem autoriza testar algo que prejudique outras pessoas. Peça consentimento quando necessário, proteja informações pessoais e respeite compromissos. Também não use experimentos para evitar indefinidamente uma decisão já madura. Um teste final é perguntar: o que aprenderei mesmo se desistir? Se a resposta for vaga, reduza o escopo ou esclareça a pergunta. Agência não é controle total; é participar conscientemente da escolha e da revisão. Reserve um momento para registrar efeitos sobre pessoas envolvidas, não apenas ganhos individuais. A pergunta de aprendizagem deve ser pequena o bastante para caber no período combinado.",
+  "activity": "Em 30 minutos, escreva quatro possíveis apostas ligadas aos cenários e avalie cada uma de 1 a 5 em aprendizado, custo, risco, reversibilidade e dependência externa. Escolha duas. Para cada uma, defina pergunta, duração de até quatro semanas, ação, recursos, sinal de aprendizado, limite de pausa e decisão posterior. Produto observável: quadro comparativo e duas fichas de experimento.",
+  "book_prompt": "No registro 5, transforme a direção em duas apostas reversíveis. Para cada uma, registre contexto e pergunta de aprendizagem, ação e duração, recursos e pessoas envolvidas, custo e riscos, o que permanece reversível, sinal de aprendizado, limite de pausa e decisão prevista ao final. Explique por que a aposta é adequada agora e qual próximo passo você executará, sem apresentar o experimento como garantia de sucesso.",
+  "quiz": {
+    "question": "Qual proposta é uma aposta reversível bem dimensionada?",
+    "options": [
+      "Mudar de área imediatamente para descobrir se a nova escolha combina comigo.",
+      "Esperar ter certeza completa antes de realizar qualquer exploração prática.",
+      "Adotar a rotina mais exigente disponível para acelerar todos os resultados.",
+      "Testar uma atividade por duas semanas, observar sinais e revisar antes de ampliar."
+    ],
+    "answer_index": 2,
+    "explanation": "A quarta alternativa liga ação curta, observação e revisão antes de ampliar o compromisso. As demais envolvem salto amplo, espera por certeza ou intensidade sem critério, reduzindo aprendizado e reversibilidade."
+  },
+  "references": [],
+  "course_id": "curso-03",
+  "course_title": "Visão de Vida e Planejamento Pessoal"
+}

@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Evidências e revisão do plano",
+  "outcome": "Registro enxuto de acompanhamento que distingue ocorrência, contexto, esforço, efeito percebido e hipótese para a próxima revisão.",
+  "lesson": "Acompanhar uma rotina não precisa significar medir tudo. A evidência mais útil é aquela que responde à pergunta do teste. Se a pergunta é “o sinal ajuda a começar?”, registre se o sinal ocorreu, se a ação começou e qual fricção apareceu. Se a pergunta é “a versão mínima cabe em dias cheios?”, registre contexto, duração aproximada e custo percebido. Marcar apenas uma sequência de acertos pode esconder que a prática está consumindo energia demais; registrar apenas sensação pode perder detalhes do ambiente. Um registro simples e regular costuma ser mais informativo do que uma planilha detalhada abandonada rapidamente.\n\nUse um quadro curto com data, contexto, sinal, versão realizada, barreira, apoio, efeito imediato e observação. “Não fiz” é um dado incompleto; “o sinal não ocorreu porque a reunião mudou de horário” orienta uma revisão diferente de “o material estava longe”. Também separe fato de interpretação: “completei duas páginas” é observação; “isso melhorou meu foco” é uma hipótese que pode ser explorada, não uma conclusão geral. Escolha poucos dias e uma pergunta por ciclo para não transformar o acompanhamento em outra tarefa pesada.\n\nHá limites de atribuição: mudanças simultâneas, memória seletiva e variações de contexto dificultam dizer o que causou o resultado. Não use um registro pessoal para afirmar efeitos de saúde ou fazer diagnóstico. Revise depois de cinco a sete oportunidades: preserve o que pareceu funcional, ajuste uma variável, abandone o que gerou custo desproporcional e declare o que ainda não sabe. Um bom plano aprende com a evidência, inclusive quando o teste não confirma a hipótese inicial.",
+  "activity": "Em 30 minutos, crie uma folha de acompanhamento com no máximo oito campos e uma pergunta de teste. Preencha-a com dois episódios já observados, separando ocorrência, contexto e interpretação. Defina cinco oportunidades futuras, o que será mantido constante e o critério de revisão. Artefato observável: registro enxuto com hipótese inicial, evidência parcial e decisão provisória.",
+  "book_prompt": "No Book 6, apresente o quadro de acompanhamento usado, a pergunta que ele deveria responder e cinco oportunidades registradas com data e contexto. Diferencie ocorrência, barreira, apoio, efeito percebido e interpretação; indique qual hipótese ganhou ou perdeu força, qual variável você manterá ou mudará e qual é o próximo passo após a revisão, incluindo uma limitação dos dados.",
+  "quiz": {
+    "question": "Qual registro ajuda mais a revisar uma hipótese sobre uma rotina?",
+    "options": [
+      "Cumpri a rotina quase sempre, então o desenho funciona para qualquer contexto.",
+      "A rotina falhou e isso mostra que não tenho compromisso suficiente.",
+      "Em cinco oportunidades, o sinal ocorreu em três; a barreira foi o material distante em duas.",
+      "A sensação geral foi boa, portanto nenhuma variável precisa ser observada novamente."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira alternativa informa amostra, sinal e barreira observável, permitindo ajustar uma hipótese sem generalizar. As demais tiram conclusões amplas, culpam a pessoa ou encerram a investigação cedo demais."
+  },
+  "course_id": "curso-06",
+  "course_title": "Hábitos e Rotina Sustentável"
+}

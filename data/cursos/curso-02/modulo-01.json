@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "O que escolho valorizar",
+  "outcome": "Distinguir valores, metas, preferências, expectativas alheias e obrigações contextuais, registrando uma hipótese inicial sobre o que orienta suas escolhas.",
+  "lesson": "Valores são qualidades de direção que uma pessoa decide cultivar, como cuidado, autonomia, honestidade, aprendizagem ou pertencimento. Eles não são metas com linha de chegada: concluir um curso é uma meta; aprender de modo contínuo pode ser um valor. Preferência descreve gosto ou conveniência em uma situação; valor pode influenciar escolhas repetidas, mas não transforma todo desejo em dever. Uma expectativa alheia é o que alguém espera de você, e uma obrigação depende de um acordo, papel ou regra aplicável. Misturar essas categorias costuma produzir culpa ou decisões automáticas.\n\nConsidere Ana, que aceita horas extras para ajudar a equipe. Ela pode estar expressando colaboração, buscando aprovação, cumprindo um acordo de plantão ou apenas evitando conflito. O mesmo comportamento não prova um valor único. Perguntar “o que estou tentando preservar?”, “quem espera isso?” e “o que aconteceria se eu recusasse?” ajuda a separar motivação, pressão e consequência. Nenhuma lista externa deve decidir quais valores são legítimos para você; palavras são hipóteses a serem testadas na própria vida.\n\nHá riscos em transformar valores em rótulos fixos. Dizer “sou uma pessoa livre” pode virar justificativa para ignorar compromissos; dizer “família sempre vem primeiro” pode apagar necessidades próprias ou situações concretas. O teste desta aula é escolher duas situações reais e escrever três interpretações possíveis para cada uma: valor, preferência e expectativa. Compare quais têm evidência no comportamento e quais são apenas narrativas. O objetivo não é encontrar uma essência definitiva, mas ganhar linguagem para decidir com mais consciência.\n\nAo registrar esse teste, observe também se a linguagem usada deixa espaço para mudança: um valor pode orientar sem funcionar como rótulo, e uma decisão pode ser revisada quando novas informações aparecerem.",
+  "activity": "Em 30 minutos, faça três colunas: valor possível, meta ou preferência, expectativa ou obrigação. Liste dez frases que você costuma usar para explicar escolhas recentes, sem julgá-las. Reescreva cada frase em uma categoria provisória e anote a pergunta que falta responder. Produto observável: uma tabela datada com pelo menos seis classificações justificadas e duas hipóteses de valores para investigar.",
+  "book_prompt": "No registro 1 do seu Book, escolha duas escolhas recentes e descreva o contexto, as opções disponíveis, o que você decidiu e quem ou o que influenciou a decisão. Para cada escolha, separe valor possível, meta, preferência, expectativa alheia e obrigação contextual, marcando o que é fato e o que é hipótese. Termine com duas perguntas e um próximo passo pequeno para observar se a hipótese de valor aparece novamente.",
+  "quiz": {
+    "question": "Qual formulação distingue melhor valor de meta e expectativa alheia?",
+    "options": [
+      "Concluir uma formação é uma direção contínua, enquanto aprender é uma cobrança externa.",
+      "Aprender continuamente é uma direção, concluir a formação é um resultado, e aprovação é expectativa.",
+      "Ser aprovado é um valor pessoal, concluir a formação é uma preferência, e aprender é uma meta.",
+      "Ajudar colegas é sempre uma obrigação, enquanto colaboração é apenas uma preferência passageira."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa separa uma qualidade de direção (aprender), um resultado delimitado (concluir) e uma expectativa social (aprovação). As demais trocam categorias ou tratam comportamentos como obrigações universais."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

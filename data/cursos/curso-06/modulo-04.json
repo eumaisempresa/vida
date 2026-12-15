@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Consistência com flexibilidade",
+  "outcome": "Regra de consistência flexível com mínimo, padrão e expansão, além de um critério de sucesso que não exige perfeição.",
+  "lesson": "Consistência não precisa significar repetir a mesma duração, intensidade ou horário todos os dias. Para muitas rotinas, é mais útil preservar a relação entre sinal e ação enquanto o tamanho da ação se adapta. Uma estrutura de três níveis ajuda: mínimo, padrão e expansão. O mínimo mantém o contato com a prática, o padrão é a versão habitual e a expansão acontece quando há tempo e disposição. A regra deve responder ao contexto, não premiar um ideal rígido. Por exemplo, cuidar da mesa pode significar guardar um item, deixar o espaço funcional ou fazer uma organização mais longa.\n\nPlaneje também janelas, em vez de um único horário inflexível. “Em algum momento entre o fim do trabalho e o jantar” pode ser mais realista quando deslocamentos e cuidados variam. O critério de sucesso precisa ser explícito: talvez seja realizar o mínimo em quatro de seis oportunidades observadas, sem transformar isso em nota moral. O número é uma escolha de teste, não uma verdade sobre a pessoa. Registre ainda o custo: se a rotina consome recuperação necessária, a consistência aparente pode estar comprando desgaste.\n\nA flexibilidade tem limite: não pode ser tão ampla que nada conte, nem tão estreita que qualquer desvio pareça fracasso. Evite compensar uma oportunidade perdida com uma sessão excessiva ou usar o plano para ignorar sinais de sobrecarga. Teste uma semana com os três níveis e janelas definidas. Ao final, compare presença, esforço percebido e interferências; revise o desenho, não a dignidade ou o valor pessoal de quem o executa.",
+  "activity": "Em 30 minutos, transforme uma ação do Book 3 em três níveis: mínimo, padrão e expansão. Defina uma janela de realização, o que conta como concluído, quantas oportunidades serão observadas e qual custo não deve ser ultrapassado. Faça um ensaio do nível mínimo e registre como ele se encaixa no dia. Artefato observável: regra de consistência flexível com exemplos para dois contextos diferentes.",
+  "book_prompt": "No Book 4, explique como você decidiu a regra de consistência: descreva mínimo, padrão e expansão da ação, a janela em que cada um cabe, o critério de conclusão e o custo máximo aceitável. Registre uma situação em que a versão flexível protegeu a continuidade e uma em que ficou vaga; escolha a próxima semana de teste e defina quando revisará a regra sem usar perfeição como critério.",
+  "quiz": {
+    "question": "Qual regra combina consistência e adaptação de modo mais verificável?",
+    "options": [
+      "Fazer a versão completa no mesmo horário, independentemente das condições do dia.",
+      "Manter um mínimo claro, escolher uma versão maior quando couber e observar a janela combinada.",
+      "Considerar qualquer intenção como realização, mesmo sem uma ação identificável.",
+      "Compensar cada oportunidade perdida com o dobro da tarefa na próxima ocasião."
+    ],
+    "answer_index": 0,
+    "explanation": "A segunda alternativa preserva um núcleo observável e permite adaptação de tamanho e horário. As demais confundem consistência com rigidez, intenção sem evidência ou compensação que pode elevar o custo."
+  },
+  "course_id": "curso-06",
+  "course_title": "Hábitos e Rotina Sustentável"
+}

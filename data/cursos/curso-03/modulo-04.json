@@ -1,0 +1,22 @@
+{
+  "number": 4,
+  "title": "Cenários e horizontes para pensar sem adivinhar",
+  "outcome": "Três cenários coerentes em horizontes diferentes, com condições, sinais iniciais, riscos e escolhas que permanecem abertas.",
+  "lesson": "Horizontes ajudam a separar decisões de hoje, consequências próximas e possibilidades mais distantes. O horizonte curto pode ser uma semana ou um mês; o intermediário, seis a dezoito meses; o longo, alguns anos. Eles não são degraus obrigatórios. Construir cenários é imaginar combinações plausíveis de condições, não escolher uma previsão oficial. Um cenário de continuidade mostra o que acontece se a rotina seguir parecida; um cenário de exploração mostra uma mudança testada; um cenário de pressão mostra o que pode exigir proteção ou adaptação.\n\nSuponha que alguém avalie reduzir um trabalho paralelo para dedicar tempo a uma formação. No horizonte curto, pode testar duas noites de estudo; no intermediário, observar aprendizagem, renda e energia; no longo, considerar diferentes combinações de trabalho. Cada cenário deve dizer “se certas condições ocorrerem, então esta experiência pode aparecer”, e não “isso certamente dará certo”. Inclua sinais observáveis, como horas protegidas, despesas, satisfação relatada ou convites recebidos, sem transformar indicadores em medida de valor pessoal.\n\nCenários podem ampliar pensamento, mas também criar excesso de planilhas, ansiedade ou falsa precisão. Não é necessário calcular probabilidades se você não tem base para isso. Um pequeno teste é comparar os cenários com três pessoas ou com registros de uma semana, perguntando quais premissas parecem frágeis e quais opções continuam reversíveis. Revisar não significa abandonar a visão: significa ajustar o mapa quando o mundo ou suas prioridades mudam. Uma tabela simples basta; o valor está nas premissas explícitas, não na aparência de precisão. O cenário serve para preparar perguntas e escolhas, não para controlar acontecimentos.",
+  "activity": "Em 35 minutos, crie uma matriz com três cenários — continuidade, exploração e pressão — e três horizontes — próximo, intermediário e distante. Para cada célula, descreva condição, experiência provável, sinal observável e risco. Marque duas decisões que podem esperar e duas que exigem proteção agora. Produto observável: matriz de cenários com uma pergunta de revisão para cada cenário.",
+  "book_prompt": "No registro 4, construa três cenários para a direção escolhida em horizonte próximo, intermediário e distante. Em cada cenário, explicite condições e premissas, o que você faria ou experimentaria, sinais que observaria, custos ou riscos e opções que permaneceriam abertas. Não trate cenários como previsões; registre qual hipótese está mais frágil e qual próximo passo pode testá-la antes de uma decisão difícil de reverter.",
+  "quiz": {
+    "question": "O que caracteriza melhor um cenário útil para planejamento pessoal?",
+    "options": [
+      "Uma previsão detalhada que elimina a necessidade de revisar o plano.",
+      "Uma combinação plausível de condições, sinais, riscos e opções ainda abertas.",
+      "Uma meta distante com números precisos para transmitir segurança à decisão.",
+      "Uma descrição ideal da vida que deve ser protegida contra qualquer mudança."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa usa cenários para explorar condições e escolhas sem fingir certeza, mantendo sinais e opções abertas. As outras confundem cenário com previsão, precisão sem base ou imagem ideal imutável."
+  },
+  "references": [],
+  "course_id": "curso-03",
+  "course_title": "Visão de Vida e Planejamento Pessoal"
+}

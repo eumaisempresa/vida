@@ -1,0 +1,21 @@
+{
+  "number": 6,
+  "title": "Revisar sem tribunal moral",
+  "outcome": "Revisar uma escolha com dados, contexto, impacto, aprendizagem e ajuste, distinguindo responsabilidade prática de condenação da pessoa.",
+  "lesson": "Revisar uma escolha é investigar se o critério funcionou nas condições reais, não decidir se você é uma pessoa boa ou ruim. Comece pelo que aconteceu, pelo que você sabia na hora, pelo impacto observado e pelo que ficou fora do seu controle. Depois compare intenção e efeito: uma decisão pode ter sido cuidadosa e ainda produzir um resultado indesejado. Responsabilidade prática pergunta o que reparar, comunicar ou ajustar; julgamento moral totalizante transforma um episódio em identidade.\n\nDepois de recusar um convite, Diego percebe que protegeu descanso, mas perdeu uma conversa importante. Uma revisão útil não diz “sou egoísta” nem “meu descanso sempre vem primeiro”. Ela registra o critério usado, a informação disponível, o resultado, a surpresa e uma mudança possível: pedir a pauta antes, aceitar parte do encontro ou explicar melhor o limite. Também pode concluir que o critério funcionou e que um custo era aceitável.\n\nHá risco em usar autocompaixão para evitar reparo ou usar culpa para parecer responsável. A revisão precisa incluir pessoas afetadas quando apropriado, sem prometer controle sobre a reação delas. Teste um roteiro de cinco perguntas: o que ocorreu? o que eu sabia? o que o critério protegeu? qual impacto observo? o que ajusto e quando revejo? Se a situação envolver sofrimento intenso ou risco à segurança, este exercício não substitui apoio profissional ou canal oficial; ele é uma ferramenta reflexiva limitada.\n\nSe a escolha afetou alguém, considere uma conversa ou reparo proporcional, sem exigir que a outra pessoa confirme sua narrativa; revisar inclui reconhecer impacto e respeitar limites alheios.",
+  "activity": "Em 30–35 minutos, aplique o roteiro de cinco perguntas a uma decisão recente que deixou dúvida. Consulte um registro factual, descreva impacto e surpresa, identifique o que estava sob seu controle e escolha um ajuste pequeno. Produto observável: uma página de revisão com decisão mantida, ajustada ou reparada e data para reavaliar.",
+  "book_prompt": "No registro 6 do Book, revise uma escolha recente sem classificar seu caráter: descreva o que ocorreu, o que você sabia no momento, qual valor e critério orientaram a ação, qual impacto foi observado e o que permaneceu fora do seu controle. Diferencie fato, hipótese e aprendizado; registre eventual reparo, ajuste concreto e próximo passo com data de revisão.",
+  "quiz": {
+    "question": "Qual pergunta promove revisão responsável sem transformar uma escolha em julgamento da pessoa?",
+    "options": [
+      "O que este resultado prova sobre meu caráter e sobre quem eu realmente sou?",
+      "Como posso evitar sentir qualquer desconforto ao lembrar desta decisão?",
+      "O que ocorreu, o que eu sabia, qual impacto houve e o que ajustarei agora?",
+      "Qual valor universal deveria ter sido seguido para eliminar qualquer possibilidade de erro?"
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira pergunta combina fatos, informação disponível, impacto e ação de ajuste. As demais buscam uma identidade definitiva, evitam a aprendizagem ou inventam uma regra universal para eliminar a complexidade."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

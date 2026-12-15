@@ -1,0 +1,22 @@
+{
+  "number": 4,
+  "title": "O lugar certo: calendário, lista e referência",
+  "outcome": "Mapa de destino para compromissos com data, ações flexíveis, esperas, decisões e informações de referência.",
+  "lesson": "Calendário, lista e referência respondem a perguntas diferentes. O calendário mostra o que precisa ocupar um horário ou ocorrer em uma data específica; a lista reúne ações que podem ser escolhidas quando houver condições; a referência guarda informação para consultar sem promessa de execução. Misturar tudo em um único lugar dificulta a leitura: uma reunião às 14h não deve competir visualmente com “ideias para um curso”, e um manual não deve parecer uma obrigação atrasada. Separar destinos ajuda o sistema a representar compromissos sem inventar urgência.\n\nAlguns itens atravessam categorias. “Enviar documento até sexta” pode ser uma ação em uma lista com prazo, enquanto “consulta na sexta às 10h” pertence ao calendário. “Aguardar retorno de Bruno” precisa de um registro de espera com data para acompanhar, não de uma memória solta. Uma decisão pendente pode entrar em uma lista de decisões com pergunta, opções conhecidas e data de reexame. O critério é o tipo de compromisso, não a ferramenta escolhida.\n\nO risco é usar o calendário como lista de desejos e preenchê-lo com mais tarefas do que cabe no dia. Isso cria uma aparência de atraso permanente. O teste é simples: examine uma semana e retire do calendário aquilo que não tem hora nem data real; depois, confira se cada item removido tem destino claro. Preserve margens para imprevistos e reconheça que compromissos externos, cuidado e descanso também ocupam capacidade. Um sistema honesto mostra limites em vez de prometer uma agenda impossível.\n\nO mesmo item pode mudar de destino quando sua condição muda; revisar essa condição é mais importante do que defender uma classificação antiga. A separação serve à leitura e à decisão, não à organização por si mesma.",
+  "activity": "Em 30 minutos, classifique 20 itens em quatro destinos: calendário, próxima ação, espera ou referência/decisão. Para cada item, escreva a justificativa em uma linha e retire do calendário o que não tem data ou horário real. Artefato observável: mapa de destinos com pelo menos três exemplos limítrofes e uma regra pessoal para não superlotar a agenda.",
+  "book_prompt": "No registro 4 do Book, documente como você distinguiu calendário, lista, espera, decisão e referência em pelo menos oito exemplos reais. Inclua um caso limítrofe, a decisão tomada e o risco evitado; registre também o próximo passo para revisar um calendário ou lista que esteja prometendo mais capacidade do que você realmente tem.",
+  "quiz": {
+    "question": "Qual item pertence mais naturalmente ao calendário?",
+    "options": [
+      "Ideias de livros para consultar quando houver interesse.",
+      "Comprar lâmpadas na próxima ida ao bairro.",
+      "Consulta marcada para terça-feira às 10h.",
+      "Aguardar retorno de uma pessoa sobre uma proposta."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira alternativa tem data e horário definidos, portanto precisa ocupar uma janela no calendário. Ideias são referência, a compra é uma ação contextual e o retorno é uma espera que pode ganhar acompanhamento próprio."
+  },
+  "references": [],
+  "course_id": "curso-04",
+  "course_title": "Organização Pessoal e Sistemas de Captura"
+}

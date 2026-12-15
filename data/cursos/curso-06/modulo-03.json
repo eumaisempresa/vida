@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Ambiente, fricção e apoio",
+  "outcome": "Redesenho reversível do ambiente que diminui barreiras, aumenta pistas úteis e inclui apoio compatível com autonomia e privacidade.",
+  "lesson": "Fricção é o esforço prático necessário para iniciar, continuar ou encerrar uma ação. Ela pode estar no espaço, nos objetos, na informação, no número de decisões ou na coordenação com outras pessoas. Pequenas diferenças acumulam: um material à vista e pronto para uso pede menos passos do que um item guardado, descarregado ou misturado a muitas opções. O ambiente não determina o comportamento, mas altera as probabilidades e pode distribuir o esforço de forma mais justa entre dias fáceis e difíceis.\n\nRedesenhar não significa comprar organizadores ou transformar a casa em um cenário perfeito. Uma pessoa que quer escrever pode deixar um arquivo com o título já aberto e um bloco ao lado da cadeira; quem precisa lembrar de uma pausa pode combinar um aviso discreto com uma ação de retorno, sem interromper reuniões importantes. Para reduzir uma ação que compete com a intenção, também é possível adicionar um passo de fricção, como tirar notificações da tela inicial. Apoio pode ser uma combinação previamente acordada, um parceiro de prestação de contas, um espaço acessível ou uma instrução simples para pedir ajuda.\n\nObserve limites e riscos: deixar algo à vista pode expor informação privada, incomodar outra pessoa ou aumentar estímulos. Apoio não deve virar vigilância, cobrança ou dependência de alguém indisponível. Faça uma mudança reversível por três dias e compare o número de passos antes e depois, sem atribuir causalidade forte a uma amostra pequena. Se a mudança não ajudar, pergunte qual fricção permaneceu, quem foi afetado e que alternativa preserva autonomia, segurança e descanso.",
+  "activity": "Em 30 minutos, escolha um hábito do Book 2 e desenhe seu caminho em até oito passos. Marque duas fricções de início, uma de continuidade e um apoio possível. Faça um redesenho reversível: preparar material, mudar posição, simplificar escolha ou combinar suporte, verificando privacidade e impacto em outras pessoas. Artefato observável: antes/depois do ambiente, com passos, hipótese e data de revisão.",
+  "book_prompt": "No Book 3, registre o antes e o depois do ambiente do hábito escolhido: liste os passos e fricções para começar e continuar, identifique a hipótese sobre o que está dificultando, descreva uma mudança reversível e o apoio combinado. Documente quem pode ser afetado, como preservará privacidade e autonomia, o que será observado por três dias e qual será seu próximo ajuste.",
+  "quiz": {
+    "question": "Qual redesenho usa o ambiente como apoio sem depender de cobrança constante?",
+    "options": [
+      "Deixar o material necessário preparado e combinar um apoio discreto, com consentimento.",
+      "Pedir que outra pessoa fiscalize diariamente cada etapa até o hábito ficar perfeito.",
+      "Comprar vários recursos novos antes de observar onde a rotina realmente trava.",
+      "Manter tudo igual e esperar que a intenção supere qualquer barreira do contexto."
+    ],
+    "answer_index": 3,
+    "explanation": "A primeira alternativa reduz passos e combina apoio respeitoso, mantendo a pessoa no comando. As demais usam vigilância, consumo sem hipótese ou uma visão de força de vontade que ignora o contexto."
+  },
+  "course_id": "curso-06",
+  "course_title": "Hábitos e Rotina Sustentável"
+}

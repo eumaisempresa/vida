@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Ler a rotina que já existe",
+  "outcome": "Mapa de uma rotina real com sequências, sinais, custos, apoios, interrupções e pontos de escolha identificados sem julgamento.",
+  "lesson": "Uma rotina não é apenas uma lista ideal de tarefas; é uma sequência situada em horários, lugares, relações, energia disponível e demandas que mudam. Antes de acrescentar um hábito, observe o que já acontece. Um sinal pode ser externo, como terminar uma reunião, ou interno, como notar cansaço. A ação seguinte pode ocorrer quase sem decisão consciente porque o ambiente, os objetos e a sequência já a tornam provável. O objetivo do mapa não é classificar você como disciplinado ou desorganizado, e sim tornar visíveis condições que favorecem ou dificultam uma ação.\n\nRegistre um episódio concreto, do começo ao fim, em vez de descrever uma semana inteira de memória. Por exemplo, ao chegar em casa, uma pessoa deixa a bolsa na cadeira, abre mensagens, responde duas, sente que perdeu o fio e adia preparar a roupa do dia seguinte. O mapa inclui sinal, ação, consequência imediata, interrupção e recurso disponível. Também deve registrar o que funcionou: talvez deixar a garrafa sobre a mesa já tenha facilitado beber água. A descrição factual ajuda a separar “eu não consigo” de “nesta sequência, o telefone fica ao alcance e a próxima ação não está definida”.\n\nHá limites importantes: um único dia não representa toda a rotina, e observar pode alterar o comportamento. Não use o mapa para fazer diagnóstico, explicar sua personalidade ou comparar seu ritmo ao de outra pessoa. Faça um teste de baixa exigência: durante dois dias, anote apenas três momentos de transição, com horário aproximado, lugar, ação e o que tornou a ação fácil ou difícil. Se algo não puder ser observado, marque como hipótese, não como fato.",
+  "activity": "Em 30 minutos, escolha uma transição recorrente, como acordar, começar o trabalho ou encerrar a noite. Reconstitua dois episódios recentes em uma tabela com sinal, ação, contexto, consequência, interrupção e apoio. Marque cada item como observado, lembrado ou suposto e destaque uma escolha possível. Artefato observável: mapa datado de duas sequências, com uma pergunta de investigação e um aspecto que já funciona.",
+  "book_prompt": "No Book 1, registre duas ocorrências concretas de uma mesma transição, com data, horário aproximado, lugar, sinal, ação, consequência, interrupção e apoio disponível. Diferencie o que foi observado, lembrado e suposto; descreva uma condição que facilitou, uma que dificultou, uma pergunta ainda aberta e o próximo passo de observação que você fará antes de mudar a rotina.",
+  "quiz": {
+    "question": "Qual registro oferece a melhor base para redesenhar uma rotina sem culpar a pessoa?",
+    "options": [
+      "A pessoa é pouco disciplinada e precisa aumentar sua cobrança diária.",
+      "Ao chegar, o telefone fica visível, duas mensagens são abertas e a tarefa é adiada.",
+      "A rotina ideal seria começar cedo e manter o mesmo horário em todos os dias.",
+      "Se a intenção fosse forte, a interrupção não teria alterado a sequência."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa descreve contexto, sinal, ação e consequência observáveis, sem transformar um episódio em traço pessoal. As demais introduzem julgamento, ideal universal ou uma explicação sem evidência."
+  },
+  "course_id": "curso-06",
+  "course_title": "Hábitos e Rotina Sustentável"
+}

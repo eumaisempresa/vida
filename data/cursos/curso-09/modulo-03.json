@@ -1,0 +1,34 @@
+{
+  "number": 3,
+  "title": "Planejar movimento e descanso com orientação oficial",
+  "outcome": "Experimento de movimento, pausas e sono alinhado a orientações públicas, com adaptação prudente e sem prescrição individual.",
+  "lesson": "Movimento e descanso fazem parte do cuidado cotidiano, mas orientação pública não é receita individual. A OMS apresenta recomendações populacionais sobre atividade física e comportamento sedentário; o Guia de Atividade Física para a População Brasileira organiza possibilidades por ciclos de vida e contextos. Use essas fontes para entender princípios, não para comparar corpos ou cumprir um número a qualquer custo. Caminhar, dançar, deslocar-se ativamente, brincar ou fazer tarefas domésticas podem ser formas de movimento, conforme condições e preferências.\n\nPlaneje por oportunidade e recuperação. Escolha uma ação de intensidade percebida confortável, uma pausa para interromper longos períodos sentado e um horário de desaceleração antes do sono. Observe acesso, dor, deficiência, gravidez, condições crônicas, medicação, segurança do ambiente e outras circunstâncias que pedem orientação profissional. Começar de modo gradual e respeitar sinais do corpo é diferente de prescrever uma sequência para alguém.\n\nSono também merece contexto. Horários, luz, ruído, trabalho em turnos, cuidado de outras pessoas, saúde, substâncias e condições de moradia interferem no descanso. Uma noite ruim não prova um transtorno, e uma técnica de higiene do sono não resolve barreiras estruturais. Evite promessas, suplementos ou mudanças intensas baseadas em conteúdo de internet. Quando houver dor, falta de ar, desmaio, piora importante ou dúvida sobre segurança, interrompa o experimento e procure orientação adequada.\n\nTeste por três dias uma combinação pequena: dez minutos de movimento escolhido, uma pausa de recuperação e uma rotina de desaceleração. Registre contexto, segurança percebida, facilidade e efeito no dia seguinte sem dar nota clínica. A pergunta é ‘o que é sustentável e seguro neste contexto?’, não ‘por que não consigo fazer como outra pessoa?’.\n",
+  "activity": "Em 35 minutos, consulte as duas fontes oficiais, escolha um movimento acessível e uma pausa de recuperação, e desenhe um teste de três dias com horário, local, alternativa segura e critério de interrupção. Registre também um fator que pode afetar o sono. Artefato observável: plano datado de três dias com fonte, adaptação contextual e campo de revisão, sem prescrição ou meta clínica.",
+  "book_prompt": "No Book 3, registre qual orientação oficial consultou, que movimento e pausa escolheu, em qual contexto e com qual adaptação. Explique a decisão, diferencie recomendação populacional de hipótese sobre sua rotina, anote um limite de segurança e descreva o próximo passo de revisão após três dias, sem concluir diagnóstico ou prescrever para outra pessoa.",
+  "quiz": {
+    "question": "Como usar uma diretriz pública de atividade física com responsabilidade?",
+    "options": [
+      "Aplicá-la como prescrição igual para qualquer pessoa, independentemente de contexto.",
+      "Ignorá-la e escolher a rotina mais intensa disponível para acelerar resultados.",
+      "Usá-la como orientação populacional, adaptando o teste e buscando avaliação quando necessário.",
+      "Transformá-la em pontuação diária para definir se alguém está saudável ou disciplinado."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira opção respeita o caráter populacional das diretrizes e reconhece contexto, adaptação e necessidade de avaliação. As outras confundem orientação pública com prescrição, competição ou diagnóstico.",
+    "_note": "A alternativa correta está no índice 2 conforme a sequência canônica."
+  },
+  "references": [
+    {
+      "label": "Guia de Atividade Física para a População Brasileira — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view",
+      "description": "Guia oficial brasileiro sobre possibilidades e orientações de atividade física em diferentes ciclos de vida e condições."
+    },
+    {
+      "label": "WHO guidelines on physical activity and sedentary behaviour",
+      "url": "https://www.who.int/publications/i/item/9789240015128",
+      "description": "Diretriz da OMS com recomendações baseadas em evidências sobre atividade física e comportamento sedentário."
+    }
+  ],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

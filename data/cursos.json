@@ -1,0 +1,272 @@
+[
+  {
+    "course_id": "curso-01",
+    "slug": "autoconhecimento-e-realidade-pessoal",
+    "title": "Autoconhecimento e Realidade Pessoal",
+    "summary": "Um percurso prático para observar papéis, energia, padrões, recursos, limites e necessidades na vida cotidiana sem transformar impressões em diagnósticos. Ao longo de sete sessões, você reúne evidências e constrói um retrato pessoal revisável, útil para decisões pequenas e conversas mais claras.",
+    "objective": "Ao final, produzir um retrato pessoal revisável de 2 a 4 páginas, baseado em pelo menos sete registros datados, que distinga fatos de interpretações, conecte padrões a contextos, explicite recursos, limites e necessidades comunicáveis e defina um próximo experimento e um critério de revisão.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: retrato pessoal aplicado e revisável",
+      "challenge": "Use os sete Book entries para produzir um retrato pessoal integrado e aplicável à sua realidade. Conecte papéis, energia e atenção, padrões cotidianos, forças, limites, necessidades e perspectivas complementares; diferencie fatos de hipóteses, reconheça lacunas e escolha uma decisão pequena para testar em contexto real. A entrega deve preservar a possibilidade de revisão e não pode se apresentar como diagnóstico, teste psicológico ou aconselhamento clínico.",
+      "deliverable": "Entregue no portal um retrato pessoal datado de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres, integrando os sete registros: (1) papéis e contextos; (2) mapa de energia e atenção; (3) dois padrões em sequência antecedente–resposta–consequência; (4) forças e recursos com evidências; (5) limites, necessidades e pedido comunicável; (6) feedback ou perspectiva complementar; e (7) síntese final. Inclua contexto e período observado, pelo menos quatro fatos concretos, hipóteses explicitamente marcadas, lacunas, privacidade considerada, uma decisão aplicável, próximo passo, critério de revisão e o que faria você mudar de ideia. Escreva uma justificativa separada de no mínimo 80 caracteres explicando por que o próximo passo é proporcional às evidências e aos limites encontrados.",
+      "rubric": [
+        "Evidência e distinção: integra os sete registros com datas ou contextos, separa fatos de interpretações e hipóteses e explicita lacunas sem usar diagnóstico ou rótulo clínico.",
+        "Aplicabilidade e cuidado: transforma recursos, limites e necessidades em uma decisão e um próximo passo realistas, comunicáveis e proporcionais às condições observadas.",
+        "Revisabilidade: define critério e momento de revisão, reconhece perspectivas complementares e informa quais novas evidências poderiam alterar o retrato ou a decisão."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-01/modulo-01.json",
+      "cursos/curso-01/modulo-02.json",
+      "cursos/curso-01/modulo-03.json",
+      "cursos/curso-01/modulo-04.json",
+      "cursos/curso-01/modulo-05.json",
+      "cursos/curso-01/modulo-06.json",
+      "cursos/curso-01/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-02",
+    "slug": "valores-e-escolhas-coerentes",
+    "title": "Valores e Escolhas Coerentes",
+    "summary": "Este curso ajuda a transformar valores escolhidos em critérios observáveis para decisões, compromissos, limites e revisões. A proposta respeita diferentes modos de viver, distingue preferência de obrigação e evita tratar qualquer valor como universal.",
+    "objective": "Ao final, construir e testar um guia pessoal de decisão com valores priorizados, evidências de escolhas passadas, critérios para situações recorrentes, limites e acordos explícitos, além de um processo de revisão sem julgamento moral.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: guia pessoal de decisão coerente",
+      "challenge": "Use os sete registros do Book para construir um guia pessoal aplicável a uma área real da sua vida, como compromissos, trabalho, estudos, cuidado, convivência ou uso do tempo. Conecte a distinção entre valores e expectativas, as evidências de escolhas passadas, as tensões priorizadas, os critérios recorrentes, os limites e acordos e a revisão sem julgamento. Diferencie fatos de hipóteses, preserve limites de escopo e não apresente seus valores como obrigação universal. A entrega deve ser própria, realista e revisável, não uma promessa de perfeição.",
+      "deliverable": "Entregue um guia pessoal de decisão de 3 a 5 páginas ou equivalente digital, com no mínimo 150 caracteres, contendo: (1) contexto e finalidade; (2) até três valores escolhidos, cada um apoiado por evidência concreta dos registros; (3) distinção entre fato, hipótese, preferência, expectativa e obrigação; (4) duas tensões e prioridades provisórias, com custos e condições de proteção; (5) três critérios para decisões recorrentes; (6) dois limites ou acordos formulados como ações sob seu controle; (7) um roteiro de revisão sem julgamento moral; e (8) data, sinal ou condição para revisar o guia. Escreva uma justificativa de pelo menos 80 caracteres explicando por que o guia é aplicável no contexto escolhido, quais são seus limites e qual será o próximo teste realista.",
+      "rubric": [
+        "Evidência e distinção: conecta os sete registros a fatos contextualizados, separa hipóteses de conclusões e não transforma preferência pessoal em obrigação universal.",
+        "Tradução prática: converte valores em prioridades, critérios, limites e acordos observáveis, realistas e aplicáveis a decisões concretas.",
+        "Revisão responsável: explicita custos, limites, impacto, próximo teste e condição de revisão, aprendendo com escolhas sem julgamento moral totalizante."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-02/modulo-01.json",
+      "cursos/curso-02/modulo-02.json",
+      "cursos/curso-02/modulo-03.json",
+      "cursos/curso-02/modulo-04.json",
+      "cursos/curso-02/modulo-05.json",
+      "cursos/curso-02/modulo-06.json",
+      "cursos/curso-02/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-03",
+    "slug": "visao-de-vida-e-planejamento-pessoal",
+    "title": "Visão de Vida e Planejamento Pessoal",
+    "summary": "Construa uma visão de vida flexível, conecte-a a diferentes horizontes e transforme direção em experimentos de curto prazo. O curso ajuda a decidir com mais clareza sem prometer sucesso, impor uma fórmula de produtividade ou substituir sua própria agência.",
+    "objective": "Ao final, elaborar um plano pessoal revisável de 2 a 4 páginas, baseado em sete registros de Book, que descreva a situação atual, compare futuros desejáveis, explicite restrições, recursos e incertezas, proponha cenários e apostas reversíveis, defina sinais de acompanhamento e indique um próximo experimento com critério e data de revisão.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: plano pessoal revisável em uma direção escolhida",
+      "challenge": "Use os sete registros do Book para produzir um artefato pessoal aplicável a uma direção real, mas ainda explorável. Integre a fotografia da vida atual, futuros desejáveis, restrições, recursos, incertezas, cenários, apostas, objetivos e sinais. Explique o contexto da decisão, diferencie evidência de hipótese, preserve limites e agência e defina como uma revisão poderá confirmar, ajustar ou interromper o caminho. Não prometa sucesso, não apresente uma fórmula universal de produtividade e não transforme o documento em diagnóstico ou aconselhamento clínico.",
+      "deliverable": "Entregue um plano pessoal revisável de 2 a 4 páginas, ou equivalente digital, com: (1) síntese datada da situação atual em áreas escolhidas; (2) dois ou três futuros desejáveis e qualidades preservadas; (3) mapa de restrições, recursos, dependências e incertezas; (4) três cenários em horizontes diferentes; (5) duas apostas reversíveis com pergunta, duração, risco, limite de pausa e aprendizado esperado; (6) objetivos de curto prazo e sinais de processo e aprendizagem; e (7) critério e data de revisão. A entrega deve ter no mínimo 150 caracteres. Inclua uma justificativa de no mínimo 80 caracteres explicando por que o próximo experimento é adequado agora, quais evidências o apoiam e que limite protege sua agência.",
+      "rubric": [
+        "Integração e evidências: conecta os sete registros, distingue fatos, hipóteses e incertezas e explicita contexto, recursos e limites.",
+        "Reversibilidade e aplicabilidade: propõe apostas e objetivos de curto prazo realistas, com sinais observáveis, riscos, proteção e próximo passo executável.",
+        "Revisão e agência: define critério e data para continuar, ajustar ou pausar, sem prometer sucesso, impor fórmula universal ou substituir apoio profissional quando necessário."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-03/modulo-01.json",
+      "cursos/curso-03/modulo-02.json",
+      "cursos/curso-03/modulo-03.json",
+      "cursos/curso-03/modulo-04.json",
+      "cursos/curso-03/modulo-05.json",
+      "cursos/curso-03/modulo-06.json",
+      "cursos/curso-03/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-04",
+    "slug": "organizacao-pessoal-e-sistemas-de-captura",
+    "title": "Organização Pessoal e Sistemas de Captura",
+    "summary": "Desenhe um sistema pessoal leve para tirar pendências da cabeça, esclarecer compromissos, organizar ações e revisar o que importa. O curso adapta carga, contexto e energia sem impor ferramenta, método universal ou promessa de controle total.",
+    "objective": "Ao final, construir e testar um sistema pessoal de captura, esclarecimento, organização, revisão e execução, documentando compromissos reais, limites de capacidade, critérios de ajuste e uma rotina de revisão semanal curta.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: sistema pessoal leve em contexto real",
+      "challenge": "Integre os sete registros do Book em um sistema pessoal aplicável a uma semana real. Parta de um contexto concreto, reúna evidências sobre capturas e compromissos, esclareça resultados e próximas ações, organize por contexto e destino, faça uma revisão semanal curta, proteja capacidade e proponha uma auditoria com ajuste testável. Distinga fatos observados de hipóteses, reconheça limites e escolha um critério explícito para revisar o desenho. A entrega deve ser própria, não uma cópia de método ou ferramenta de outra pessoa.",
+      "deliverable": "Entregue em 1 a 2 horas um documento ou quadro editável de pelo menos 150 caracteres, com: (1) contexto e inventário de capturas; (2) exemplos antes/depois de esclarecimento; (3) mapa de contextos e distinção entre calendário, lista, espera, decisão e referência; (4) roteiro e evidência de uma revisão semanal; (5) limite de capacidade, margem e experimento de redução de fricção; (6) auditoria baseada nos sete Book entries; e (7) versão atual do sistema, ajuste proposto, hipótese, próximo passo, data e critério de revisão. Inclua uma justificativa de pelo menos 80 caracteres explicando por que o desenho cabe no contexto escolhido, separando fatos de hipóteses e indicando seus limites.",
+      "rubric": [
+        "Integração e clareza: conecta os sete registros em um sistema coerente, com capturas reconhecíveis, próximas ações, contextos e destinos distintos.",
+        "Realismo e cuidado com capacidade: adapta o desenho ao contexto, explicita limites, margem, dependências e riscos de transformar organização em cobrança.",
+        "Aprendizagem e revisão: separa fatos de hipóteses, propõe um ajuste pequeno com próximo passo e define evidência, data e critério para revisar o sistema."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-04/modulo-01.json",
+      "cursos/curso-04/modulo-02.json",
+      "cursos/curso-04/modulo-03.json",
+      "cursos/curso-04/modulo-04.json",
+      "cursos/curso-04/modulo-05.json",
+      "cursos/curso-04/modulo-06.json",
+      "cursos/curso-04/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-05",
+    "slug": "tempo-atencao-e-limites-digitais",
+    "title": "Tempo, Atenção e Limites Digitais",
+    "summary": "Observe como seu tempo, sua atenção e seus ambientes digitais se organizam, sem exigir falsa precisão ou culpa. Ao longo de sete sessões, você transformará registros cotidianos em limites testáveis, acordos de disponibilidade e práticas de privacidade e higiene digital compatíveis com suas necessidades.",
+    "objective": "Construir e testar um plano pessoal de uso do tempo e dos ambientes digitais, baseado em sete registros de evidência, com janelas de foco e pausa, notificações configuradas, acordos de disponibilidade, medidas básicas de privacidade e indicadores de bem-estar que permitam revisão flexível.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: mapa pessoal de atenção, limites e privacidade",
+      "challenge": "Integre os sete registros do Book em um plano pessoal aplicável a uma semana real. Conecte a amostra de tempo, os ciclos de interrupção, as janelas de foco e pausa, a política de notificações, o acordo de disponibilidade, o checklist de higiene digital e o painel de revisão. Explique o contexto em que o plano vale, diferencie fato observado de hipótese, reconheça limites e riscos, e defina um critério de revisão. Não apresente um método universal, diagnóstico ou promessa de desempenho; entregue uma proposta flexível, reversível e compatível com suas necessidades.",
+      "deliverable": "Entregue um artefato pessoal de 3 a 5 páginas, quadro digital equivalente ou documento acessível, com no mínimo 150 caracteres, contendo: síntese dos sete Book entries; mapa de tempo e atenção com amostra e lacunas; duas janelas de foco e pausa; política de notificações; acordo de disponibilidade; checklist de privacidade e higiene digital sem credenciais; painel com até quatro indicadores; distinção explícita entre fatos e hipóteses; limites, fatores externos, risco remanescente e critério de revisão. Inclua uma justificativa de no mínimo 80 caracteres explicando por que o plano é compatível com suas necessidades, qual próximo passo será testado e em que data será revisto.",
+      "rubric": [
+        "Evidência e discernimento: integra os sete registros, separa observação, estimativa e hipótese, explicita lacunas, fontes, limites e riscos sem alegações clínicas.",
+        "Aplicabilidade inclusiva: propõe janelas, notificações, acordo e higiene digital ajustados ao contexto, com alternativas, acessibilidade, reversibilidade e respeito às necessidades envolvidas.",
+        "Revisão responsável: define indicadores situados de funcionamento e bem-estar, próximo passo, data de revisão e critérios claros para manter, ajustar ou interromper o plano."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-05/modulo-01.json",
+      "cursos/curso-05/modulo-02.json",
+      "cursos/curso-05/modulo-03.json",
+      "cursos/curso-05/modulo-04.json",
+      "cursos/curso-05/modulo-05.json",
+      "cursos/curso-05/modulo-06.json",
+      "cursos/curso-05/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-06",
+    "slug": "habitos-e-rotina-sustentavel",
+    "title": "Hábitos e Rotina Sustentável",
+    "summary": "Aprenda a desenhar hábitos pequenos e rotinas flexíveis a partir do que já acontece no seu dia, usando sinais, ambiente, apoio e recuperação. O curso ajuda a testar mudanças realistas sem transformar consistência em prova de força de vontade ou perfeição.",
+    "objective": "Ao final, construir e testar um plano pessoal de rotina sustentável com sinais claros, ações pequenas, redução de fricção, alternativas para dias difíceis, evidências de acompanhamento e critérios explícitos para revisão, distinguindo fatos observados de hipóteses e limites.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: desenho pessoal de rotina sustentável",
+      "challenge": "Use os sete registros do Book para transformar uma rotina real, escolhida por você, em um plano integrado de teste e revisão. Conecte observação, sinal, ação pequena, ambiente, fricção, apoio, consistência flexível, recuperação, acompanhamento e margens. Apresente contexto, decisões e evidências; diferencie fatos de hipóteses, reconheça limites e defina como saberá se deve continuar, adaptar ou pausar. Não faça diagnóstico, não prometa resultado de saúde e não trate seu desenho como regra para outras pessoas.",
+      "deliverable": "Entregue um documento pessoal aplicável de 2 a 4 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres: contexto e objetivo da rotina; síntese dos sete Book entries; mapa de sinais e ações; redesenho de ambiente e fricção; regra mínimo-padrão-expansão; plano para um dia difícil; tabela de cinco oportunidades ou plano de acompanhamento; margens, apoio, privacidade e data de revisão. Inclua uma justificativa final de no mínimo 80 caracteres explicando por que a proposta cabe na sua realidade e qual evidência poderá levar a uma mudança. Identifique fatos, hipóteses, limites e critério de pausa ou redesenho.",
+      "rubric": [
+        "Integração e aplicabilidade: conecta os sete registros em um plano coerente, específico para um contexto real, com sinais, ações pequenas, ambiente, apoio, alternativas e margens observáveis.",
+        "Evidências e limites: distingue fatos de hipóteses, documenta contexto e acompanhamento, reconhece incertezas, privacidade, impacto e limites sem fazer diagnóstico ou promessas indevidas.",
+        "Revisão sustentável: define critério de continuidade, adaptação e pausa, próximo passo datado e revisão baseada em evidências, sem depender de perfeição ou de uma força de vontade universal."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-06/modulo-01.json",
+      "cursos/curso-06/modulo-02.json",
+      "cursos/curso-06/modulo-03.json",
+      "cursos/curso-06/modulo-04.json",
+      "cursos/curso-06/modulo-05.json",
+      "cursos/curso-06/modulo-06.json",
+      "cursos/curso-06/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-07",
+    "slug": "comunicacao-vinculos-e-acordos",
+    "title": "Comunicação, Vínculos e Acordos Cotidianos",
+    "summary": "Um percurso prático para conversar com mais clareza, escutar sem presumir, negociar limites e reparar desencontros em relações cotidianas. O curso também ajuda a reconhecer sinais de insegurança, consentimento e necessidade de apoio externo, sem substituir orientação profissional.",
+    "objective": "Ao final, elaborar e testar um plano pessoal de conversa e acordos revisáveis para uma relação cotidiana escolhida, registrando evidências, hipóteses, limites, pausas, pedidos, reparações, critérios de segurança e próximos passos de apoio quando necessário.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: mapa pessoal de conversa e acordos revisáveis",
+      "challenge": "Integre os sete registros do Book em um artefato pessoal aplicável a uma relação cotidiana escolhida, sem expor dados identificáveis nem tentar resolver por conta própria uma situação insegura. Conecte contexto e escuta, pedido, limite e consentimento, pausa, reparação, mapa de apoio e acordo revisável. Diferencie fatos observados, hipóteses e lacunas; explicite limites do curso e defina quando buscar orientação profissional ou canal oficial. O artefato deve orientar um teste pequeno e revisável, não prometer mudar a outra pessoa.",
+      "deliverable": "Entregue uma carta de decisão ou plano integrado de 3 a 5 páginas, com no mínimo 150 caracteres, contendo: contexto e objetivo da relação; evidências dos sete Book entries; distinção visível entre fato, hipótese e pergunta; roteiro de abertura, pedido, limite, consentimento e pausa; proposta de reparação; mapa de segurança e apoio externo quando aplicável; acordo com responsabilidades, exceções e privacidade; teste de 7 a 14 dias; critério de revisão e próximo passo. Na justificativa escrita no portal, com no mínimo 80 caracteres, explique por que escolheu esse teste, quais limites reconhece e que evidência faria mudar sua decisão.",
+      "rubric": [
+        "Integração e evidências: conecta os sete registros, distingue fatos de hipóteses e lacunas e usa exemplos concretos sem expor dados desnecessários.",
+        "Cuidado relacional e segurança: formula pedidos, limites, consentimento, pausas e reparação com respeito à autonomia, reconhecendo quando apoio externo é necessário.",
+        "Aplicabilidade e revisão: apresenta acordo executável, responsabilidades, exceções, critério observável, prazo de teste, limites do plano e decisão de revisão."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-07/modulo-01.json",
+      "cursos/curso-07/modulo-02.json",
+      "cursos/curso-07/modulo-03.json",
+      "cursos/curso-07/modulo-04.json",
+      "cursos/curso-07/modulo-05.json",
+      "cursos/curso-07/modulo-06.json",
+      "cursos/curso-07/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-08",
+    "slug": "aprendizagem-e-desenvolvimento-continuo",
+    "title": "Aprendizagem e Desenvolvimento Contínuo",
+    "summary": "Construa uma prática pessoal de aprendizagem orientada por uma competência relevante, prática deliberada, feedback e evidências de progresso. Ao longo de sete sessões, você transformará intenção em um ciclo adaptável, com fontes organizadas, uso responsável de recursos digitais e um próximo passo verificável.",
+    "objective": "Ao final, elaborar e testar um plano pessoal de desenvolvimento de uma competência, com objetivo observável, linha de base contextualizada, blocos de prática, critérios, feedback, fontes e notas organizadas, adaptação a tempo e recursos, evidências de progresso e critério explícito para iniciar o próximo ciclo.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: ciclo pessoal de desenvolvimento com evidências",
+      "challenge": "Use os sete registros do Book para construir um ciclo pessoal aplicável a uma competência que importa em sua vida. Integre escolha e contexto, linha de base, blocos de prática, feedback, fontes e notas, adaptações e síntese de progresso. A entrega deve distinguir fato, hipótese e decisão, explicitar limites e mostrar como o próximo ciclo será revisado; não é um diagnóstico, aconselhamento clínico, método universal de produtividade, pitch ou plano de negócio. Reserve cerca de 1–2 horas para consolidar as evidências e escrever uma justificativa curta.",
+      "deliverable": "Entregue no portal um plano-relato editável de 3 a 5 páginas, ou equivalente digital, contendo: competência e situação; linha de base com amostra e contexto; roteiro de três a cinco blocos com critérios; pelo menos duas tentativas e um feedback ou método de auto-observação; mapa de fontes e notas com URLs quando aplicável; versões mínima, padrão e ampliada do plano; comparação de evidências; limites e distinção entre fato e hipótese; e próximo ciclo com critério e data de revisão. A entrega deve ter no mínimo 150 caracteres técnicos. Escreva também uma justificativa de no mínimo 80 caracteres explicando uma decisão e o próximo passo. Remova dados pessoais desnecessários e, quando uma questão envolver saúde, segurança, privacidade ou direitos, indique a fonte ou canal oficial apropriado sem prescrever.",
+      "rubric": [
+        "Objetivo e prática: define uma competência situada, conecta blocos a critérios observáveis e mostra tentativas, feedback e ajustes coerentes.",
+        "Evidências e limites: integra registros do Book, fontes e contexto, separa fatos de hipóteses e explicita limitações, apoios e condições.",
+        "Continuidade aplicável: adapta o plano a recursos reais e apresenta próximo ciclo, evidência esperada, responsável pela decisão e data de revisão."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-08/modulo-01.json",
+      "cursos/curso-08/modulo-02.json",
+      "cursos/curso-08/modulo-03.json",
+      "cursos/curso-08/modulo-04.json",
+      "cursos/curso-08/modulo-05.json",
+      "cursos/curso-08/modulo-06.json",
+      "cursos/curso-08/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-09",
+    "slug": "bem-estar-integral-e-cuidado-responsavel",
+    "title": "Bem-estar Integral e Cuidado Responsável",
+    "summary": "Um percurso prático para organizar dimensões cotidianas de autocuidado, apoio e descanso sem transformar auto-observação em diagnóstico. O curso conecta rotina, movimento, sono, rede de cuidado e critérios responsáveis para buscar atendimento.",
+    "objective": "Ao final, elaborar um plano pessoal de cuidado aplicável por duas semanas, baseado em um mapa de sobrecargas e apoios, rotina de movimento e descanso orientada por fontes oficiais, rede de apoio, sinais de atenção, limites de interpretação e critérios explícitos de revisão.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: plano pessoal de cuidado responsável",
+      "challenge": "Integre os sete registros do Book em um plano pessoal aplicável por duas semanas. Use contexto e evidências para escolher prioridades de cuidado, conecte mapa cotidiano, movimento, descanso, rede de apoio, critérios de atendimento e acompanhamento de sinais. Distinga fato, hipótese, preferência e lacuna; explicite limites de autoajuda, privacidade e segurança; e defina quando revisar ou buscar canal oficial. A entrega deve ser própria, realista e não diagnóstica.",
+      "deliverable": "Entregue um plano pessoal editável de 3 a 5 páginas ou equivalente em quadro digital, com no mínimo 150 caracteres. Inclua: síntese dos sete Book entries; contexto e sobrecargas/apoios; três ações para duas semanas com versões mínimas; movimento, descanso e fonte oficial; conversa e rede de cuidado; registro protegido de sinais; critérios de revisão e escalonamento; distinção entre fatos e hipóteses; limites, barreiras, privacidade e próximo passo. Acrescente justificativa de no mínimo 80 caracteres explicando por que o plano é aplicável e como será revisado.",
+      "rubric": [
+        "Integração e evidências: conecta os sete registros, distingue fato, hipótese, preferência e lacuna e cita fontes oficiais quando faz afirmações sensíveis.",
+        "Aplicabilidade e cuidado: apresenta ações proporcionais, versões mínimas, rede de apoio, proteção de dados e limites explícitos para não diagnosticar ou prescrever.",
+        "Revisão e segurança: define prazo e critérios observáveis de revisão, reconhece barreiras e indica canal profissional ou oficial quando o autocuidado não basta."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-09/modulo-01.json",
+      "cursos/curso-09/modulo-02.json",
+      "cursos/curso-09/modulo-03.json",
+      "cursos/curso-09/modulo-04.json",
+      "cursos/curso-09/modulo-05.json",
+      "cursos/curso-09/modulo-06.json",
+      "cursos/curso-09/modulo-07.json"
+    ]
+  },
+  {
+    "course_id": "curso-10",
+    "slug": "transicoes-e-plano-de-continuidade-pessoal",
+    "title": "Transições e Plano de Continuidade Pessoal",
+    "summary": "Um percurso prático para compreender uma mudança de rotina, proteger o que sustenta a vida cotidiana e testar escolhas realistas durante períodos de transição. Ao final, você terá um plano pessoal de continuidade, com apoios, limites, sinais de ajuste e data de revisão.",
+    "objective": "Ao concluir o curso, construir e testar um plano pessoal de continuidade para uma transição concreta, registrando contexto, fatos e hipóteses, distinguindo controle e influência, preservando âncoras e relações, definindo compromissos temporários, executando um experimento de 30 dias e estabelecendo sinais, apoios e critérios verificáveis de revisão.",
+    "estimated_workload_hours": 9,
+    "final_assessment": {
+      "title": "Mini-prova: plano pessoal de continuidade para uma transição real",
+      "challenge": "Use os sete registros do Book para construir um plano integrado para uma transição pessoal concreta, atual ou prevista, com horizonte de pelo menos 30 dias. Conecte o mapa da transição, a distinção entre controle e influência, as âncoras e relações, os compromissos temporários, o experimento, os sinais de ajuste e o apoio. Diferencie fatos, hipóteses e escolhas; declare limites do plano e defina como uma revisão poderá mudar a decisão. O artefato deve ser aplicável à vida cotidiana, não um diagnóstico, uma promessa de desempenho ou uma solução universal.",
+      "deliverable": "Entregue um plano pessoal de continuidade de 3 a 5 páginas, ou equivalente em quadro digital, com no mínimo 150 caracteres, contendo: contexto e período da transição; o que muda e o que permanece; fatos, hipóteses e lacunas; fatores sob controle, influência e fora de controle; duas âncoras e uma relação com pedido de apoio; compromissos classificados e dois limites temporários; experimento de 30 dias com ação mínima, sinais e revisões; painel de ajuste e rede de apoio; decisão atual, próximo passo e critério de revisão. Acrescente uma justificativa de no mínimo 80 caracteres explicando por que o plano é realista agora, o que ele não cobre e qual evidência poderia levar você a ajustá-lo.",
+      "rubric": [
+        "Integração e evidências: conecta os sete registros, distingue fatos, hipóteses e escolhas e usa exemplos, datas ou observações concretas sem apresentar suposições como certezas.",
+        "Aplicabilidade e cuidado: propõe âncoras, limites, experimento, apoios e respostas a sinais que cabem no contexto descrito, respeitando relações, privacidade, incertezas e limites do aconselhamento pessoal.",
+        "Revisão e aprendizagem: define próximo passo, indicadores ou sinais observáveis, critérios e datas de revisão, mostrando como manter, ajustar ou encerrar o plano diante de evidência nova."
+      ]
+    },
+    "module_files": [
+      "cursos/curso-10/modulo-01.json",
+      "cursos/curso-10/modulo-02.json",
+      "cursos/curso-10/modulo-03.json",
+      "cursos/curso-10/modulo-04.json",
+      "cursos/curso-10/modulo-05.json",
+      "cursos/curso-10/modulo-06.json",
+      "cursos/curso-10/modulo-07.json"
+    ]
+  }
+]

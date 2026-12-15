@@ -1,0 +1,33 @@
+{
+  "number": 7,
+  "title": "Desenhar plano pessoal e revisar com responsabilidade",
+  "outcome": "Plano pessoal de cuidado de duas semanas, integrado aos registros anteriores, com critérios de revisão, limites e encaminhamentos.",
+  "lesson": "Um plano pessoal de cuidado é uma hipótese prática sobre como proteger energia, apoio e segurança em determinado contexto. Ele deve conectar o que você observou, o que decidiu testar, quem pode ajudar e quando buscar atendimento. Não é contrato de desempenho nem promessa de bem-estar constante. Comece com uma intenção verificável: proteger uma transição do dia, reservar um contato, experimentar movimento possível ou preparar uma consulta. Escolha poucas ações para que o plano sobreviva a semanas imperfeitas.\n\nIntegre os registros anteriores em uma sequência: fontes de sobrecarga e apoio, mapa semanal, movimento e descanso, critérios de atendimento, conversa de apoio e acompanhamento de sinais. Para cada ação, escreva contexto, responsável, frequência flexível, recurso necessário, barreira provável e alternativa mínima. Diferencie fatos observados, hipóteses e preferências. Inclua canais oficiais e contatos de confiança sem divulgar dados além do necessário.\n\nRevisar não é se punir. Após duas semanas, pergunte o que foi possível, o que mudou, o que não pode ser atribuído ao plano e qual condição externa interferiu. Um resultado diferente do esperado não prova fracasso: pode indicar hipótese fraca, pouco tempo, barreira estrutural ou necessidade de atendimento. Se aparecer risco, piora intensa ou prejuízo importante, antecipe a busca de cuidado; a revisão do plano nunca deve atrasar uma urgência.\n\nFaça um ensaio de dez minutos: imagine um dia bom, um dia difícil e um imprevisto. Verifique se o plano oferece uma ação mínima, uma pessoa ou serviço e um critério claro de escalonamento em cada cenário. Um plano responsável é flexível, protegido e revisável, sem transformar autocuidado em obrigação solitária.",
+  "activity": "Em 35 minutos, consolide os seis registros anteriores em um plano de duas semanas com três ações prioritárias, versões mínimas, rede de apoio, canais oficiais, barreiras e data de revisão. Faça o ensaio dos três cenários e retire qualquer meta que implique diagnóstico ou prescrição. Artefato observável: plano de duas semanas com matriz fato/hipótese, critérios de revisão e encaminhamento.",
+  "book_prompt": "No Book 7, conecte os registros anteriores em um plano de cuidado de duas semanas: contexto, três decisões, evidências, hipóteses, limites, apoio, canal oficial, barreiras e alternativa mínima. Explique o que será revisado e quando, qual sinal anteciparia busca de atendimento e qual próximo passo você realizará após escrever o plano.",
+  "quiz": {
+    "question": "O que caracteriza um plano pessoal de cuidado responsável?",
+    "options": [
+      "Metas rígidas e abrangentes, para que qualquer desvio seja tratado como falta de compromisso.",
+      "Uma explicação única para todos os sinais, acompanhada de uma solução escolhida antes da revisão.",
+      "Poucas ações aplicáveis, apoio identificado, limites claros e revisão baseada no contexto.",
+      "Monitoramento contínuo e privado, sem canais de atendimento para evitar dependência externa."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira alternativa combina poucas ações, apoio, limites e revisão contextual, sem transformar o plano em diagnóstico ou obrigação. As demais usam rigidez, explicação única ou isolamento."
+  },
+  "references": [
+    {
+      "label": "Guia de Atividade Física para a População Brasileira — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2021/guia-de-atividade-fisica-para-a-populacao-brasileira.pdf/view",
+      "description": "Fonte pública para orientar decisões de movimento sem substituir avaliação individual."
+    },
+    {
+      "label": "Centros de Atenção Psicossocial (CAPS) — Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/composicao/saes/desmad/raps/caps",
+      "description": "Fonte oficial para critérios de acesso e articulação de cuidado em saúde mental no SUS."
+    }
+  ],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

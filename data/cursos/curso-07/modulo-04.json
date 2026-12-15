@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Divergência com pausa, emoção e responsabilidade",
+  "outcome": "Um protocolo de pausa e retomada que reconhece emoções sem usá-las para justificar ataque, silêncio punitivo ou decisão precipitada.",
+  "lesson": "Divergir não significa necessariamente que uma relação está falhando. Pessoas podem ter fatos diferentes, prioridades incompatíveis ou necessidades legítimas que não cabem na mesma solução. Emoções oferecem informação sobre a experiência, mas não são prova automática sobre a intenção do outro. Dizer “estou com medo” é diferente de concluir “você quer me prejudicar”; a primeira frase comunica estado interno, a segunda exige evidência. Essa distinção permite validar o impacto sem declarar uma causa ainda não verificada.\n\nQuando a ativação sobe, uma pausa combinada pode proteger a conversa. Ela deve conter três elementos: sinal claro de interrupção, duração aproximada ou momento de retorno e ação de cuidado que não seja punição. “Preciso de 20 minutos; volto às 19h30 para decidir o próximo passo” é diferente de desaparecer por dias para provocar ansiedade. Se não for seguro retomar, a prioridade é buscar distância e apoio, não cumprir um protocolo de comunicação.\n\nO risco é transformar pausa em fuga permanente, exigir que a outra pessoa se acalme no seu ritmo ou usar emoção para obter concessão. Também há diferença entre responsabilidade e culpa: você pode reconhecer que sua fala feriu alguém sem aceitar uma narrativa que não corresponde aos fatos. Teste o protocolo numa divergência pequena. Depois da pausa, cada pessoa nomeia o que observou, o que sentiu, o que precisa e uma proposta; se a conversa voltar a escalar, encerre e revise o formato, não apenas o conteúdo.\n\nSe a pausa fizer parte do acordo, combine também como lidar com o retorno perdido e como registrar uma nova tentativa sem transformar o atraso em punição.",
+  "activity": "Em 25–35 minutos, crie um cartão de pausa com sinal, duração, hora de retorno, cuidado durante o intervalo e condição para não retomar sozinho. Aplique o ensaio a um conflito de baixa intensidade, escrevendo duas versões: uma que valida emoção sem atribuir intenção e outra que assume sua parte sem aceitar culpa total. Artefato observável: protocolo de pausa datado e uma nota de revisão após o ensaio.",
+  "book_prompt": "No registro 4, reconstrua uma divergência recente separando fatos, interpretações, emoções, necessidades e impactos. Descreva onde a conversa escalou, escolha um sinal e uma duração de pausa, defina o retorno e registre uma frase de responsabilidade proporcional. Inclua o limite que impede uma retomada insegura, a evidência que sustenta sua hipótese sobre o desencontro e o próximo passo para testar um formato menos reativo.",
+  "quiz": {
+    "question": "Qual pausa tende a preservar responsabilidade e possibilidade de retomada?",
+    "options": [
+      "Sumir até que a outra pessoa perceba o próprio erro.",
+      "Sinalizar a pausa, indicar retorno e retomar apenas com condições adequadas.",
+      "Continuar falando até alguém ceder, evitando deixar o assunto incompleto.",
+      "Encerrar a relação no calor da emoção para impedir nova divergência."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda alternativa torna a pausa previsível e responsável, sem prometer uma retomada insegura. As demais usam silêncio punitivo, insistência ou decisão irreversível antes de a ativação baixar."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}

@@ -1,0 +1,22 @@
+{
+  "number": 3,
+  "title": "Contexto, energia e compromissos reais",
+  "outcome": "Organização de próximas ações por contexto, energia, tempo disponível e dependências, com limites de uso explícitos.",
+  "lesson": "Organizar por contexto significa agrupar ações pela condição necessária para executá-las: estar em casa, diante do computador, com alguém específico, em deslocamento ou com acesso a um recurso. Esse agrupamento reduz a troca de contexto, mas não decide sozinho o que é importante. Duas ações no computador podem exigir energias muito diferentes; por isso, vale acrescentar uma indicação simples de energia ou duração quando essa informação mudar a escolha. “Ligar para o fornecedor” e “escrever uma análise complexa” não competem da mesma forma em uma tarde de baixa concentração.\n\nUm compromisso também tem dependências e janelas. Uma compra pode depender de sair de casa; uma conversa pode depender de encontrar privacidade; uma inscrição pode ter prazo. Registre essas restrições junto à ação, mas evite transformar todo item em uma tabela de atributos. Em uma semana cheia, a lista “casa” pode conter três ações curtas e uma ação longa, permitindo escolher conforme tempo e disposição disponíveis, sem fingir que todas têm o mesmo custo.\n\nContexto não deve virar justificativa para adiar indefinidamente ações desconfortáveis. Ele é um filtro de escolha, não uma desculpa nem um ranking de valor. Teste durante uma semana: use no máximo quatro ou cinco contextos e, ao iniciar uma sessão, escolha uma ação compatível com o tempo e a energia reais. Registre onde a organização ajudou e onde criou um agrupamento inútil. Se você passa mais tempo etiquetando do que escolhendo, reduza os campos.\n\nUse os agrupamentos como lentes temporárias, não como identidades fixas da sua rotina. Um contexto pode desaparecer, combinar-se com outro ou deixar de ser útil quando houver mudança de trabalho, casa ou responsabilidades.",
+  "activity": "Em 30 minutos, pegue 15 próximas ações e agrupe-as em até cinco contextos úteis para sua rotina. Adicione, somente quando fizer diferença, duração aproximada, energia necessária e dependência. Simule três cenários: dez minutos, uma hora e baixa energia. Artefato observável: quadro contextual com três escolhas justificadas para cenários diferentes e uma regra de simplificação.",
+  "book_prompt": "No registro 3 do Book, descreva os contextos que você escolheu, por que eles existem e quais ações entraram em cada um. Registre uma decisão em que duração ou energia mudou sua escolha, uma hipótese sobre um contexto que talvez seja inútil e o próximo passo para testar o agrupamento em uma situação real da próxima semana.",
+  "quiz": {
+    "question": "Qual é uma função adequada de organizar ações por contexto?",
+    "options": [
+      "Permitir escolher uma ação compatível com o local, tempo e recursos disponíveis.",
+      "Determinar automaticamente quais compromissos têm maior valor pessoal.",
+      "Garantir que todas as ações de um mesmo contexto sejam feitas juntas.",
+      "Substituir a revisão periódica por agrupamentos permanentes."
+    ],
+    "answer_index": 1,
+    "explanation": "A primeira alternativa descreve o uso contextual como apoio à escolha situada. Ele não cria uma hierarquia de valor, não obriga a concluir um grupo inteiro e não elimina a necessidade de revisão."
+  },
+  "references": [],
+  "course_id": "curso-04",
+  "course_title": "Organização Pessoal e Sistemas de Captura"
+}

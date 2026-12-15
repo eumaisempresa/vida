@@ -1,0 +1,28 @@
+{
+  "number": 7,
+  "title": "Avaliar mudanças com flexibilidade",
+  "outcome": "Painel de revisão com indicadores de bem-estar, funcionamento e exposição, além de critérios para manter, ajustar ou interromper cada limite.",
+  "lesson": "Uma mudança de rotina precisa ser avaliada pelo que tornou possível, pelo que custou e pelo que ficou diferente, não apenas por quantidade de tarefas concluídas. Indicadores de funcionamento podem incluir número aproximado de retomadas, cumprimento de janelas, atrasos relevantes ou clareza dos acordos. Indicadores de bem-estar podem ser uma nota curta de energia, tensão, sensação de controle, descanso ou presença, sempre entendidos como relato situado, não como diagnóstico. Indicadores de privacidade podem registrar permissões revistas ou contas protegidas.\n\nEscolha poucos indicadores e defina uma linha de base simples. Por exemplo: durante uma semana, houve quatro janelas planejadas, três realizadas; a sensação de controle foi “baixa” em dois dias e “melhor” após o acordo de notificações. Isso não prova que uma configuração causou um resultado, pois clima, demandas e saúde variam. Registre hipóteses e fatores externos. Um limite pode funcionar em dias comuns e precisar de exceção em uma semana de cuidado ou viagem. Flexibilidade é critério de qualidade, não desistência.\n\nFaça uma revisão de 20 minutos no fim do ciclo escolhido. Pergunte: o que preservou atenção? O que aumentou barreira ou exposição? Quem foi afetado? O que manter por mais uma semana, ajustar agora ou interromper? Se mudanças de sono, humor, ansiedade, dor ou funcionamento persistirem e preocuparem você, procure profissional ou serviço de saúde; os indicadores deste curso não diagnosticam condições. O plano final deve conter uma data de retorno e uma regra para reduzir exigência quando a capacidade disponível mudar. A revisão deve considerar também o que foi preservado, não somente o que aumentou.",
+  "activity": "Em 30 minutos, reúna os seis registros anteriores e crie um painel de revisão para sete dias. Escolha até quatro indicadores, registre uma linha de base aproximada, o resultado, fatores externos e decisão para cada prática. Inclua uma regra de flexibilidade e uma data de revisão; peça a uma pessoa de confiança que leia o acordo, se fizer sentido. Artefato observável: painel de uma página com manter, ajustar e interromper claramente separados.",
+  "book_prompt": "No registro 7 do Book, revise os seis registros anteriores em um painel: contexto e período, até quatro indicadores de funcionamento, bem-estar e exposição, linha de base, evidência observada, hipótese sobre a mudança, fatores externos e decisão de manter, ajustar ou interromper. Defina o próximo passo, uma regra de flexibilidade e a data de revisão sem transformar os indicadores em diagnóstico.",
+  "references": [
+    {
+      "label": "Ministério da Saúde — Saúde mental no SUS",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental",
+      "description": "Página oficial com informações públicas e caminhos de cuidado em saúde mental; os indicadores do curso não substituem avaliação profissional."
+    }
+  ],
+  "quiz": {
+    "question": "Como avaliar uma mudança digital sem transformá-la em diagnóstico ou regra universal?",
+    "options": [
+      "Usar apenas quantidade de tarefas, pois bem-estar é subjetivo demais para ser considerado.",
+      "Comparar seu resultado com o de outras pessoas e adotar a prática vencedora.",
+      "Combinar poucos indicadores situados, fatores externos, hipótese e data de revisão flexível.",
+      "Manter a regra até funcionar perfeitamente, sem alterar o plano diante de semanas diferentes."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira opção combina evidência situada, bem-estar, contexto e revisão, sem transformar o resultado em diagnóstico ou padrão universal. As demais excluem informações relevantes, dependem de comparação ou tratam a regra como absoluta."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

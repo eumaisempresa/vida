@@ -1,0 +1,21 @@
+{
+  "number": 4,
+  "title": "Configurar notificações que respeitem o contexto",
+  "outcome": "Política pessoal de notificações com categorias, horários, exceções e revisão, sem depender de desligamento total.",
+  "lesson": "Notificação é uma decisão de entrada de informação: faz um canal disputar o ambiente de atenção naquele momento. O problema não é a existência de mensagens, e sim a falta de escolha sobre quando, como e por que elas chegam. Separe canais por função: urgência real, coordenação importante, informação útil e conteúdo que pode esperar. Em seguida, escolha o modo mais adequado: som, vibração, banner, resumo agendado, silenciamento ou consulta manual. Não existe configuração correta para todos. Quem cuida de outra pessoa pode precisar de exceções; quem trabalha em plantão pode ter regras diferentes do período de descanso.\n\nUma configuração robusta contém também um caminho de retorno. Se mensagens não urgentes ficam silenciosas, defina duas janelas de consulta ou informe um canal alternativo para assuntos realmente importantes. Evite prometer disponibilidade contínua. Verifique ainda prévias na tela bloqueada, permissões de aplicativos e sincronização entre dispositivos, porque o conteúdo pode aparecer em um ambiente compartilhado. O objetivo é reduzir surpresa e exposição, não tornar você inacessível.\n\nFaça um teste de 48 horas com uma única categoria. Antes, anote o que você espera preservar e qual risco pretende evitar. Depois, compare interrupções percebidas, atrasos relevantes e sensação de controle, sem transformar os números em medida absoluta de bem-estar. Se a regra gerar ansiedade ou perda de informação importante, ajuste a exceção, o horário ou o canal. Uma política deve ser reversível e explícita. Não culpe quem envia: o limite é uma combinação entre configuração, acordo e contexto; ele pode ser renegociado quando as condições mudarem.",
+  "activity": "Em 25–35 minutos, inventarie os canais que notificam seu dispositivo principal. Classifique cada um por urgência e necessidade de resposta, configure um modo para três categorias e defina duas janelas de consulta, exceções e canal alternativo. Verifique prévias na tela bloqueada em um ambiente seguro. Artefato observável: uma política de notificações de uma página, com data de início e condição de revisão.",
+  "book_prompt": "No registro 4 do Book, catalogue seus canais de notificação e classifique-os por urgência, resposta necessária e exposição de conteúdo. Registre a configuração escolhida, duas janelas de consulta, exceções e canal alternativo; explique qual risco ou interrupção pretende reduzir e qual evidência fará você manter, ajustar ou desfazer a regra.",
+  "quiz": {
+    "question": "Qual desenho de notificações preserva limites sem ignorar necessidades legítimas?",
+    "options": [
+      "Desligar tudo e deixar que cada pessoa descubra sozinha como alcançar você.",
+      "Manter todos os alertas, pois disponibilidade constante evita qualquer atraso.",
+      "Usar a mesma configuração em todos os contextos para não criar exceções.",
+      "Separar urgências, programar consultas e manter exceções e canal alternativo claros."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta opção combina filtragem, consultas e caminhos de exceção, preservando disponibilidade necessária sem impor alerta contínuo. As demais são absolutas ou deixam o acordo implícito."
+  },
+  "course_id": "curso-05",
+  "course_title": "Tempo, Atenção e Limites Digitais"
+}

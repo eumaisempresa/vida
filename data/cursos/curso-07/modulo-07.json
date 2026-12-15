@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "title": "Acordos vivos: combinar, registrar e revisar",
+  "outcome": "Um acordo cotidiano com responsabilidades, exceções, consentimento, evidências de funcionamento e data de revisão.",
+  "lesson": "Acordo bom não é promessa vaga nem contrato para impedir mudanças; é uma combinação compreensível, possível e revisável. Ele responde: quem fará o quê, em qual situação, por qual canal, até quando, como avisar exceções e quando revisar. Em uma amizade, “vamos nos falar mais” pode virar “uma chamada de 30 minutos às quartas; se alguém não puder, avisa até o meio-dia e propõe outra data”. A especificidade reduz adivinhação, mas não elimina a necessidade de perguntar como cada pessoa está.\n\nRegistre acordos importantes com consentimento e preserve privacidade. Um quadro simples pode conter compromisso, responsável, condição de exceção, limite, evidência de funcionamento e data de revisão. A revisão não deve ser usada para reabrir toda decisão a cada desconforto; deve responder a mudanças de rotina, efeitos inesperados ou evidências de que a combinação é injusta ou inviável. Se uma pessoa tem mais poder, dinheiro ou dependência, o “acordo” pode não ser livre; nesse caso, inclua possibilidade de apoio e não trate assinatura ou silêncio como prova de consentimento.\n\nO risco é transformar registro em vigilância, criar metas impossíveis ou usar a palavra “acordo” para normalizar controle. Também é necessário distinguir fato de hipótese: “três avisos chegaram depois do prazo em quatro semanas” é evidência; “a pessoa não se importa” é interpretação. Teste um acordo de baixa consequência por sete dias. Ao revisar, pergunte o que funcionou, qual custo apareceu, que exceção faltou, se todos puderam recusar e qual mudança será experimentada no próximo ciclo.\n\nUm acordo escrito pode ser curto, acessível e adaptado à rotina; sua qualidade está na compreensão compartilhada, não na formalidade do documento.",
+  "activity": "Em 25–35 minutos, escolha uma rotina compartilhada e elabore um acordo de uma página: objetivo, responsabilidades, canal, prazo, exceções, limites, evidência e data de revisão. Leia com a outra pessoa, peça correções e confirme que a recusa ou contraproposta é possível. Artefato observável: acordo revisável datado e uma tabela de revisão para sete dias.",
+  "book_prompt": "No registro 7, consolide os aprendizados anteriores em um acordo aplicável: descreva contexto e objetivo, responsabilidades de cada pessoa, pedido ou limite relacionado, canal e prazo, exceções, critério de segurança, evidências que serão observadas e data de revisão. Separe fato de hipótese, registre o que ainda não foi testado e indique o próximo passo do ciclo. Inclua como qualquer pessoa poderá recusar, renegociar ou buscar apoio sem retaliação.",
+  "quiz": {
+    "question": "O que torna um acordo cotidiano realmente revisável?",
+    "options": [
+      "Definir ações, responsáveis, exceções, evidências e data de revisão.",
+      "Registrar uma promessa ampla e evitar mudanças para preservar estabilidade.",
+      "Concentrar a decisão em quem tem mais disponibilidade para executar.",
+      "Medir apenas se a outra pessoa cumpriu, sem avaliar custos ou segurança."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa cria condições para observar e renegociar o acordo com contexto. As demais tornam a combinação rígida, desigual ou cega a custos, autonomia e segurança."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}

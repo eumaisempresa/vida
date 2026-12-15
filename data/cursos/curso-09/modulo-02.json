@@ -1,0 +1,22 @@
+{
+  "number": 2,
+  "title": "Montar um mapa cotidiano de cuidado",
+  "outcome": "Mapa semanal realista com necessidades, apoios, pausas, limites e alternativas para dias de menor margem.",
+  "lesson": "Organizar cuidado começa por transformar intenções vagas em um mapa cotidiano pequeno e utilizável. Em vez de ‘preciso cuidar melhor de mim’, observe quatro dimensões: necessidades básicas e corpo, pausas e recuperação, vínculos e apoio, e tarefas ou ambientes que exigem energia. O mapa não precisa cobrir a vida inteira; deve mostrar como um dia ou uma semana realmente funciona, inclusive imprevistos e responsabilidades de cuidado.\n\nEscolha um dia típico e desenhe uma linha do tempo simples. Marque compromissos fixos, transições, refeições, sono, deslocamentos, momentos de conexão e pontos em que a energia costuma cair. Depois, associe a cada trecho uma ação de cuidado proporcional: água acessível, refeição possível, cinco minutos sem notificações, pedir uma troca, sair ao ar livre ou deitar mais cedo. Uma ação só é boa se couber nas condições concretas; não é falha escolher a versão mínima.\n\nDiferencie necessidade, preferência e ideal. Necessidade pode ser segurança ou acesso a atendimento; preferência pode ser determinado horário; ideal pode ser uma rotina que ainda depende de recursos. Essa distinção evita planos punitivos. O cuidado também é coletivo: distribuir tarefas, combinar limites e aceitar ajuda pode ser mais efetivo que acrescentar hábitos individuais. Não transforme a planilha em vigilância permanente.\n\nFaça um teste de 24 horas com apenas duas ações: uma de proteção antes do período mais exigente e outra de recuperação depois. Registre o que facilitou, o que impediu e o que precisa ser negociado. Se o plano falhar, revise o desenho e as condições; não conclua automaticamente que faltou disciplina.",
+  "activity": "Em 30 minutos, construa uma semana visual com blocos de demandas, transições, recuperação, vínculos e necessidades básicas. Crie para três blocos uma versão habitual e uma versão mínima para dias difíceis. Inclua um limite comunicável e uma alternativa de apoio. Artefato observável: mapa semanal datado, com duas ações testáveis em 24 horas e uma revisão marcada.",
+  "book_prompt": "No Book 2, documente seu mapa semanal de cuidado com contexto, blocos de demanda e recuperação, uma necessidade real, uma preferência e um ideal. Registre a decisão de testar duas ações, a condição que pode impedir cada uma e o próximo passo de negociação ou apoio, preservando uma versão mínima para dias de menor margem.",
+  "quiz": {
+    "question": "O que torna um mapa cotidiano de cuidado mais responsável?",
+    "options": [
+      "Listar o maior número de hábitos para garantir que nenhuma dimensão fique esquecida.",
+      "Definir ações proporcionais às condições reais e prever versões mínimas para imprevistos.",
+      "Usar metas rígidas iguais para todos os dias e avaliar valor pessoal pelo cumprimento.",
+      "Substituir conversas e serviços de apoio por uma planilha detalhada de autocontrole."
+    ],
+    "answer_index": 1,
+    "explanation": "A segunda opção combina ações proporcionais, condições reais e versões mínimas, tornando o mapa utilizável sem punição. As demais ampliam rigidez, confundem cuidado com desempenho ou substituem apoio por controle."
+  },
+  "references": [],
+  "course_id": "curso-09",
+  "course_title": "Bem-estar Integral e Cuidado Responsável"
+}

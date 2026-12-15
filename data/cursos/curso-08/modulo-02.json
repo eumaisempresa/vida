@@ -1,0 +1,21 @@
+{
+  "number": 2,
+  "title": "Mapear o ponto de partida e o contexto",
+  "outcome": "Um mapa de linha de base que diferencia evidências, hipóteses, condições de prática, apoios e restrições sem transformar o retrato atual em diagnóstico pessoal.",
+  "lesson": "Uma linha de base é um retrato situado do que você consegue fazer agora, em quais condições e com quais apoios. Ela não é uma sentença sobre capacidade nem precisa ser um teste padronizado. Para uma pessoa que quer escrever mensagens mais claras, a linha de base pode incluir dois textos recentes, o tempo gasto, a intenção declarada e um retorno recebido. Para alguém que quer cozinhar, pode incluir uma receita familiar executada em determinada cozinha, com utensílios e tempo disponíveis. O contexto importa porque desempenho varia com pressão, familiaridade, acessibilidade, energia e recursos.\n\nSepare observação de interpretação. “Usei quatro parágrafos e a pessoa pediu esclarecimento” é evidência; “não tenho talento para escrever” é uma conclusão ampla. Registre também condições favoráveis e obstáculos: horários, idioma, tecnologia, dor ou fadiga relatada por você, responsabilidades e acesso a interlocutores. Não é necessário coletar dados íntimos para aprender. Se uma dificuldade persistente envolver sofrimento, segurança ou saúde, o curso não substitui avaliação profissional; limite a prática ao que é seguro e procure canais apropriados.\n\nFaça uma amostra pequena e comparável: produza uma tentativa curta, guarde o original, anote contexto e peça um retorno específico quando possível. O risco é medir somente o que é fácil contar ou comparar seu rascunho com o resultado editado de outra pessoa. Teste a utilidade do mapa perguntando: ele ajuda a decidir o primeiro bloco de prática? Se não, acrescente contexto ou reduza a ambição, sem transformar a linha de base em julgamento de valor pessoal.",
+  "activity": "Em 30–35 minutos, escolha uma tarefa representativa da competência e faça uma tentativa curta em condições reais. Registre data, duração, contexto, recursos usados, o que conseguiu fazer, onde hesitou e uma evidência externa ou observável, se houver. Separe cada anotação em fato, hipótese ou pergunta. Artefato observável: linha de base de uma página com amostra preservada e duas restrições de contexto explicitadas.",
+  "book_prompt": "No registro 2 do Book, apresente sua linha de base com uma amostra datada da competência em situação real. Descreva contexto, tempo, recursos, ação realizada e evidências observáveis; se houver feedback, registre quem o ofereceu e o que foi dito sem extrapolar. Separe fatos, hipóteses e lacunas, nomeie duas condições que facilitam ou dificultam a prática e explique a decisão de qual aspecto será trabalhado primeiro. Feche com um próximo passo seguro e verificável.",
+  "quiz": {
+    "question": "O que torna uma linha de base mais útil para planejar a prática?",
+    "options": [
+      "Uma amostra datada, com contexto, ação observável, apoios e limitações registrados.",
+      "Uma nota única comparada com o desempenho ideal de uma pessoa experiente.",
+      "Uma descrição geral da personalidade que explique por que a habilidade é difícil.",
+      "Uma lista extensa de conteúdos que ainda precisam ser estudados antes da prática."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa mostra o que foi feito e em que condições, oferecendo informação para decidir o próximo exercício. A nota isolada, o rótulo de personalidade e a lista de conteúdos não mostram suficientemente a situação nem as condições que influenciam a prática."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

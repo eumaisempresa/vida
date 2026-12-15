@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Antes da conversa: presença e escuta sem presunção",
+  "outcome": "Um mapa de contexto e uma prática de escuta que distingue fatos observados, interpretações, emoções e perguntas abertas.",
+  "lesson": "Uma conversa cuidadosa começa antes da primeira frase. Contexto inclui tempo disponível, privacidade possível, objetivo, relação de confiança e condições de cada pessoa. Escutar não é concordar nem descobrir imediatamente a causa do que o outro sente; é tentar compreender o que foi vivido sem preencher lacunas com suposições. Uma distinção útil é separar fato observável, interpretação, emoção e necessidade. “Você chegou às 20h” é observação; “você não se importa” é interpretação; “fiquei frustrado” nomeia uma emoção; “preciso combinar melhor” aponta uma necessidade possível. A distinção não torna a conversa fria: ela reduz acusações e abre espaço para confirmação.\n\nEm uma situação concreta, alguém envia uma mensagem curta e você imagina que está irritado. Antes de responder no mesmo tom, faça uma pausa e pergunte: “Entendi que você está com pressa; é isso ou estou presumindo?”. Use perguntas abertas, devolva um resumo breve e deixe a outra pessoa corrigir. Também observe sua própria capacidade de atenção: cansaço, pressa ou medo podem limitar a escuta. Não é obrigatório continuar uma conversa quando há gritos, ameaça, exposição ou risco; segurança vem antes de desempenho comunicativo.\n\nO risco desta prática é transformar “escuta ativa” em técnica para obter concessão ou em cobrança para que a pessoa revele tudo. Ninguém deve ser pressionado a contar algo íntimo, e silêncio pode significar muitas coisas. Teste em uma conversa de baixa tensão: peça que a outra pessoa conte um acontecimento simples, faça um resumo de duas frases e pergunte o que você entendeu errado. Registre a correção, não apenas sua impressão inicial.",
+  "activity": "Reserve 25–35 minutos. Escolha uma situação cotidiana recente e faça quatro colunas: observações, interpretações, emoções possíveis e perguntas abertas. Depois, ensaie com alguém de confiança ou por escrito uma abertura que informe contexto, objetivo e disponibilidade para ouvir. Termine registrando uma frase de resumo e a correção que você espera obter. Artefato observável: uma ficha datada com pelo menos três distinções e uma abertura de conversa.",
+  "book_prompt": "No registro 1 do seu Book, descreva uma relação e uma conversa real que você pretende preparar, sem expor dados desnecessários. Registre o contexto, três fatos observáveis, suas interpretações, emoções e perguntas que ainda precisam de confirmação; anote também uma condição que favorece a escuta e uma que a limita. Decida qual abertura usará, qual correção está disposto a ouvir e qual será seu próximo passo depois da resposta da outra pessoa.",
+  "quiz": {
+    "question": "Qual abertura demonstra escuta sem transformar uma interpretação em fato?",
+    "options": [
+      "Você está distante porque claramente não se importa comigo.",
+      "Imagino que esteja irritado; pode me dizer como está vendo isso?",
+      "Sei exatamente o que você quis dizer e vou responder agora.",
+      "Você precisa explicar tudo antes que eu consiga continuar."
+    ],
+    "answer_index": 2,
+    "explanation": "A alternativa correta apresenta a leitura como hipótese e convida a outra pessoa a confirmar ou corrigir. As demais afirmam uma intenção sem checar, encerram a possibilidade de escuta ou pressionam por exposição total."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}

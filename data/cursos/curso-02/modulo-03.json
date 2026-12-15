@@ -1,0 +1,21 @@
+{
+  "number": 3,
+  "title": "Prioridades quando valores colidem",
+  "outcome": "Explicitar tensões entre valores e escolher uma prioridade provisória com trade-off, condição de proteção e possibilidade de revisão.",
+  "lesson": "Valores úteis podem apontar para direções diferentes na mesma situação. Autonomia pode entrar em tensão com pertencimento; descanso com responsabilidade; transparência com privacidade; estabilidade com experimentação. O conflito não prova que um valor é falso. Ele mostra que decidir exige priorizar em um contexto, considerando consequências e limites. Uma hierarquia universal não resolve isso, porque a prioridade pode mudar conforme a pessoa, o momento e o impacto sobre terceiros.\n\nPense em Carla, convidada a assumir um projeto urgente no fim de semana. Ela valoriza colaboração e recuperação. Pode recusar, aceitar parte do trabalho, negociar prazo ou indicar outra pessoa. Uma boa análise nomeia o que cada opção protege, o que sacrifica, quem é afetado e quais condições tornam o sacrifício aceitável. “Colaboração primeiro” é vago; “aceito uma urgência uma vez, com compensação e aviso prévio nas próximas” é um critério mais observável.\n\nHá risco em chamar toda preferência de conflito moral ou em usar “equilíbrio” para não escolher nada. Faça um teste de priorização: escreva duas opções, o valor protegido por cada uma e o custo que você está disposto a aceitar. Depois formule uma condição de proteção para o valor que ficará em segundo plano e uma data ou sinal para revisar. A prioridade é provisória, não uma sentença sobre seu caráter. Se houver segurança, direitos ou responsabilidades legais envolvidos, não reduza a questão a uma matriz pessoal; procure orientação apropriada.\n\nSe a prioridade envolver outra pessoa, registre sua perspectiva apenas com autorização e sem transformar sua leitura em diagnóstico; o critério deve permanecer aberto a negociação, contexto e revisão posterior.",
+  "activity": "Em 30 minutos, escolha uma decisão recorrente com dois valores em tensão. Desenhe uma matriz com opções, valores protegidos, custos, pessoas afetadas, condição de proteção e sinal de revisão. Compare duas soluções e selecione uma prioridade provisória. Produto observável: matriz preenchida e uma frase de critério no formato ‘quando..., priorizo..., desde que...’. ",
+  "book_prompt": "No registro 3 do Book, documente uma situação concreta em que dois valores escolhidos entram em tensão. Registre contexto, opções, pessoas afetadas, valor protegido e custo de cada opção, distinguindo fatos de hipóteses. Escolha uma prioridade provisória, escreva uma condição que proteja parcialmente o valor secundário e indique o próximo passo, além do sinal ou data que justificará uma revisão.",
+  "quiz": {
+    "question": "Diante de uma tensão entre colaboração e descanso, qual critério é mais observável?",
+    "options": [
+      "Sempre escolher colaboração, porque ajudar pessoas deve superar qualquer necessidade pessoal.",
+      "Escolher descanso quando possível, sem considerar prazo, acordo ou impacto sobre a equipe.",
+      "Buscar equilíbrio em cada caso, evitando declarar qual valor terá prioridade concreta.",
+      "Aceitar urgência limitada com compensação e negociar previamente novos prazos semelhantes."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta alternativa transforma a tensão em condição verificável: delimita a urgência, prevê compensação e cria uma regra de negociação. As outras absolutizam um valor, ignoram contexto ou deixam o critério vago."
+  },
+  "course_id": "curso-02",
+  "course_title": "Valores e Escolhas Coerentes"
+}

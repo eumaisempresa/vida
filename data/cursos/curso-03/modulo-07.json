@@ -1,0 +1,22 @@
+{
+  "number": 7,
+  "title": "O plano pessoal como documento vivo",
+  "outcome": "Plano pessoal revisável que integra visão, evidências, apostas, objetivos, limites, sinais e uma cadência de revisão realista.",
+  "lesson": "Um plano pessoal revisável é uma ferramenta de orientação, não um contrato com o futuro. Ele reúne o que você observou, a direção que escolheu por enquanto, as hipóteses que sustentam essa escolha, os experimentos em curso e o modo como decidirá continuar, ajustar ou pausar. Um formato simples pode ter sete partes: situação atual; futuro desejável; restrições e recursos; cenários; apostas; objetivos e sinais; revisão. A ordem importa menos que a conexão entre partes. Cada escolha deve responder a algum contexto e deixar claro o que ainda não se sabe.\n\nImagine que a pessoa do curso conclua que quer explorar autonomia no trabalho, mas precisa preservar renda e cuidado familiar. Seu plano pode priorizar duas conversas e uma tarefa curta, reservar duas noites, acompanhar energia e custos e revisar em quatro semanas. O plano não diz que a mudança acontecerá; diz qual decisão pequena faz sentido agora e o que faria essa decisão mudar. Inclua também o que não será feito neste ciclo, pois limites protegem foco e agência.\n\nO risco é produzir um documento bonito que não entra na vida real. Uma revisão eficaz é curta: o que aconteceu, que evidência apareceu, que hipótese enfraqueceu, que recurso mudou, qual próximo passo cabe agora? Se a revisão revelar cansaço, conflito ou risco relevante, reduzir ou pausar pode ser uma decisão responsável. Não existe frequência universal: escolha uma cadência compatível com sua rotina. O teste final é compartilhar o plano apenas com quem você autorizar e verificar se ele descreve uma próxima semana possível, não uma pessoa idealizada. Um plano bom cabe na agenda real e pode ser lido novamente sem exigir reconstrução completa.",
+  "activity": "Em 35 minutos, reúna os seis registros anteriores em um plano de duas a quatro páginas. Organize direção, evidências, hipóteses, limites, duas apostas, objetivos, sinais e data de revisão. Corte frases que prometam sucesso e acrescente o que não será feito neste ciclo. Produto observável: versão 1 do plano com próximo passo marcado no calendário e perguntas pendentes destacadas.",
+  "book_prompt": "No registro 7, integre os seis registros anteriores em um plano pessoal revisável: contexto atual, direção e futuro desejável, restrições e recursos, cenários, duas apostas, objetivos e sinais, limites, perguntas pendentes e critério de revisão. Mostre quais decisões se apoiam em fatos e quais em hipóteses; registre o próximo passo datado, o que não será feito neste ciclo e quando você decidirá continuar, ajustar ou pausar.",
+  "quiz": {
+    "question": "O que torna um plano pessoal realmente revisável?",
+    "options": [
+      "Ele conecta evidências e hipóteses a próximos passos, sinais, limites e uma data de revisão.",
+      "Ele descreve uma versão ideal da vida e deve ser seguido mesmo quando o contexto muda.",
+      "Ele reúne o maior número possível de metas para evitar que alguma área fique esquecida.",
+      "Ele depende de motivação constante e mede o valor pessoal pelo cumprimento integral."
+    ],
+    "answer_index": 0,
+    "explanation": "A primeira alternativa transforma o plano em documento vivo: conecta contexto, decisão e evidência, e prevê ajuste. As demais tratam o plano como roteiro rígido, lista excessiva ou medida moral de valor, o que reduz agência diante de mudanças."
+  },
+  "references": [],
+  "course_id": "curso-03",
+  "course_title": "Visão de Vida e Planejamento Pessoal"
+}

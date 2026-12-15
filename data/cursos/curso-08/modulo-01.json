@@ -1,0 +1,21 @@
+{
+  "number": 1,
+  "title": "Escolher uma competência que importa",
+  "outcome": "Uma escolha de competência ligada a uma situação real, com resultado desejado, motivo, escopo inicial e sinal observável de avanço.",
+  "lesson": "Aprender continuamente começa menos por acumular conteúdos e mais por escolher uma competência que faça diferença em uma situação concreta. Competência combina conhecimento, habilidade e julgamento aplicados a uma tarefa; “quero estudar fotografia” é amplo, enquanto “produzir retratos internos com luz natural e enquadramento intencional” já orienta escolhas. A pergunta útil é: em que contexto eu gostaria de agir melhor, para quem isso importa e qual resultado poderia ser observado? Uma motivação pode ser pessoal, profissional, comunitária ou de cuidado consigo, sem precisar virar projeto de negócio ou promessa de transformação total.\n\nDelimitar é uma forma de respeito ao próprio tempo. Escolha uma situação recorrente, um público ou interlocutor e um horizonte curto, como quatro a seis semanas. Distingua o que está sob seu controle do que depende de outras pessoas ou de condições externas. Por exemplo, você pode praticar explicar um tema em três minutos; não pode garantir que todos compreenderão da mesma maneira. Também registre por que essa competência importa agora e que alternativa ficou de fora. O risco é escolher por comparação social ou por uma imagem idealizada, confundindo desejo legítimo com urgência inventada.\n\nFaça um teste de dez minutos: escreva duas versões da competência, uma vaga e outra observável, e peça a si mesmo que descreva uma cena em que a segunda apareceria. Se não houver cena, reduza o escopo. Ao longo do curso, a escolha poderá ser revisada; compromisso não é rigidez. O primeiro artefato é uma hipótese de direção, não um rótulo definitivo sobre quem você é ou sobre seu potencial.",
+  "activity": "Em 30 minutos, liste três situações reais em que gostaria de agir melhor. Para cada uma, escreva a competência envolvida, quem é afetado, o resultado observável, o que está sob seu controle e o que fica fora dele. Compare as três por relevância atual, acesso a oportunidades de prática e possibilidade de observar progresso; escolha uma e registre também uma opção adiada. Artefato observável: ficha de escolha datada, com escopo, motivo e sinal de avanço.",
+  "book_prompt": "No registro 1 do Book, documente a competência escolhida em uma situação concreta: descreva o contexto, a ação que deseja realizar melhor, para quem isso importa, o resultado observável, o motivo de ser relevante agora, o que está sob seu controle e uma alternativa que foi adiada. Explique a decisão com duas evidências do seu contexto (experiência, demanda ou oportunidade), marque hipóteses como hipóteses e termine com o primeiro próximo passo de prática e sua data.",
+  "quiz": {
+    "question": "Qual formulação oferece melhor ponto de partida para um ciclo pessoal de aprendizagem?",
+    "options": [
+      "Quero dominar comunicação para me tornar uma pessoa mais completa.",
+      "Vou consumir conteúdos sobre comunicação sempre que encontrar tempo.",
+      "Quero aprender tudo sobre apresentações antes de tentar uma delas.",
+      "Quero explicar um tema em três minutos, com estrutura e exemplo, numa reunião."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta alternativa define uma ação, um contexto e sinais observáveis de qualidade, permitindo escolher prática e evidência. As demais expressam identidade ampla, consumo sem critério ou preparação indefinida; podem indicar interesse, mas não orientam um ciclo verificável."
+  },
+  "course_id": "curso-08",
+  "course_title": "Aprendizagem e Desenvolvimento Contínuo"
+}

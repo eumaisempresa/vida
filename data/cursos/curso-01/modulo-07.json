@@ -1,0 +1,22 @@
+{
+  "number": 7,
+  "title": "Um retrato pessoal revisável",
+  "outcome": "Síntese integrada dos seis registros anteriores, com hipóteses delimitadas, recursos, limites, decisões e critério explícito de revisão.",
+  "lesson": "Um retrato pessoal revisável é uma síntese de observações, não uma sentença sobre quem você é. Ele reúne papéis e contextos, condições de energia e atenção, sequências recorrentes, forças demonstradas, limites, necessidades e perspectivas complementares. A integração procura relações específicas: “quando exerço este papel, em tal condição, noto este padrão; um recurso que ajudou foi este; preciso deste limite; vou testar este próximo passo”. Quanto mais concreta a frase, mais fácil será atualizá-la.\n\nOrganize o retrato em quatro camadas: fatos e exemplos; hipóteses sobre relações; recursos e condições que favorecem seu funcionamento; decisões e perguntas abertas. Indique o período coberto e o que ficou fora. Não force coerência entre registros: diferenças podem apontar para contextos distintos. Inclua uma seção “o que faria mudar de ideia”, com nova evidência, alteração de contexto ou feedback relevante. Essa cláusula impede que a narrativa se torne uma identidade fechada.\n\nO risco final é transformar a síntese em instrumento de vigilância ou usar o documento para justificar decisões que afetam outras pessoas sem conversa. Revise em um intervalo combinado, por exemplo, após duas semanas ou três situações comparáveis, e altere apenas o que novas evidências sustentarem. O retrato não é diagnóstico, teste psicológico, prescrição clínica ou método universal de produtividade. Seu valor está em apoiar uma decisão pequena e consciente, mantendo espaço para incerteza, ajuda profissional quando necessária e revisão contínua.\n\nA síntese pode conter frases como “até aqui” e “neste contexto”. Esses qualificadores não enfraquecem o retrato; mostram que ele respeita o alcance das evidências e pode acompanhar mudanças reais na rotina, nos vínculos e nas condições disponíveis.",
+  "activity": "Em 35 minutos, reúna os seis Book entries anteriores e escreva uma síntese em quatro blocos: fatos, hipóteses, recursos/limites e próxima decisão. Conecte cada hipótese a pelo menos dois registros, marque lacunas e escreva o que faria você revisá-la. Produto observável: uma página de retrato pessoal com data, período de observação e critério de revisão.",
+  "book_prompt": "No registro 7 do seu Book, integre os seis registros anteriores em um retrato pessoal datado: reúna fatos e exemplos, hipóteses delimitadas, condições de energia e atenção, padrões descritos sem rótulos, recursos demonstrados, limites, necessidades e perspectivas complementares. Para cada hipótese, indique evidências, lacunas e o que faria você mudar de ideia. Feche com uma decisão aplicável, próximo passo, contexto de teste e data ou critério de revisão.",
+  "quiz": {
+    "question": "O que torna um retrato pessoal realmente revisável?",
+    "options": [
+      "Uma descrição definitiva que reúna todos os traços mais marcantes da pessoa.",
+      "Uma síntese baseada em fatos, hipóteses delimitadas, lacunas e critérios de mudança.",
+      "Um resultado de teste que classifique capacidades e indique a rotina ideal.",
+      "Uma narrativa positiva que elimine contradições e mantenha a motivação."
+    ],
+    "answer_index": 2,
+    "explanation": "A terceira alternativa mantém separadas observações e hipóteses, explicita o que falta saber e define que evidência pode alterar a síntese. As demais fecham a identidade, dependem de classificação ou eliminam diferenças importantes em favor de uma narrativa única."
+  },
+  "references": [],
+  "course_id": "curso-01",
+  "course_title": "Autoconhecimento e Realidade Pessoal"
+}

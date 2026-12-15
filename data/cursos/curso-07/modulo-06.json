@@ -1,0 +1,38 @@
+{
+  "number": 6,
+  "title": "Quando a relação pede proteção e apoio externo",
+  "outcome": "Um mapa de sinais de insegurança, recursos de apoio e decisão de escalada que não confunde mediação cotidiana com situação de violência.",
+  "lesson": "Nem todo conflito deve ser resolvido por mais uma conversa. Relações podem envolver medo, ameaça, coerção, humilhação recorrente, controle de dinheiro ou circulação, invasão de privacidade, perseguição, violência física ou sexual. O ponto didático não é diagnosticar alguém, mas reconhecer quando a liberdade de recusar, sair ou pedir ajuda está comprometida. Consentimento exige possibilidade real de escolha; insistência, medo ou retaliação mudam a avaliação de segurança. Em risco imediato, afaste-se quando puder, acione o serviço de emergência adequado e procure uma pessoa ou serviço confiável.\n\nNo Brasil, o gov.br informa que o Ligue 180 oferece orientação sobre direitos e serviços, registra e encaminha denúncias e funciona gratuitamente 24 horas; em emergência, a página oficial orienta acionar a Polícia Militar pelo 190. O canal pode ser usado pela mulher em situação de violência ou por quem busca informação e ajuda. Isso não substitui avaliação de profissionais, autoridades ou serviços locais. Preserve sua segurança digital: não compartilhe localização, plano de saída ou registro sensível em aparelho monitorado sem avaliar o risco.\n\nNão confronte uma pessoa potencialmente violenta para “testar” um acordo, não prometa sigilo que impeça proteção e não pressione alguém a denunciar em seu ritmo. Apoiar pode significar acreditar no relato, perguntar o que a pessoa considera seguro, oferecer companhia e respeitar decisões informadas. Teste apenas uma ação de baixo risco: faça um mapa privado de contatos, locais e canais oficiais, sem colocar outra pessoa em perigo. Se o cenário for seu, procure apoio profissional ou serviço público; o curso não faz avaliação individual nem substitui atendimento.",
+  "activity": "Em 25–35 minutos, sem registrar detalhes que possam aumentar seu risco, desenhe um mapa de apoio com três pessoas ou serviços, um local seguro, um canal oficial e uma regra de privacidade. Classifique cada ação como baixo, médio ou alto risco e elimine qualquer passo que dependa de confrontar alguém. Artefato observável: plano de apoio mínimo, datado, com contatos verificados e critério para buscar ajuda profissional ou emergência.",
+  "book_prompt": "No registro 6, analise uma situação fictícia ou real apenas no nível seguro para você: descreva fatos observáveis, sinais de autonomia ou coerção, sua hipótese sobre o nível de risco e o que permanece desconhecido. Monte um mapa de apoio com pessoas, serviços oficiais, local e canal de contato; defina o que não fará por segurança e um critério de escalada. Registre o próximo passo sem expor dados que possam ser monitorados ou usados contra alguém.",
+  "references": [
+    {
+      "label": "Ligue 180 — Central de Atendimento à Mulher",
+      "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+      "description": "Página oficial com orientação sobre direitos e serviços, canais do Ligue 180, funcionamento 24 horas e indicação do 190 para emergências."
+    },
+    {
+      "label": "Denunciar e buscar ajuda a vítimas de violência contra mulheres",
+      "url": "https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres",
+      "description": "Serviço gov.br que explica quem pode buscar informação, como registrar e acompanhar denúncias e quais canais de prestação existem."
+    },
+    {
+      "label": "Lei nº 11.340/2006 — Lei Maria da Penha",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
+      "description": "Texto oficial atualizado da legislação federal sobre mecanismos de prevenção, assistência e medidas protetivas em violência doméstica e familiar contra a mulher."
+    }
+  ],
+  "quiz": {
+    "question": "Qual conduta é mais cuidadosa quando há sinais de coerção ou risco?",
+    "options": [
+      "Insistir em uma conversa conjunta para esclarecer rapidamente os fatos.",
+      "Prometer sigilo absoluto e evitar qualquer serviço externo.",
+      "Pedir que a pessoa confronte o outro para confirmar a intenção dele.",
+      "Priorizar segurança, perguntar o que é seguro e indicar apoio oficial."
+    ],
+    "answer_index": 3,
+    "explanation": "A quarta alternativa reconhece que segurança vem antes da mediação e combina escuta da pessoa afetada com apoio qualificado. As demais podem aumentar exposição, isolamento ou perigo e tratam risco como mero mal-entendido."
+  },
+  "course_id": "curso-07",
+  "course_title": "Comunicação, Vínculos e Acordos Cotidianos"
+}
