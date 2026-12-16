@@ -120,11 +120,11 @@ class VidaCurriculumTests(unittest.TestCase):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         expected = [
             "https://www.eumaisempresa.com.br",
-            "https://eumaisempresa.github.io/empreender/",
-            "https://eumaisempresa.github.io/negocio/",
-            "https://eumaisempresa.github.io/gestor/",
-            "https://eumaisempresa.github.io/vida/",
-            "https://eumaisempresa.github.io/missao/",
+            "https://trilhas.eumaisempresa.com.br/empreender/",
+            "https://trilhas.eumaisempresa.com.br/negocio/",
+            "https://trilhas.eumaisempresa.com.br/gestor/",
+            "https://trilhas.eumaisempresa.com.br/vida/",
+            "https://trilhas.eumaisempresa.com.br/missao/",
         ]
         for link in expected:
             with self.subTest(link=link):
