@@ -88,9 +88,10 @@
         if (result && result.conflict === true) { conflict = { localState: sent, remoteState: clone(result.state || {}), remoteRevision: result.revision }; return Promise.reject(conflictError('Conflito de versão; escolha local ou remoto.', result.state, result.revision)); }
         if (!result || result.saved !== true) throw new Error('Salvamento não confirmado pelo servidor.');
         revision = result.revision == null ? expected : result.revision;
-        if (typeof o.onSaved === 'function') o.onSaved({ saved: true, revision: revision });
-        if (!same(localState(), sent) && optedIn && !conflict) scheduleAutosave();
-        return { saved: true, revision: revision };
+        var current = same(localState(), sent);
+        if (current && typeof o.onSaved === 'function') o.onSaved({ saved: true, revision: revision });
+        if (!current && optedIn && !conflict) scheduleAutosave();
+        return current ? { saved: true, revision: revision } : { saved: false, superseded: true, revision: revision };
       });
     }
     function fullSync() {
@@ -105,11 +106,14 @@
           if (typeof o.replaceState !== 'function') return Promise.reject(new Error('Restauração local indisponível.'));
           return guardedReplaceState(remoteState, g).then(function (result) {
             if (result.stale) return result;
+            if (same(localState(), remoteState)) {
+              if (typeof o.onSaved === 'function') o.onSaved({ saved: true, restored: true, revision: revision });
+            } else if (optedIn && !conflict) scheduleAutosave();
             return { restored: true, saved: true, revision: revision, courses: getCourses().length };
           });
         }
         if (found && !same(local, remoteState)) { conflict = { localState: local, remoteState: clone(remoteState), remoteRevision: revision }; return Promise.reject(conflictError('Há versões diferentes. Escolha qual manter.', remoteState, revision)); }
-        return saveSnapshot(local, revision).then(function (result) { return result.stale ? result : { saved: true, revision: result.revision, courses: getCourses().length }; });
+        return saveSnapshot(local, revision).then(function (result) { return result.stale || result.saved !== true ? result : { saved: true, revision: result.revision, courses: getCourses().length }; });
       }); });
     }
     function scheduleAutosave() { if (closed || !optedIn || conflict || timer) return; timer = setTimeout(function () { timer = null; flushAutosave(); }, Number(o.debounceMs) || 220); }
@@ -271,7 +275,13 @@
     });
     panel.querySelector('[data-action="keep-local"]').addEventListener('click', function () { var operationEpoch = accessEpoch; say('Salvando andamento deste dispositivo…'); coordinator.resolveConflict('local').then(function () { if (!validAccessOperation(operationEpoch)) return; conflictBox.hidden = true; say('Andamento deste dispositivo salvo na conta.'); }).catch(function (e) { if (validAccessOperation(operationEpoch)) say('Não foi possível salvar: ' + errorText(e), true); }); });
     panel.querySelector('[data-action="keep-remote"]').addEventListener('click', function () { var operationEpoch = accessEpoch; say('Aplicando andamento da conta…'); coordinator.resolveConflict('remote').then(function () { if (!validAccessOperation(operationEpoch)) return; conflictBox.hidden = true; say('Andamento da conta aplicado.'); }).catch(function (e) { if (validAccessOperation(operationEpoch)) say('Não foi possível aplicar: ' + errorText(e), true); }); });
-    o.onSaved = function () { say('Andamento salvo na conta.'); };
+    o.onSaved = function (result) {
+      if (!result || result.saved !== true) return;
+      var message = result.restored === true ? 'Andamento recuperado da conta.' : 'Andamento salvo na conta.';
+      say(message);
+      var saveStatus = doc.getElementById('save-status');
+      if (saveStatus) saveStatus.textContent = message;
+    };
     function onAccessActivity() { checkAccessDeadline(); }
     if (activeWindow) { activeWindow.addEventListener('visibilitychange', onAccessActivity); activeWindow.addEventListener('focus', onAccessActivity); }
     var saved = store.read();

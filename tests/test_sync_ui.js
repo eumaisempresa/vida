@@ -77,6 +77,35 @@ test('logout/opt-out invalida salvamento em andamento e não confirma sucesso', 
   assert.deepEqual(await pending, { stale: true });
 });
 
+test('snapshot superado por edição recente não é confirmado até o estado atual ser salvo', async () => {
+  let local = { ...empty, books: { curso: { '1': 'primeira versão' } } };
+  let releaseFirst;
+  let saveCalls = 0;
+  const confirmations = [];
+  const client = {
+    consentLearning: async () => {},
+    getLearningState: async () => ({ found: false }),
+    saveLearningState: async () => {
+      saveCalls += 1;
+      if (saveCalls === 1) return new Promise((resolve) => { releaseFirst = resolve; });
+      return { saved: true, revision: 2 };
+    },
+  };
+  const c = createCoordinator({ client, getState: () => local, onSaved: (result) => confirmations.push(result), debounceMs: 10000 });
+  c.optIn();
+  const pending = c.syncAll();
+  await new Promise((resolve) => setImmediate(resolve));
+  local = { ...empty, books: { curso: { '1': 'versão mais recente' } } };
+  releaseFirst({ saved: true, revision: 1 });
+  assert.deepEqual(await pending, { saved: false, superseded: true, revision: 1 });
+  assert.deepEqual(confirmations, []);
+  const latest = await c.flushAutosave();
+  assert.equal(latest.saved, true);
+  assert.equal(saveCalls, 2);
+  assert.deepEqual(confirmations, [{ saved: true, revision: 2 }]);
+  c.close();
+});
+
 
 test('primeira associação preserva o estado temporário e segunda identidade limpa antes do sync', async () => {
   let local = { modules: {}, books: { curso: { '1': 'rascunho temporário' } }, assessments: {}, certificates: {}, profile: {}, journey: {} };

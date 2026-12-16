@@ -24,9 +24,9 @@ function clientStub(overrides = {}) {
   };
 }
 clientStub.cleared = 0;
-function setup(storage, client) {
-  const dom = new JSDOM('<!doctype html><section id="root"></section>', { url: 'http://localhost/' + FRONT_ID + '/' });
-  const mounted = ui.mount({ root: dom.window.document.getElementById('root'), storage, frontId: FRONT_ID, client, title: 'EU+' });
+function setup(storage, client, syncOptions = {}) {
+  const dom = new JSDOM('<!doctype html><p id="save-status">Andamento atualizado nesta sessão; aguardando confirmação da conta.</p><section id="root"></section>', { url: 'http://localhost/' + FRONT_ID + '/' });
+  const mounted = ui.mount({ root: dom.window.document.getElementById('root'), storage, frontId: FRONT_ID, client, title: 'EU+', ...syncOptions });
   return { dom, mounted };
 }
 const tick = () => new Promise((resolve) => setImmediate(resolve));
@@ -165,4 +165,56 @@ test('callback tardio de consentimento após logout não altera a UI bloqueada',
   assert.match(mounted.panel.querySelector('[data-status]').textContent, /novo código/);
   assert.equal(mounted.panel.querySelector('[data-send]').hidden, false);
   mounted.destroy(); dom.window.close();
+});
+
+test('salvamento confirmado pelo servidor atualiza painel e faixa superior', async () => {
+  const storage = new MapStorage();
+  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
+  const { dom, mounted } = setup(storage, clientStub());
+  try {
+    await tick();
+    mounted.panel.querySelector('[data-action="resume"]').click();
+    await tick();
+    assert.equal(mounted.panel.querySelector('[data-account-label]').textContent, 'Conta ativa. Books, respostas e textos serão salvos após a sincronização.');
+    assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento salvo na conta.');
+  } finally {
+    mounted.destroy(); dom.window.close();
+  }
+});
+
+test('estado recuperado da conta atualiza a faixa superior após restauração local', async () => {
+  const storage = new MapStorage();
+  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
+  const remote = { modules: { curso: { '1': { passed: true } } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+  let local = {};
+  const client = clientStub({ getLearningState: () => Promise.resolve({ found: true, revision: 4, state: remote }) });
+  const { dom, mounted } = setup(storage, client, {
+    getState: () => local,
+    replaceState: (state, isCurrent) => { if (!isCurrent()) return false; local = state; return true; },
+  });
+  try {
+    await tick();
+    mounted.panel.querySelector('[data-action="resume"]').click();
+    await tick();
+    assert.deepEqual(local, remote);
+    assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento recuperado da conta.');
+    assert.match(mounted.panel.querySelector('[data-status]').textContent, /sincronizado/);
+  } finally {
+    mounted.destroy(); dom.window.close();
+  }
+});
+
+test('falha do servidor mantém a faixa sem confirmação positiva', async () => {
+  const storage = new MapStorage();
+  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
+  const { dom, mounted } = setup(storage, clientStub({ saveLearningState: () => Promise.resolve({ saved: false }) }));
+  try {
+    await tick();
+    mounted.panel.querySelector('[data-action="resume"]').click();
+    await tick();
+    assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento atualizado nesta sessão; aguardando confirmação da conta.');
+    assert.match(mounted.panel.querySelector('[data-status]').textContent, /sincronização não confirmada/);
+  } finally {
+    mounted.destroy(); dom.window.close();
+  }
 });
