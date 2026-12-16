@@ -41,6 +41,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Allow artifact metadata to propagate
+        run: sleep 25
       - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4
