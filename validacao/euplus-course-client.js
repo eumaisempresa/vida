@@ -15,7 +15,7 @@
   const ACTIONS = new Set([
     'mfCreateAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
     'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfSaveCourseProgress',
-    'mfGetCourseProgress', 'mfIssueCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfIssueCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
   ]);
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
@@ -225,11 +225,11 @@
       }
       return optIn;
     }
-    function setSessionToken(token) {
+    function setSessionToken(token, state) {
       requireOptIn();
       sessionGeneration += 1;
       sessionToken = cleanString(token, 240);
-      accountState = null;
+      if (state && typeof state === 'object') accountState = state;
       return sessionToken;
     }
     function clearSession() {
@@ -239,7 +239,7 @@
       accountState = null;
     }
     function rememberAccount(result, generation) {
-      if (!optIn || generation !== sessionGeneration) return result;
+      if (generation !== sessionGeneration) return result;
       sessionToken = cleanString(result && result.sessionToken, 240) || sessionToken;
       if (result && result.state && typeof result.state === 'object') accountState = result.state;
       return result;

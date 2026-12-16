@@ -7,15 +7,16 @@
   <meta name="description" content="EU+ Vida: uma trilha prática de clareza, organização pessoal, desenvolvimento humano e rotina sustentável.">
   <title>EU+ Vida — Mais clareza. Mais espaço. Mais vida.</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="integrada/euplus-sync-ui.css">
+  <link rel="stylesheet" href="styles.css?v=20261216d">
+  <link rel="stylesheet" href="integrada/euplus-sync-ui.css?v=20261216d">
   <script src="progress.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="euplus-mf-config.js" defer></script>
-  <script src="integrada/euplus-course-client.js" defer></script>
-  <script src="integrada/euplus-course-progress.js" defer></script>
-  <script src="integrada/euplus-sync-ui.js" defer></script>
-  <script src="euplus-sync-adapter.js" data-front-id="vida" defer></script>
+  <script src="app.js?v=20261216d" defer></script>
+  <script src="euplus-mf-config.js?v=20261216d" defer></script>
+  <script src="integrada/euplus-course-client.js?v=20261216d" defer></script>
+  <script src="integrada/euplus-course-progress.js?v=20261216d" defer></script>
+  <script src="integrada/euplus-sync-ui.js?v=20261216d" defer></script>
+  <script src="integrada/euplus-legacy-recovery.js?v=20261216d" defer></script>
+  <script src="euplus-sync-adapter.js?v=20261216d" data-front-id="vida" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#app">Pular para o conteúdo</a>
@@ -28,21 +29,15 @@
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#trilha" data-nav="trilha">Trilha</a>
       <a href="#volume" data-nav="volume">Meu volume</a>
-      <a href="#euplus-sync-root" data-nav="sync">Cadastrar/sincronizar</a>
+      <a href="#euplus-sync-root" data-nav="sync">Acesso e cadastro</a>
     </nav>
   </header>
-  <div class="save-strip">
-    <span id="save-status" aria-live="polite" role="status">Seu progresso fica salvo neste navegador.</span>
-    <details class="save-menu">
-      <summary>Dados locais</summary>
-      <div class="save-menu-actions">
-        <button id="export-backup" type="button" class="text-button">Baixar cópia</button>
-        <button id="clear-data" type="button" class="text-button">Apagar meus dados</button>
-      </div>
+  <div class="save-strip" aria-live="polite" role="status"><span id="save-status">Valide seu e-mail para acessar. O cadastro opcional salva o andamento; o certificado continua disponível sem cadastro.</span><button id="export-backup" type="button" class="text-button" hidden>Baixar cópia</button><button id="clear-data" type="button" class="text-button" hidden>Apagar cópia local</button></div>
     </details>
   </div>
-  <aside class="google-account-note" aria-label="Cadastro e sincronização">A conexão é opcional. Para cadastrar e sincronizar o progresso, é necessário estar conectado a uma Conta Google. O perfil e os marcadores só são transmitidos após seu consentimento; Books, respostas e textos livres permanecem neste navegador.</aside>
-  <section id="euplus-sync-root" aria-label="Cadastro e sincronização"></section>
+  <aside class="access-note" aria-label="Acesso e cadastro">Código temporário obrigatório para acessar. Cadastro e salvamento do andamento são opcionais; novidades exigem consentimento separado. O certificado pode ser emitido sem cadastro.</aside>
+  <section id="euplus-legacy-recovery" data-euplus-legacy-recovery hidden aria-label="Recuperação manual do andamento legado"></section>
+  <section id="euplus-sync-root" aria-label="Acesso por código e cadastro opcional"></section>
   <main id="app" tabindex="-1">
     <section class="loading-panel" aria-live="polite">
       <p class="eyebrow">EU+ VIDA</p>
@@ -61,7 +56,7 @@
     </div>
     <p>Mais clareza. Mais espaço. Mais vida.</p>
     <p class="footer-signature">Responsável pela formação: Bruno Vieira · Administrador · CRA-ES 28692 · registro em 22/09/2020</p>
-    <small>Seu progresso e os Books ficam salvos neste navegador. Use Dados locais para exportar uma cópia.</small>
+    <small>No acesso temporário, o andamento fica apenas nesta sessão. Ao criar cadastro e consentir, progresso, Books, respostas e textos podem ser associados à conta. Novidades por e-mail são opcionais e independentes. O certificado continua disponível sem cadastro.</small>
   </footer>
 </body>
 </html>

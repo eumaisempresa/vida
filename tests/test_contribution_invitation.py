@@ -8,7 +8,6 @@ OFFICIAL = (
     'Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. '
     'E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.'
 )
-ASAAS_URL = 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w'
 
 
 class ContributionInvitationTests(unittest.TestCase):
@@ -23,7 +22,6 @@ class ContributionInvitationTests(unittest.TestCase):
     def test_invitation_is_shown_after_a_passed_mini_exam(self):
         self.assertIn('if (courseProgress(course).assessment)', self.app)
         self.assertIn('panel.appendChild(invitation)', self.app)
-        self.assertIn(ASAAS_URL, self.app)
 
     def test_prepared_certificate_includes_printable_learning_record_and_actions(self):
         self.assertIn('learning-record', self.app)
@@ -33,14 +31,14 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn('break-before:page', self.css)
 
     def test_contribution_and_sharing_have_equal_visual_weight(self):
-        self.assertIn("link('Contribuição voluntária'", self.app)
+        self.assertIn("actionButton('Contribuição voluntária', 'button button-primary'", self.app)
         self.assertIn("actionButton('Compartilhar esta trilha', 'button button-primary'", self.app)
         self.assertIn('.contribution-actions .button{width:100%', self.css)
 
-    def test_asaas_destination_is_exact_and_never_gates_completion(self):
-        self.assertIn(ASAAS_URL, self.app)
+    def test_contribution_has_no_unprovided_payment_destination_and_never_gates_completion(self):
         self.assertNotIn('donationRequired', self.app)
         self.assertNotIn('pixKey', self.app)
+        self.assertNotIn('https://www.asaas.com/', self.app)
         self.assertNotIn('Link Asaas reservado para quando Bruno o fornecer.', self.app)
 
 

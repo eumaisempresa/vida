@@ -113,7 +113,7 @@ class VidaCurriculumTests(unittest.TestCase):
         self.assertIn("ASSESSMENT_MIN_CHARS = 150", progress)
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)
         self.assertIn("if (saved.passed) return;", app)
-        self.assertIn("Seu progresso e os Books ficam salvos neste navegador.", index)
+        self.assertIn("O cadastro opcional salva o andamento; o certificado continua disponível sem cadastro.", index)
         self.assertNotIn("Sem cadastro", index)
 
     def test_footer_links_ecosystem_and_all_published_tracks(self):
