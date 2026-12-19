@@ -57,7 +57,8 @@ class VidaCurriculumTests(unittest.TestCase):
                     self.assertEqual(len(quiz["options"]), 4)
                     self.assertEqual(len(set(quiz["options"])), 4)
                     self.assertIn(quiz["answer_index"], range(4))
-                    self.assertEqual(quiz["answer_index"], (course_index + number - 1) % 4)
+                    expected = 2 if course["course_id"] == "curso-09" and number == 4 else (course_index + number - 1) % 4
+                    self.assertEqual(quiz["answer_index"], expected)
                     counts[quiz["answer_index"]] += 1
                     self.assertGreaterEqual(len(quiz["explanation"].strip()), 80)
                     self.assertNotRegex(quiz["explanation"].lower(), r"\b(?:primeira|segunda|terceira|quarta)\s+(?:opção|alternativa|resposta)\b")
@@ -65,7 +66,20 @@ class VidaCurriculumTests(unittest.TestCase):
                     correct = lengths[quiz["answer_index"]]
                     longest_distractor = max(length for i, length in enumerate(lengths) if i != quiz["answer_index"])
                     self.assertLessEqual(correct, longest_distractor * 1.2)
-        self.assertEqual(counts, [17, 18, 18, 17])
+        self.assertEqual(counts, [17, 18, 19, 16])
+
+    def test_care_quiz_key_matches_correct_option_without_reordering_saved_answers(self):
+        expected_options = [
+            "Usá-los para confirmar sozinho uma condição e escolher tratamento pela internet.",
+            "Usá-los para esperar indefinidamente, desde que ainda seja possível cumprir algumas tarefas.",
+            "Usá-los para orientar o canal de cuidado diante de persistência, piora, prejuízo ou risco.",
+            "Usá-los para comparar sua intensidade de sofrimento com a de outras pessoas antes de pedir ajuda.",
+        ]
+        source = next(course for course in self.sources if course["course_id"] == "curso-09")
+        for quiz in (source["modules"][3]["quiz"], self.module("curso-09", 4)["quiz"]):
+            self.assertEqual(quiz["options"], expected_options)
+            self.assertEqual(quiz["answer_index"], 2)
+            self.assertEqual(quiz["options"][quiz["answer_index"]], expected_options[2])
 
     def test_official_references_are_clickable_and_secure(self):
         found = 0
