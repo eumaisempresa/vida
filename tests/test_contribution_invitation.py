@@ -31,15 +31,15 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn('break-before:page', self.css)
 
     def test_contribution_and_sharing_have_equal_visual_weight(self):
-        self.assertIn("actionButton('Contribuição voluntária', 'button button-primary'", self.app)
+        self.assertIn("link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w'", self.app)
         self.assertIn("actionButton('Compartilhar esta trilha', 'button button-primary'", self.app)
         self.assertIn('.contribution-actions .button{width:100%', self.css)
 
-    def test_contribution_has_no_unprovided_payment_destination_and_never_gates_completion(self):
+    def test_contribution_uses_approved_optional_destination_and_never_gates_completion(self):
         self.assertNotIn('donationRequired', self.app)
         self.assertNotIn('pixKey', self.app)
-        self.assertNotIn('https://www.asaas.com/', self.app)
-        self.assertNotIn('Link Asaas reservado para quando Bruno o fornecer.', self.app)
+        self.assertIn('https://www.asaas.com/000/c/sn1pse2obv3fpi7w', self.app)
+        self.assertIn('Contribuir é opcional e não condiciona acesso, andamento ou certificado.', self.app)
 
 
 if __name__ == '__main__':

@@ -103,9 +103,8 @@
     section.setAttribute('aria-label', 'Contribuição voluntária e compartilhamento');
     section.appendChild(el('p', 'contribution-message', CONTRIBUTION_MESSAGE));
     const actions = el('div', 'contribution-actions');
-    const contribute = actionButton('Contribuição voluntária', 'button button-primary', () => {});
-    contribute.disabled = true;
-    const note = el('p', 'contribution-link-note', 'Link de contribuição voluntária ainda não informado; contribuir é opcional.');
+    const contribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
+    const note = el('p', 'contribution-link-note', 'Contribuir é opcional e não condiciona acesso, andamento ou certificado.');
     note.id = 'contribution-link-note';
     contribute.setAttribute('aria-describedby', note.id);
     const status = el('p', 'status-line');
