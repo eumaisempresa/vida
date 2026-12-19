@@ -15,7 +15,10 @@ function clientStub(overrides = {}) {
     isOptedIn: () => optedIn,
     clearSession: () => { clientStub.cleared += 1; },
     validateCourseAccess: overrides.validateCourseAccess || (() => Promise.resolve({ valid: true, expiresAt: future })),
-    resumeAccount: () => Promise.resolve({ accountId: 'account-a', expiresAt: future }),
+    requestCourseAccessCode: () => Promise.resolve({ sent: true }),
+    verifyCourseAccessCode: () => Promise.resolve({ accessToken: 'token-a', expiresAt: future }),
+    requestEmailCode: () => Promise.resolve({ sent: true }),
+    confirmEmailCode: () => Promise.resolve({ accountId: 'account-a', expiresAt: future }),
     getContactMaterialsConsent: () => Promise.resolve({ consented: false }),
     consentLearning: () => Promise.resolve(),
     getLearningState: () => Promise.resolve({ found: false }),
@@ -30,6 +33,24 @@ function setup(storage, client, syncOptions = {}) {
   return { dom, mounted };
 }
 const tick = () => new Promise((resolve) => setImmediate(resolve));
+async function resumeAccountV8(mounted) {
+  const panel = mounted.panel;
+  const win = panel.ownerDocument.defaultView;
+  panel.querySelector('[data-send] input[name=email]').value = 'aluno@example.com';
+  panel.querySelector('[data-send]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
+  panel.querySelector('[data-verify] input[name=code]').value = '123456';
+  panel.querySelector('[data-verify]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
+  panel.querySelector('[data-action=temporary]').click();
+  panel.querySelector('[data-action=temporary-resume]').click();
+  await tick();
+  panel.querySelector('[data-action=request-account-code]').click();
+  await tick();
+  panel.querySelector('[data-verify] input[name=code]').value = '654321';
+  panel.querySelector('[data-verify]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
+  await tick(); await tick();
+}
 
 test('logout com cliente real desativa opt-in antes de limpar a sessão sem lançar', () => {
   const client = createClient({ frontId: FRONT_ID, enabled: false });
@@ -172,9 +193,7 @@ test('salvamento confirmado pelo servidor atualiza painel e faixa superior', asy
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   const { dom, mounted } = setup(storage, clientStub());
   try {
-    await tick();
-    mounted.panel.querySelector('[data-action="resume"]').click();
-    await tick();
+    await resumeAccountV8(mounted);
     assert.equal(mounted.panel.querySelector('[data-account-label]').textContent, 'Conta ativa. Books, respostas e textos serão salvos após a sincronização.');
     assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento salvo na conta.');
   } finally {
@@ -193,9 +212,7 @@ test('estado recuperado da conta atualiza a faixa superior após restauração l
     replaceState: (state, isCurrent) => { if (!isCurrent()) return false; local = state; return true; },
   });
   try {
-    await tick();
-    mounted.panel.querySelector('[data-action="resume"]').click();
-    await tick();
+    await resumeAccountV8(mounted);
     assert.deepEqual(local, remote);
     assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento recuperado da conta.');
     assert.match(mounted.panel.querySelector('[data-status]').textContent, /sincronizado/);
@@ -209,9 +226,7 @@ test('falha do servidor mantém a faixa sem confirmação positiva', async () =>
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   const { dom, mounted } = setup(storage, clientStub({ saveLearningState: () => Promise.resolve({ saved: false }) }));
   try {
-    await tick();
-    mounted.panel.querySelector('[data-action="resume"]').click();
-    await tick();
+    await resumeAccountV8(mounted);
     assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento atualizado nesta sessão; aguardando confirmação da conta.');
     assert.match(mounted.panel.querySelector('[data-status]').textContent, /sincronização não confirmada/);
   } finally {

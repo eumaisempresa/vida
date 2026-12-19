@@ -23,7 +23,8 @@ function clientStub(calls) {
     requestCourseAccessCode() { calls.request += 1; return Promise.resolve({ sent: true }); },
     verifyCourseAccessCode() { calls.verify += 1; return Promise.resolve({ accessToken: 'pass-temporary', expiresAt: future }); },
     registerAccount() { calls.register += 1; return Promise.resolve({ accountId: 'account-new', expiresAt: future }); },
-    resumeAccount() { calls.resume += 1; return Promise.resolve({ accountId: 'account-existing', expiresAt: future }); },
+    requestEmailCode(email) { calls.accountRequest += 1; calls.lastEmail = email; return Promise.resolve({ sent: true }); },
+    confirmEmailCode(email, code) { calls.accountConfirm += 1; calls.lastCode = code; return Promise.resolve({ accountId: 'account-existing', expiresAt: future }); },
     getContactMaterialsConsent() { return Promise.resolve({ consented: false }); },
     setContactMaterialsConsent() { calls.materials += 1; return Promise.resolve(); },
     consentLearning() { calls.consent += 1; return Promise.resolve(); },
@@ -46,7 +47,7 @@ test('reentrada temporária preserva progresso, exige consentimento, permite sa�
   const dom = new JSDOM('<!doctype html><section id="root"></section>');
   let reloads = 0;
   dom.window.location.reload = () => { reloads += 1; };
-  const calls = { request: 0, verify: 0, register: 0, resume: 0, consent: 0, save: 0, materials: 0, clear: 0 };
+  const calls = { request: 0, verify: 0, register: 0, accountRequest: 0, accountConfirm: 0, consent: 0, save: 0, materials: 0, clear: 0 };
   const state = { modules: { aula: { concluida: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
   const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), storage: new MapStorage(), frontId: FRONT_ID, client: clientStub(calls), getState: () => state });
   await unlock(mounted);
@@ -78,8 +79,14 @@ test('reentrada temporária preserva progresso, exige consentimento, permite sa�
   panel.querySelector('[data-action=temporary]').click();
   assert.equal(panel.querySelector('[data-temporary-reentry]').hidden, false);
   panel.querySelector('[data-action=temporary-resume]').click();
+  await tick();
+  panel.querySelector('[data-action=request-account-code]').click();
+  await tick();
+  panel.querySelector('[data-verify] input[name=code]').value = '654321';
+  panel.querySelector('[data-verify]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
   await tick(); await tick();
-  assert.equal(calls.resume, 1);
+  assert.equal(calls.accountRequest, 1);
+  assert.equal(calls.accountConfirm, 1);
   assert.equal(state.modules.aula.concluida, true, 'retomada mantém o estado da sessão');
   mounted.destroy(); dom.window.close();
 });

@@ -6,18 +6,23 @@
   'use strict';
 
   const CHANNEL = 'euplus-course-v1';
-  const FRONTS = new Set(['empreender', 'negocio', 'gestor', 'vida', 'missao']);
+  const FRONTS = new Set(['empreender', 'negocio', 'gestor', 'vida', 'missao', 'executivo']);
   // Exact HTTPS origins accepted by the Apps Script bridge.
   const DEFAULT_BRIDGE_ORIGIN = 'https://script.google.com';
-  const AUTH_ACTIONS = new Set(['mfRequestCourseAccessCode', 'mfVerifyCourseAccessCode', 'mfValidateCourseAccess', 'mfRegisterAccount', 'mfResumeAccount']);
+  const AUTH_ACTIONS = new Set(['mfRequestCourseAccessCode', 'mfConfirmCourseAccessCode', 'mfValidateCourseAccess', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode']);
   const PROFILE_KEYS = ['firstName', 'currentRole', 'desiredRole', 'email', 'whatsapp'];
   const PROGRESS_KEYS = ['modules', 'books', 'miniProva'];
   const DELETE_CONFIRMATION = 'APAGAR MULTIFRENTE';
   const ACTIONS = new Set([
-    'mfRequestCourseAccessCode', 'mfVerifyCourseAccessCode', 'mfValidateCourseAccess', 'mfRegisterAccount', 'mfResumeAccount', 'mfLoad',
+    'mfRequestCourseAccessCode', 'mfConfirmCourseAccessCode', 'mfValidateCourseAccess', 'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
     'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSaveCourseProgress',
-    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfIssueCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
   ]);
+  const API_ROUTE_BY_METHOD = Object.freeze({
+    requestCourseAccessCode: 'mfRequestCourseAccessCode', verifyCourseAccessCode: 'mfConfirmCourseAccessCode',
+    requestEmailCode: 'mfRequestEmailCode', confirmEmailCode: 'mfConfirmEmailCode',
+    issueCourseCertificate: 'mfIssueCourseCertificate', issueGuestCourseCertificate: 'mfIssueGuestCourseCertificate'
+  });
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
   function cleanString(value, max) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
@@ -44,19 +49,65 @@
     function flags(value, key) {
       const result = {};
       Object.keys(object(value)).forEach((id) => {
-        const entry = object(value[id]);
-        if (/^\d+$/.test(id) && entry[key] === true) result[String(Number(id))] = { [key]: true };
+        if (!/^\d+$/.test(id)) return;
+        const raw = value[id], entry = object(raw);
+        if (raw === true) { result[String(Number(id))] = { [key]: true }; return; }
+        if (entry[key] !== true) return;
+        const item = { [key]: true };
+        ['text', 'response'].forEach((field) => { if (typeof entry[field] === 'string') item[field] = cleanString(entry[field], 5000); });
+        if (entry.score !== undefined) {
+          const score = Number(entry.score);
+          if (!Number.isFinite(score) || score < 0 || score > 100) throw new Error('Nota inválida.');
+          item.score = score;
+        }
+        result[String(Number(id))] = item;
       });
       return result;
     }
-    const assessments = {};
-    Object.keys(object(source.avaliacoes || source.miniProva)).forEach((id) => {
-      const entry = object((source.avaliacoes || source.miniProva)[id]);
-      if (id === 'mini-prova' && (entry.concluida === true || entry === true)) assessments[id] = { concluida: true };
+    const assessments = {}, rawAssessments = object(source.avaliacoes || source.miniProva);
+    Object.keys(rawAssessments).forEach((id) => {
+      const raw = rawAssessments[id], entry = object(raw);
+      if (id !== 'mini-prova' || !(raw === true || entry.concluida === true)) return;
+      const item = { concluida: true };
+      ['answer', 'justification'].forEach((field) => {
+        if (typeof entry[field] !== 'string') return;
+        item[field] = cleanString(entry[field], 5000);
+        if (field === 'answer' && item[field].length < 150) throw new Error('Resposta da mini-prova deve ter pelo menos 150 caracteres.');
+        if (field === 'justification' && item[field].length < 80) throw new Error('Justificativa deve ter pelo menos 80 caracteres.');
+      });
+      if (entry.score !== undefined) {
+        const score = Number(entry.score);
+        if (!Number.isFinite(score) || score < 0 || score > 100) throw new Error('Nota inválida.');
+        item.score = score;
+      }
+      assessments[id] = item;
     });
     const result = { modulos: flags(source.modulos || source.modules, 'concluido'), books: flags(source.books, 'concluido'), avaliacoes: assessments };
+    Object.keys(result.books).forEach((id) => {
+      const item = result.books[id];
+      if (!item.text && item.response) item.text = item.response;
+      if (!item.text || item.text.length < 80) throw new Error('Cada Book concluído precisa de resposta com pelo menos 80 caracteres.');
+    });
+    if (source.booksText !== undefined) {
+      if (typeof source.booksText !== 'string' || cleanString(source.booksText, 5000).length < 80) throw new Error('Texto de Books insuficiente.');
+      result.booksText = cleanString(source.booksText, 5000);
+    }
+    if (source.evidences !== undefined) {
+      if (typeof source.evidences !== 'string' || cleanString(source.evidences, 5000).length < 80) throw new Error('Evidências insuficientes.');
+      result.evidences = cleanString(source.evidences, 5000);
+    }
     if (source.gestorProfileComplete === true) result.gestorProfileComplete = true;
     return result;
+  }
+  function certificateEvidenceComplete(progress) {
+    const modules = Object.keys(progress.modulos || {}), books = Object.keys(progress.books || {}), exam = progress.avaliacoes && progress.avaliacoes['mini-prova'];
+    return modules.length > 0 && books.length === modules.length
+      && books.every((id) => progress.books[id] && typeof progress.books[id].text === 'string' && progress.books[id].text.length >= 80)
+      && typeof progress.booksText === 'string' && progress.booksText.length >= 80
+      && typeof progress.evidences === 'string' && progress.evidences.length >= 80
+      && exam && exam.concluida === true && typeof exam.answer === 'string' && exam.answer.length >= 150
+      && typeof exam.justification === 'string' && exam.justification.length >= 80
+      && Number.isFinite(exam.score) && exam.score >= 70;
   }
   function validCourse(courseId) { return cleanString(courseId, 120).length > 0; }
   function payloadBase(sessionToken, frontId, courseId) {
@@ -252,28 +303,26 @@
     function requestCourseAccessCode(email) {
       const clean = cleanString(email, 254).toLowerCase();
       if (!clean) return Promise.reject(new Error('Informe seu e-mail.'));
-      return transport.request('mfRequestCourseAccessCode', { email: clean, frontId: settings.frontId });
+      return transport.request(API_ROUTE_BY_METHOD.requestCourseAccessCode, { email: clean, frontId: settings.frontId });
     }
     function verifyCourseAccessCode(email, code) {
       const cleanEmail = cleanString(email, 254).toLowerCase(), cleanCode = cleanString(code, 12).replace(/\s/g, '');
       if (!cleanEmail || !/^\d{6}$/.test(cleanCode)) return Promise.reject(new Error('Informe o e-mail e o código de 6 dígitos.'));
-      return transport.request('mfVerifyCourseAccessCode', { email: cleanEmail, code: cleanCode, frontId: settings.frontId });
+      return transport.request(API_ROUTE_BY_METHOD.verifyCourseAccessCode, { email: cleanEmail, code: cleanCode, frontId: settings.frontId });
     }
     function validateCourseAccess(accessToken) {
       const clean = cleanString(accessToken, 4096);
       if (!clean) return Promise.resolve({ valid: false });
       return transport.request('mfValidateCourseAccess', { accessToken: clean, frontId: settings.frontId });
     }
-    function registerAccount(accessToken, profile, saveProgressConsent) {
+    function registerAccount(accessToken, profile, saveProgressConsent, newsConsent) {
       const generation = sessionGeneration, clean = whitelistProfile(profile);
       if (saveProgressConsent !== true) return Promise.reject(new Error('Confirme que deseja salvar o andamento para criar a conta.'));
       if (!clean.firstName || !clean.currentRole || !clean.desiredRole || !clean.email) return Promise.reject(new Error('Informe nome, cargos e o e-mail que foi validado.'));
-      return transport.request('mfRegisterAccount', { accessToken: cleanString(accessToken, 4096), frontId: settings.frontId, profile: clean, saveProgressConsent: true }).then((result) => rememberAccount(result, generation));
+      return transport.request('mfRegisterAccount', { accessToken: cleanString(accessToken, 4096), frontId: settings.frontId, profile: clean, saveProgressConsent: true, newsConsent: newsConsent === true }).then((result) => rememberAccount(result, generation));
     }
-    function resumeAccount(accessToken) {
-      const generation = sessionGeneration;
-      return transport.request('mfResumeAccount', { accessToken: cleanString(accessToken, 4096), frontId: settings.frontId }).then((result) => rememberAccount(result, generation));
-    }
+    function requestEmailCode(email) { const clean = cleanString(email, 254).toLowerCase(); if (!clean) return Promise.reject(new Error('Informe seu e-mail.')); return transport.request(API_ROUTE_BY_METHOD.requestEmailCode, { email: clean }); }
+    function confirmEmailCode(email, code) { const clean = cleanString(email, 254).toLowerCase(), c = cleanString(code, 12).replace(/\s/g, ''); if (!clean || !/^\d{6}$/.test(c)) return Promise.reject(new Error('Informe o e-mail e o código de 6 dígitos.')); const generation = sessionGeneration; return transport.request(API_ROUTE_BY_METHOD.confirmEmailCode, { email: clean, code: c }).then((result) => rememberAccount(result, generation)); }
     function load() { const generation = sessionGeneration; return call('mfLoad', { sessionToken }).then((result) => rememberAccount(result, generation)); }
     function saveProfile(profile, preferences) {
       const clean = whitelistProfile(profile);
@@ -296,13 +345,25 @@
     function saveLearningState(state, expectedRevision) {
       return call('mfSaveLearningState', { sessionToken, frontId: settings.frontId, expectedRevision: expectedRevision == null ? 0 : expectedRevision, state, consent: true });
     }
-    function issueCourseCertificate(courseId, derivedMarkers) {
-      const clean = whitelistProgress(derivedMarkers);
-      if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão derivada localmente; não aceite um indicador livre.'));
-      const expected = Object.keys(clean.modulos).length > 0 && Object.keys(clean.books).length === Object.keys(clean.modulos).length && clean.avaliacoes['mini-prova'] && clean.avaliacoes['mini-prova'].concluida === true;
-      if (!expected) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão real de módulos, Books e mini-prova.'));
-      if (settings.frontId === 'gestor' && courseId === 'curso-06' && clean.gestorProfileComplete !== true) return Promise.reject(new Error('Certificado Gestor curso-06 exige o perfil especial concluído.'));
-      return saveCourseProgress(courseId, clean).then(() => call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { consent: true, idempotencyKey: 'certificate-' + settings.frontId + '-' + cleanString(courseId, 120) })));
+    function issueCourseCertificate(courseId, printedName, certificateConsent, progress) {
+      const fullName = cleanString(printedName, 120);
+      if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
+      if (fullName.split(/\s+/).filter(Boolean).length < 2) return Promise.reject(new Error('Informe o nome completo para o certificado.'));
+      if (!progress || typeof progress !== 'object') return Promise.reject(new Error('Prova de progresso ausente; certificado bloqueado.'));
+      let clean;
+      try { clean = whitelistProgress(progress); } catch (error) { return Promise.reject(error); }
+      if (!certificateEvidenceComplete(clean)) return Promise.reject(new Error('Certificado bloqueado: conclua todos os módulos, Books, evidências e a mini-prova com pelo menos 70%.'));
+      return saveCourseProgress(courseId, clean).then(() => call(API_ROUTE_BY_METHOD.issueCourseCertificate, Object.assign(coursePayload(courseId), { printedName: fullName, certificateConsent: true })));
+    }
+    function issueGuestCourseCertificate(courseId, printedName, accessToken, progress, certificateConsent) {
+      const fullName = cleanString(printedName, 120), token = cleanString(accessToken, 4096);
+      if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
+      if (fullName.split(/\s+/).filter(Boolean).length < 2) return Promise.reject(new Error('Informe o nome completo para o certificado.'));
+      if (!token || !validCourse(courseId)) return Promise.reject(new Error('Passe de acesso e curso válidos são necessários.'));
+      let clean;
+      try { clean = whitelistProgress(progress); } catch (error) { return Promise.reject(error); }
+      if (!certificateEvidenceComplete(clean)) return Promise.reject(new Error('Certificado bloqueado: conclua todos os módulos, Books, evidências e a mini-prova com pelo menos 70%.'));
+      return transport.request(API_ROUTE_BY_METHOD.issueGuestCourseCertificate, { accessToken: token, frontId: settings.frontId, courseId: cleanString(courseId, 120), printedName: fullName, progress: clean, certificateConsent: true });
     }
     function validateCourseCertificate(serial) { return call('mfValidateCourseCertificate', { serial: cleanString(serial, 120) }); }
     function deleteMultiFrontData(confirmation) {
@@ -314,7 +375,7 @@
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestCourseAccessCode, verifyCourseAccessCode, validateCourseAccess, registerAccount, resumeAccount, load, saveProfile, setContactMaterialsConsent, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestCourseAccessCode, verifyCourseAccessCode, validateCourseAccess, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setContactMaterialsConsent, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, issueGuestCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
-  return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, whitelistProfile, whitelistProgress, createTransport, createClient };
+  return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, API_ROUTE_BY_METHOD, SUPPORTED_ACTIONS: Array.from(ACTIONS), whitelistProfile, whitelistProgress, createTransport, createClient };
 });
