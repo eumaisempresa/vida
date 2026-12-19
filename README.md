@@ -6,9 +6,9 @@ Portal de aprendizagem aplicada para clareza pessoal, organização, desenvolvim
 
 Os cursos partem da observação da vida real e avançam por autoconhecimento, valores e escolhas, visão de vida, organização pessoal, atenção, hábitos, vínculos, aprendizagem, cuidado responsável e transições. Cada curso tem carga estimada de nove horas: sete sessões de aproximadamente 50–60 minutos e uma entrega final aplicada de 1–2 horas. A estimativa considera leitura/reflexão, atividade, registro escrito no Book e quiz; o tempo real varia conforme o contexto e o ritmo de cada pessoa.
 
-Os sete registros de cada Book podem ser preenchidos e impressos em conjunto. A página “Meu volume” reúne os Books dos dez cursos em um volume imprimível. A mini-prova exige resposta própria de pelo menos 150 caracteres, justificativa de 80 caracteres e revisão dos três critérios. O certificado só aparece após os sete testes, sete registros de Book com pelo menos 80 caracteres e a mini-prova completa. É um registro local de conclusão, não diploma ou credencial oficial.
+Os sete registros de cada Book podem ser preenchidos e impressos em conjunto. A página “Meu volume” reúne os Books dos dez cursos em um volume imprimível. A mini-prova exige resposta própria de pelo menos 150 caracteres, justificativa de 80 caracteres e revisão dos três critérios. A tela de certificado exige os requisitos e consentimento explícito desmarcado por padrão, mas a emissão/impressão/exportação permanece bloqueada sem serviço de validação ativo. Nenhum registro permanente falso é criado.
 
-O progresso e os Books são salvos no navegador (`euplus.vida.progress.v1`) e podem ser baixados como cópia JSON. Ainda não há sincronização em nuvem; os dados permanecem locais até a definição de uma URL de backend.
+O conteúdo abre diretamente, sem código de e-mail ou passe. O progresso e os Books podem ficar no navegador (`euplus.vida.progress.v1`) e ser baixados como cópia JSON. A sincronização de conta está desligada nesta cópia e não é anunciada como disponível; atualizações por e-mail são opt-in separado. Certificados e registros permanentes ficam bloqueados até backend de validação ativo e testado. A fonte única de privacidade AILs é https://ails.eumaisempresa.com.br/privacidade/.
 
 ## Abrir localmente
 

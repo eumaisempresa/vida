@@ -1,4 +1,4 @@
-/* EU+ Access UI — código temporário obrigatório; cadastro e salvamento opcionais. */
+/* EU+ Access UI — acesso ao conteúdo é aberto; cadastro e sincronização são opcionais. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -150,10 +150,10 @@
     var doc = root.ownerDocument, panel = doc.createElement('section');
     panel.className = 'euplus-sync-panel euplus-access-panel'; panel.setAttribute('aria-labelledby', 'euplus-sync-title');
     panel.innerHTML = '<div class="euplus-sync-head"><div><p class="euplus-eyebrow">EU+ · acesso à trilha</p><h2 id="euplus-sync-title"></h2></div><span class="euplus-account-badge" data-badge hidden></span></div>' +
-      '<p class="euplus-lead">Formação aberta, sem cobrança. O certificado não exige pagamento. Para acessar, confirme seu e-mail com um código de uso único.</p>' +
-      '<p class="euplus-help">O código expira em 10 minutos e é de uso único. Se não chegar, confira o spam/lixo eletrônico e solicite outro após 60 segundos; o novo substitui o anterior.</p>' +
-      '<p class="euplus-notice">O passe vale 60 dias a partir da primeira validação. Se perder a sessão enquanto estiver ativo, solicite e valide novo código para recuperar o acesso sem alterar o vencimento; depois de vencido, validar outro código inicia novo passe. Sem cadastro, Books, respostas, textos e progresso ficam somente nesta sessão; não enviamos novidades.</p>' +
-      '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> salve seu progresso, Books, respostas e textos na conta para retomar depois. Você também pode escolher, separadamente, receber novidades e novos materiais por e-mail.</p>' +
+      '<p class="euplus-lead">Formação aberta, sem cobrança e sem código de e-mail ou passe para acessar o conteúdo.</p>' +
+      '<p class="euplus-help">O cadastro é opcional. Nesta cópia, não há backend de validação/sincronização comprovado; não afirmamos salvar progresso ou trabalhos.</p>' +
+      '<p class="euplus-notice">O conteúdo permanece aberto sem passe. Books, respostas, textos e progresso ficam somente neste navegador quando o backend não está ativo; atualizações por e-mail não são ativadas por padrão.</p>' +
+      '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> só afirmaremos salvamento em conta quando a integração estiver ativa e testada. Atualizações e novos materiais exigem opt-in separado.</p>' +
       '<div data-access-flow><form data-send><label>E-mail para receber o código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="euplus-primary">Solicitar código</button></form>' +
       '<div class="euplus-form-actions" data-entry-choices><button type="button" class="euplus-secondary" data-action="use-existing-code">Já tenho um código</button><button type="button" class="euplus-secondary" data-action="existing-account">Já tenho cadastro? Entrar</button></div>' +
       '<form data-verify hidden><p class="euplus-help" data-verify-intro>Digite o e-mail usado no pedido e o código de 6 dígitos que você recebeu.</p><label>E-mail do código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><label>Código recebido<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><div class="euplus-form-actions"><button type="submit" class="euplus-primary" data-verify-submit>Validar e liberar acesso</button><button type="button" class="euplus-secondary" data-action="resend-guest-code">Solicitar outro código</button><button type="button" class="euplus-secondary" data-action="request-account-code">Solicitar código de login</button><button type="button" class="euplus-secondary" data-action="back-to-access">Voltar</button></div></form></div>' +
@@ -248,7 +248,7 @@
       verifyEmailInput.value = text(initialEmail || emailInput.value, 254).toLowerCase();
       verifyForm.elements.code.value = '';
       panel.querySelector('[data-verify-intro]').textContent = resumeIntent
-        ? 'Entre com o e-mail do seu cadastro e o código de uso único que você já recebeu.'
+        ? 'Entre com o e-mail do seu cadastro e o código de login que você já recebeu.'
         : 'Digite o e-mail usado para solicitar o código e o código de 6 dígitos que você já recebeu.';
       panel.querySelector('[data-verify-submit]').textContent = resumeIntent
         ? 'Validar código e retomar meu cadastro'

@@ -2,9 +2,15 @@
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
-  var enabled = root.EUPlusMF_STAGING_ENABLED === true && root.location.origin === root.EUPlusMF_SITE_ORIGIN;
+  var enabled = false; // A integração legada por código não pode ser reativada sem uma implementação nova e validada.
   function mount() {
-    if (!rootNode || !root.EUPlusSyncUI || !root.EUPlusCourseClient || !root.EUPlusFrontStagingBridge || rootNode.dataset.mounted === 'true') return;
+    if (!rootNode || rootNode.dataset.mounted === 'true') return;
+    if (!enabled) {
+      rootNode.dataset.mounted = 'true';
+      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Cadastro opcional</h2><p>O conteúdo está aberto sem código por e-mail e sem passe de 60 dias. Nesta cópia, não há backend ativo e validado para criar contas ou sincronizar progresso e trabalhos.</p><p>Salvar progresso e trabalhos em conta dependerá de cadastro opcional com consentimento explícito quando a integração estiver disponível; atualizações e novidades exigem opt-in separado.</p></section>';
+      return;
+    }
+    if (!root.EUPlusSyncUI || !root.EUPlusCourseClient || !root.EUPlusFrontStagingBridge) return;
     rootNode.dataset.mounted = 'true';
     var bridge = root.EUPlusFrontStagingBridge;
     var legacyRoot = document.getElementById('euplus-legacy-recovery');
@@ -33,7 +39,11 @@
     });
     if (!enabled) {
       var status = mounted.panel.querySelector('[data-status]');
-      if (status) status.textContent = root.location.origin === root.EUPlusMF_SITE_ORIGIN ? 'Acesso por código ainda não configurado nesta cópia.' : 'Acesso por código disponível somente no domínio oficial EU+.';
+      if (status) status.textContent = 'Cadastro e sincronização estão indisponíveis nesta cópia: o backend não está ativo/comprovado. O conteúdo continua aberto sem código ou passe.';
+      ['[data-access-flow]', '[data-options]', '[data-temporary-reentry]', '[data-register]', '[data-account]'].forEach(function (selector) {
+        var node = mounted.panel.querySelector(selector);
+        if (node) node.hidden = true;
+      });
     }
   }
   root.addEventListener('euplus:front-ready', mount, { once: true });

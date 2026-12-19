@@ -17,7 +17,7 @@
   const app = document.getElementById('app');
   const saveStatus = document.getElementById('save-status');
   let courses = [];
-  let accessMode = 'locked';
+  let accessMode = 'temporary';
   let accountIdentity = null;
   let state = emptyState();
 
@@ -32,9 +32,9 @@
     if (accessMode === 'account') {
       // Progresso de conta só é persistido pelo servidor após consentimento e confirmação.
       // A chave histórica local não é associada a uma identidade verificada: não ler nem gravar nela.
-      saveStatus.textContent = message || 'Andamento atualizado nesta sessão; aguardando confirmação da conta.';
+      saveStatus.textContent = message || 'Andamento atualizado somente neste navegador; cadastro opcional não está conectado a um backend nesta cópia.';
     } else {
-      saveStatus.textContent = accessMode === 'temporary' ? 'Andamento disponível apenas nesta sessão; cadastre-se para salvar na conta.' : 'Valide seu e-mail para acessar a trilha.';
+      saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam somente neste navegador nesta cópia.';
     }
     dispatchLearningChange('persist');
   }
@@ -104,7 +104,7 @@
     section.appendChild(el('p', 'contribution-message', CONTRIBUTION_MESSAGE));
     const actions = el('div', 'contribution-actions');
     const contribute = link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w', 'button button-primary');
-    const note = el('p', 'contribution-link-note', 'Contribuir é opcional e não condiciona acesso, andamento ou certificado.');
+    const note = el('p', 'contribution-link-note', 'A contribuição é opcional e não condiciona acesso, andamento ou certificado.');
     note.id = 'contribution-link-note';
     contribute.setAttribute('aria-describedby', note.id);
     const status = el('p', 'status-line');
@@ -363,7 +363,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `No acesso temporário, a resposta fica só nesta sessão; para retomar depois, crie uma conta e aceite salvar o progresso. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `Nesta cópia, a resposta fica somente neste navegador; o cadastro não está conectado a um backend comprovado. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -510,7 +510,7 @@
   function renderBook(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
-    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. No acesso temporário, elas ficam só nesta sessão; com conta e consentimento, são salvas na conta. Você também pode imprimir ou salvar em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Nesta cópia, elas ficam somente neste navegador. Você também pode imprimir ou salvar o Book em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -652,109 +652,28 @@
     const wrap = el('div', 'certificate-wrap');
     const progress = courseProgress(course);
     const heading = el('div', 'no-print');
-    heading.append(el('p', 'eyebrow', 'EU+ VIDA · RECONHECIMENTO'), el('h1', '', 'Certificado de Formação da Vida'), el('p', '', `Para preparar o registro de ${course.title}, aprove os sete testes, escreva ao menos ${MIN_BOOK_CHARS} caracteres em cada atividade do Book e conclua a mini-prova com entrega, justificativa e os três critérios marcados.`));
+    heading.append(el('p', 'eyebrow', 'EU+ VIDA · RECONHECIMENTO'), el('h1', '', 'Registro de conclusão'), el('p', '', `Para solicitar o certificado de ${course.title}, conclua os sete testes, os sete registros do Book e a mini-prova.`));
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisitos'), el('p', '', `${progress.modules} de 7 testes de módulo aprovados.`), el('p', '', `${progress.books} de 7 registros do Book com pelo menos ${MIN_BOOK_CHARS} caracteres.`), el('p', '', `Mini-prova escrita: ${progress.assessment ? 'concluída' : 'pendente'}.`));
-    const status = el('p', progress.complete ? 'feedback' : 'feedback error', progress.complete ? 'Requisitos concluídos nesta trilha. Informe o nome para preparar o certificado.' : 'Continue pelo curso: complete os testes, os registros escritos do Book e a mini-prova.');
-    req.appendChild(status);
-    wrap.append(heading, req);
+    if (!progress.complete) req.appendChild(el('p', 'feedback error', 'Continue pelo curso para concluir os requisitos.'));
     if (progress.complete) {
       const form = el('section', 'panel no-print');
-      const label = el('label', 'field-label', 'Nome para o certificado');
-      label.htmlFor = `certificate-name-${course.course_id}`;
-      const input = el('input', 'text-input');
-      input.id = label.htmlFor;
-      input.type = 'text';
-      input.autocomplete = 'name';
-      input.value = state.certificates[course.course_id]?.name || '';
-      const certStatus = el('p', 'status-line');
-      const paper = el('section', 'certificate-paper print-document hidden');
-      paper.setAttribute('aria-label', 'Certificado de Formação da Vida');
-      const print = actionButton('Imprimir ou salvar em PDF', 'button button-secondary', () => window.print());
-      print.classList.add('hidden');
-      function updatePaper(certificate) {
-        const completionDate = new Date(certificate.completedAt || new Date().toISOString());
-        const watermark = el('div', 'certificate-watermark');
-        watermark.setAttribute('aria-hidden', 'true');
-        const wordmark = el('span', 'watermark-eu', 'EU');
-        wordmark.appendChild(el('sup', 'watermark-plus', '+'));
-        watermark.appendChild(wordmark);
-        const signature = el('div', 'certificate-signature');
-        signature.append(el('img', 'signature-image', ''), el('strong', '', 'Bruno Vieira'), el('span', '', 'Administrador · CRA-ES 28692'), el('span', '', 'Registro em 22/09/2020'));
-        signature.querySelector('img').src = 'assets/bruno-vieira-signature.png';
-        signature.querySelector('img').alt = 'Assinatura de Bruno Vieira';
-        const verify = el('div', 'certificate-verification');
-        verify.append(el('div', '', 'Código de verificação: reservado para geração pelo Apps Script'), el('div', '', 'Página de validação: reservada para o Apps Script'));
-        paper.replaceChildren(
-          watermark,
-          el('p', 'certificate-title', 'Registro de conclusão · trilha de formação'),
-          el('h1', '', 'Certificado de Formação da Vida'),
-          el('p', 'certificate-track', `Curso: ${course.title}`),
-          el('p', '', 'Registramos que'),
-          el('p', 'certificate-name', certificate.name),
-          el('p', '', 'concluiu as atividades formativas do curso'),
-          el('p', 'certificate-course', course.title),
-          el('p', 'certificate-workload', `Carga horária estimada: ${Number(course.estimated_workload_hours) || 9} horas · 7 módulos`),
-          el('p', 'certificate-date', `Data de conclusão registrada: ${completionDate.toLocaleDateString('pt-BR')}`),
-          signature,
-          verify,
-          el('p', 'certificate-legal', 'Certificado emitido nos termos do art. 42 da Lei nº 9.394/1996 (LDB).'),
-          el('p', 'certificate-footnote', 'Registro de conclusão de curso. Não é credencial acadêmica oficial, não equivale a diploma, não implica credenciamento pelo MEC e não habilita ao exercício profissional.')
-        );
-      }
-      const learning = el('section', 'learning-record print-document');
-      learning.append(el('p', 'eyebrow', 'REGISTRO DE APRENDIZAGEM · 7 MÓDULOS'), el('h2', '', 'O que foi aprendido em cada módulo'), el('p', '', `Curso: ${course.title}`));
-      const list = el('div', 'learning-list');
-      course.modules.forEach((module) => {
-        const row = el('article', 'learning-row');
-        row.append(el('span', 'learning-number', String(module.number).padStart(2, '0')));
-        row.append(el('div', '', el('h3', '', module.title), el('p', '', module.outcome)));
-        list.appendChild(row);
+      const label = el('label', 'field-label', 'Nome completo impresso');
+      const input = el('input', 'text-input'); input.type = 'text'; input.id = `certificate-name-${course.course_id}`; input.autocomplete = 'name'; label.htmlFor = input.id;
+      const consentLabel = el('label', 'euplus-consent-check');
+      const consent = document.createElement('input'); consent.type = 'checkbox'; consent.id = `certificate-consent-${course.course_id}`; consent.checked = false;
+      consentLabel.append(consent, el('span', '', 'Li e concordo com o uso do meu nome completo impresso, curso, data, código de verificação e status para o registro permanente e consulta pública mascarada.'));
+      const status = el('p', 'status-line');
+      const issue = actionButton('Solicitar certificado', 'button button-primary', () => {
+        if (!consent.checked) { status.textContent = 'Marque o consentimento explícito para solicitar o certificado.'; return; }
+        if (input.value.trim().split(/\s+/).filter(Boolean).length < 2) { status.textContent = 'Informe o nome completo.'; input.focus(); return; }
+        status.textContent = 'A emissão está bloqueada: o serviço de validação precisa ser ativado antes de gerar, imprimir ou exportar um certificado.';
       });
-      learning.appendChild(list);
-      learning.appendChild(el('p', 'learning-note', 'Este registro acompanha o certificado de formação e descreve os resultados de aprendizagem do curso selecionado.'));
-      const preparedInvitation = contributionInvitation();
-      preparedInvitation.classList.remove('no-print');
-      preparedInvitation.classList.add('hidden');
-      learning.appendChild(preparedInvitation);
-      function prepare() {
-        const name = input.value.trim();
-        if (name.length < 3) { certStatus.textContent = 'Informe um nome com pelo menos 3 caracteres.'; input.focus(); return; }
-        recordCompletionDates();
-        const current = state.certificates[course.course_id] || {};
-        const certificate = { ...current, name, completedAt: current.completedAt || new Date().toISOString(), prepared: true, preparedAt: new Date().toISOString() };
-        state.certificates[course.course_id] = certificate;
-        persist('Registro de conclusão preparado neste navegador.');
-        updatePaper(certificate);
-        paper.classList.remove('hidden');
-        learning.classList.remove('hidden');
-        preparedInvitation.classList.remove('hidden');
-        print.classList.remove('hidden');
-        certStatus.textContent = 'Certificado preparado. Agora você pode imprimir ou salvar em PDF.';
-      }
-      const show = actionButton('Preparar certificado', 'button button-primary', prepare);
-      input.addEventListener('input', () => {
-        const current = state.certificates[course.course_id] || {};
-        state.certificates[course.course_id] = { ...current, name: input.value, prepared: false };
-        paper.classList.add('hidden'); learning.classList.add('hidden'); preparedInvitation.classList.add('hidden'); print.classList.add('hidden');
-        certStatus.textContent = 'O nome foi alterado. Prepare novamente o certificado atualizado.';
-        persist();
-      });
-      form.append(label, input, el('p', 'field-help', 'No acesso temporário, o nome fica só nesta sessão; com conta, fica salvo conforme seu consentimento. O código e a página de validação permanecem reservados para integração futura com Apps Script.'), el('div', 'actions-row no-print'));
-      form.querySelector('.actions-row').append(show, print);
-      form.appendChild(certStatus);
-      preparedInvitation.classList.add('hidden');
-      wrap.append(form, paper, learning);
-      const savedCertificate = state.certificates[course.course_id];
-      if (savedCertificate?.prepared && savedCertificate.name) {
-        updatePaper(savedCertificate); paper.classList.remove('hidden'); learning.classList.remove('hidden'); preparedInvitation.classList.remove('hidden'); print.classList.remove('hidden'); certStatus.textContent = 'Certificado preparado. Você pode imprimir ou salvar em PDF.';
-      }
-    }
-    const nav = el('div', 'actions-row no-print');
-    nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha de formação', '#trilha'));
-    wrap.appendChild(nav);
-    page.appendChild(wrap);
-    setMain(page);
+      form.append(label, input, consentLabel, el('p', 'field-help', 'Nesta cópia não há backend de validação ativo comprovado. Nenhum certificado, código ou registro permanente será criado localmente.'), issue, status);
+      wrap.append(heading, req, form);
+    } else wrap.append(heading, req);
+    const nav = el('div', 'actions-row no-print'); nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha de formação', '#trilha')); wrap.appendChild(nav);
+    page.appendChild(wrap); setMain(page);
   }
 
   function renderVolume() {
@@ -804,12 +723,7 @@
   }
 
   function render() {
-    if (accessMode === 'locked') {
-      const page = el('section', 'loading-panel');
-      page.append(el('p', 'eyebrow', document.title.split('—')[0].trim().toUpperCase()), el('h1', '', 'Confirme seu e-mail para acessar'), el('p', '', 'A trilha só será liberada depois da validação do código temporário enviado ao seu e-mail. Não haverá cobranças.'));
-      setMain(page);
-      return;
-    }
+
     if (!courses.length) {
       const page = el('section', 'loading-panel');
       page.append(el('p', 'eyebrow', 'EU+'), el('h1', '', 'Preparando sua trilha'), el('p', '', 'Os cursos e materiais estão sendo carregados.'));
@@ -859,7 +773,7 @@
   function updateAccountControls() {
     exportButton.hidden = accessMode !== 'account';
     clearButton.hidden = accessMode !== 'account';
-    saveStatus.textContent = accessMode === 'account' ? 'Seu andamento é associado à conta EU+ após o consentimento.' : accessMode === 'temporary' ? 'Andamento disponível apenas nesta sessão; não é salvo.' : 'Valide seu e-mail para acessar a trilha.';
+    saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam somente neste navegador nesta cópia.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Vida', state: getLearningState() }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -915,7 +829,7 @@
     normalizeLegacy: normalizeLegacyState
   };
   function loadCurriculum() {
-    if (accessMode === 'locked' || curriculumLoading) return;
+    if (curriculumLoading) return;
     if (curriculumLoaded) { render(); return; }
     curriculumLoading = true;
     fetch('./data/cursos.json')
@@ -947,7 +861,7 @@
   window.addEventListener('euplus:access-mode-changed', (event) => {
     const detail = event.detail || {};
     if (detail.frontId && detail.frontId !== 'vida') return;
-    const nextMode = detail.mode === 'account' || detail.mode === 'temporary' ? detail.mode : 'locked';
+    const nextMode = detail.mode === 'account' ? 'account' : 'temporary';
     const nextIdentity = typeof detail.identityKey === 'string' ? detail.identityKey : '';
     if (accessMode === 'account' && nextMode !== 'account') {
       clearLearningState('A sessão da conta foi encerrada; o estado local foi limpo.');
@@ -963,10 +877,11 @@
     // a previously visible Book (or any other learning screen) in the main area.
     render();
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Andamento local pronto; sincronização da conta pendente.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Andamento disponível apenas nesta sessão; não é salvo.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam somente neste navegador nesta cópia.';
     loadCurriculum();
   });
   updateAccountControls();
   render();
+  loadCurriculum();
   window.dispatchEvent(new CustomEvent('euplus:front-ready'));
 })();
