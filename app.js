@@ -395,6 +395,9 @@
     const legend = el('legend', '', module.quiz.question);
     fieldset.appendChild(legend);
     const saved = moduleState(course.course_id, module.number);
+    const pendingNotice = el('p', 'status-line pending-test-notice', 'Teste do módulo pendente. Você pode avançar sem concluí-lo; os testes dos módulos são exigidos apenas para elegibilidade ao certificado.');
+    pendingNotice.setAttribute('role', 'note');
+    pendingNotice.hidden = saved.passed === true;
     const hasPriorAnswer = saved.selected !== undefined && saved.selected !== null;
     const quizOrder = EUPlusProgress.isValidOptionOrder(saved.order, module.quiz.options.length)
       ? saved.order
@@ -441,6 +444,7 @@
       feedback.textContent = correct ? `Resposta adequada. ${module.quiz.explanation}` : `Ainda não. ${module.quiz.explanation} Revise a microaula e tente outra opção.`;
       const index = side.querySelector('.module-status');
       if (index) index.textContent = passed ? 'Módulo concluído' : 'Teste pendente';
+      if (correct) pendingNotice.hidden = true;
       if (correct) checked.focus();
     });
     const submit = form.querySelector('button');
@@ -450,6 +454,7 @@
     side.appendChild(moduleStatus);
     layout.append(main, side);
     wrap.appendChild(layout);
+    wrap.appendChild(pendingNotice);
 
     const nav = el('div', 'actions-row no-print');
     const prev = course.modules.find((item) => item.number === module.number - 1);
