@@ -29,7 +29,7 @@ class AccessPolicyTests(unittest.TestCase):
 
     def test_backend_is_disabled_and_copy_is_transparent(self):
         self.assertIn("EUPlusMF_STAGING_ENABLED = false", self.config)
-        self.assertIn("não há backend de validação/sincronização comprovado", self.sync)
+        self.assertIn("não há salvamento em conta confirmado e não afirmamos salvar trabalhos remotamente", self.sync)
         self.assertIn("só afirmaremos salvamento em conta quando a integração estiver ativa e testada", self.sync)
         self.assertIn("opt-in separado", self.index)
         self.assertIn("ails.eumaisempresa.com.br/privacidade/", self.index)

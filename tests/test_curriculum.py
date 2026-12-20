@@ -122,7 +122,7 @@ class VidaCurriculumTests(unittest.TestCase):
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)
         self.assertIn("if (saved.passed) return;", app)
         self.assertIn("conteúdo abre diretamente", index.lower())
-        self.assertIn("não promete salvamento", index.lower())
+        self.assertIn("não há salvamento em conta confirmado", index.lower())
 
     def test_footer_links_ecosystem_and_all_published_tracks(self):
         index = (ROOT / "index.html").read_text(encoding="utf-8")
