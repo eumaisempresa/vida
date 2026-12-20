@@ -267,7 +267,7 @@
       top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
       card.append(top, el('h3', '', course.title), el('p', '', course.summary));
       const mini = el('div', 'progress-mini');
-      const activityStatus = progress.complete ? 'Todas as atividades concluídas · certificado liberado' : `${progress.books}/7 atividades do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`;
+      const activityStatus = progress.complete ? 'Atividades concluídas. O certificado ainda não está disponível para emissão.' : `${progress.books}/7 atividades do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`;
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
       card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
       grid.appendChild(card);
