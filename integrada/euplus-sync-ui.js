@@ -151,8 +151,8 @@
     panel.className = 'euplus-sync-panel euplus-access-panel'; panel.setAttribute('aria-labelledby', 'euplus-sync-title');
     panel.innerHTML = '<div class="euplus-sync-head"><div><p class="euplus-eyebrow">EU+ · acesso à trilha</p><h2 id="euplus-sync-title"></h2></div><span class="euplus-account-badge" data-badge hidden></span></div>' +
       '<p class="euplus-lead">Formação aberta, sem cobrança e sem código de e-mail ou passe para acessar o conteúdo.</p>' +
-      '<p class="euplus-help">O cadastro é opcional. O andamento fica neste navegador; não há salvamento em conta confirmado e não afirmamos salvar trabalhos remotamente.</p>' +
-      '<p class="euplus-notice">O conteúdo permanece aberto sem passe. Books, respostas, textos e progresso ficam neste navegador; atualizações por e-mail não são ativadas por padrão.</p>' +
+      '<p class="euplus-help">O cadastro é opcional. Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.</p>' +
+      '<p class="euplus-notice">O conteúdo permanece aberto sem passe. Books, respostas, textos e progresso ficam apenas durante esta sessão; se fechar ou recarregar esta página, podem se perder. Atualizações por e-mail são um opt-in separado.</p>' +
       '<p class="euplus-notice euplus-register-benefit"><strong>Cadastro opcional:</strong> só afirmaremos salvamento em conta quando a integração estiver ativa e testada. Atualizações e novos materiais exigem opt-in separado.</p>' +
       '<div data-access-flow><form data-send><label>E-mail para receber o código<input name="email" type="email" autocomplete="email" maxlength="254" required></label><button type="submit" class="euplus-primary">Solicitar código</button></form>' +
       '<div class="euplus-form-actions" data-entry-choices><button type="button" class="euplus-secondary" data-action="use-existing-code">Já tenho um código</button><button type="button" class="euplus-secondary" data-action="existing-account">Já tenho cadastro? Entrar</button></div>' +
