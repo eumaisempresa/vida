@@ -34,7 +34,7 @@
       // A chave histórica local não é associada a uma identidade verificada: não ler nem gravar nela.
       saveStatus.textContent = message || 'Andamento atualizado neste navegador; o salvamento em conta não está confirmado.';
     } else {
-      saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam neste navegador.';
+      saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam apenas enquanto esta página está aberta; ao recarregar ou fechar, você pode perder o que não exportou.';
     }
     dispatchLearningChange('persist');
   }
@@ -364,7 +364,7 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica neste navegador; o salvamento em conta não está confirmado. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookHelp = el('p', 'field-help', `A resposta fica apenas enquanto esta página está aberta e pode ser perdida ao recarregar ou fechar; o salvamento em conta está indisponível. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -517,7 +517,7 @@
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
-    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Elas ficam neste navegador enquanto você estuda. Você também pode imprimir ou salvar o Book em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Elas ficam apenas enquanto esta página está aberta e podem ser perdidas ao recarregar ou fechar. Você também pode imprimir ou salvar o Book em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -780,7 +780,7 @@
   function updateAccountControls() {
     exportButton.hidden = accessMode !== 'account';
     clearButton.hidden = accessMode !== 'account';
-    saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam neste navegador.';
+    saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam apenas enquanto esta página está aberta; ao recarregar ou fechar, você pode perder o que não exportou.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Vida', state: getLearningState() }, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -811,7 +811,7 @@
     document.querySelectorAll('.print-value-source').forEach((field) => field.classList.remove('print-value-source'));
   });
   window.addEventListener('hashchange', () => {
-    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível neste dispositivo durante o acesso.';
+    if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? 'Seu andamento está associado à sua conta.' : 'Andamento disponível apenas enquanto esta página está aberta; ao recarregar ou fechar, você pode perder o que não exportou.';
     render();
   });
   let curriculumLoading = false;
@@ -884,7 +884,7 @@
     // a previously visible Book (or any other learning screen) in the main area.
     render();
     if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Andamento local pronto; confirmação do salvamento em conta pendente.';
-    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam neste navegador.';
+    if (accessMode === 'temporary') saveStatus.textContent = 'Conteúdo aberto. Andamento e Books ficam apenas enquanto esta página está aberta; ao recarregar ou fechar, você pode perder o que não exportou.';
     loadCurriculum();
   });
   updateAccountControls();

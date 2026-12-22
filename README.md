@@ -8,7 +8,7 @@ Os cursos partem da observação da vida real e avançam por autoconhecimento, v
 
 Os sete registros de cada Book podem ser preenchidos e impressos em conjunto. A página “Meu volume” reúne os Books dos dez cursos em um volume imprimível. A mini-prova exige resposta própria de pelo menos 150 caracteres, justificativa de 80 caracteres e revisão dos três critérios. A tela de certificado exige os requisitos e consentimento explícito desmarcado por padrão, mas a emissão/impressão/exportação permanece bloqueada sem serviço de validação ativo. Nenhum registro permanente falso é criado.
 
-O conteúdo abre diretamente, sem código de e-mail ou passe. O progresso e os Books podem ficar no navegador (`euplus.vida.progress.v1`) e ser baixados como cópia JSON. A sincronização de conta está desligada nesta cópia e não é anunciada como disponível; atualizações por e-mail são opt-in separado. Certificados e registros permanentes ficam bloqueados até backend de validação ativo e testado. A fonte única de privacidade AILs é https://ails.eumaisempresa.com.br/privacidade/.
+O conteúdo abre diretamente, sem código de e-mail ou passe. O progresso e os Books ficam apenas em memória enquanto a página está aberta e podem ser perdidos ao recarregar ou fechar; não há salvamento em conta nem download de cópia disponível nesta versão. A sincronização de conta está desligada nesta cópia e não é anunciada como disponível; atualizações por e-mail são opt-in separado. Certificados e registros permanentes ficam bloqueados até backend de validação ativo e testado. A fonte única de privacidade AILs é https://ails.eumaisempresa.com.br/privacidade/.
 
 ## Abrir localmente
 
@@ -40,4 +40,4 @@ node --check app.js
 
 ## Publicação
 
-O workflow em `.github/workflows/pages.yml` roda os testes antes de publicar no GitHub Pages. A fonte de publicação do repositório é GitHub Actions. O progresso dos alunos continua no próprio navegador.
+O workflow em `.github/workflows/pages.yml` roda os testes antes de publicar no GitHub Pages. A fonte de publicação do repositório é GitHub Actions. Nesta versão, o progresso dos alunos permanece apenas em memória enquanto a página está aberta.
