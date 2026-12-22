@@ -151,3 +151,9 @@
 .euplus-legacy-recovery h2{margin:.1rem 0 .45rem;font-size:1.25rem}.euplus-legacy-recovery p{color:var(--muted)}
 .euplus-legacy-recovery label{display:flex;gap:.55rem;align-items:flex-start;margin:1rem 0;font-weight:600}.euplus-legacy-recovery button{margin:.25rem .45rem .25rem 0;padding:.55rem .8rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-weight:700}.euplus-legacy-recovery button:hover{background:var(--green-soft)}
 .euplus-legacy-recovery [data-status]{min-height:1.5rem;margin:.65rem 0}.euplus-legacy-recovery [data-actions]{display:flex;flex-wrap:wrap;gap:.35rem}.euplus-legacy-recovery [data-warning]{padding:.75rem;border-left:3px solid var(--gold);background:#fffaf0}
+/* Mobile: mantém a navegação do cabeçalho dentro da largura disponível. */
+@media (max-width: 600px) {
+  .topbar { height: auto; min-height: 76px; padding-top: .75rem; padding-bottom: .75rem; flex-wrap: wrap; }
+  .main-nav { flex: 1 1 100%; max-width: 100%; justify-content: flex-end; flex-wrap: wrap; gap: .25rem; }
+  .main-nav a { padding: .4rem .55rem; font-size: .82rem; }
+}
