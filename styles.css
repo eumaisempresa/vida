@@ -157,3 +157,15 @@
   .main-nav { flex: 1 1 100%; max-width: 100%; justify-content: flex-end; flex-wrap: wrap; gap: .25rem; }
   .main-nav a { padding: .4rem .55rem; font-size: .82rem; }
 }
+
+/* Correção visual: catálogo estável na primeira pintura e perguntas contidas no fieldset. */
+@media (min-width:761px){
+  .public-course-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr));}
+}
+.public-course-list li{min-width:0;}
+.public-course-copy{min-width:0;overflow-wrap:anywhere;}
+.quiz-options{min-width:0;width:100%;}
+.quiz-options legend{display:block;width:100%;max-width:100%;margin:0 0 1rem;padding:0;overflow-wrap:anywhere;word-break:break-word;}
+
+/* Correção visual: o link do cartão deve ocupar a largura do item, não sua largura intrínseca. */
+.public-course-link{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.35rem .6rem;align-items:start;width:100%;min-width:0;grid-column:1 / -1;}

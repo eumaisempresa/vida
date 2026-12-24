@@ -215,7 +215,8 @@
 
   function setMain(content) {
     app.replaceChildren(content);
-    if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (location.hash === '#euplus-sync-root') document.getElementById('euplus-sync-root')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
     app.focus({ preventScroll: true });
   }
@@ -253,7 +254,7 @@
     const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
     const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
     overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
-    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso também inclui uma mini-prova aplicada e um certificado próprio.'));
+    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso inclui uma mini-prova aplicada. A emissão de certificados está bloqueada até que o serviço de validação seja ativado e testado.'));
     page.appendChild(summary);
 
     const content = el('div', 'content-wrap');
@@ -730,6 +731,12 @@
   }
 
   function render() {
+  // Acesso e cadastro é uma âncora da página, não uma rota de curso.
+  // Preserve a home enquanto o navegador rola até o painel, sem 404.
+  if (location.hash === '#euplus-sync-root') {
+    if (courses.length) renderHome();
+    return;
+  }
 
     if (!courses.length) {
       const page = el('section', 'loading-panel');
