@@ -29,7 +29,7 @@ class AccessPolicyTests(unittest.TestCase):
 
     def test_backend_is_disabled_and_copy_is_transparent(self):
         self.assertIn("EUPlusMF_STAGING_ENABLED = false", self.config)
-        self.assertIn("Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.", self.sync)
+        self.assertIn("Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.", self.index)
         self.assertIn("só afirmaremos salvamento em conta quando a integração estiver ativa e testada", self.sync)
         self.assertIn("opt-in separado", self.index)
         self.assertIn("ails.eumaisempresa.com.br/privacidade/", self.index)
