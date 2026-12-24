@@ -32,6 +32,14 @@ class VidaCurriculumTests(unittest.TestCase):
                 self.assertGreaterEqual(len(course["summary"]), 80)
                 self.assertEqual(len(course["final_assessment"]["rubric"]), 3)
 
+    def test_public_workload_range_matches_documented_sessions(self):
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("68h20–90h", index)
+        self.assertEqual(index.count('<span class="public-course-hours">6h50–9h</span>'), 10)
+        self.assertIn("sete sessões de aproximadamente 50–60 minutos", readme)
+        self.assertIn("A soma para os dez cursos é 68h20–90h", readme)
+
     def test_lessons_are_substantive_and_books_require_written_evidence(self):
         for course in self.manifest:
             for number in range(1, 8):

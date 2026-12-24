@@ -4,7 +4,7 @@ Portal de aprendizagem aplicada para clareza pessoal, organização, desenvolvim
 
 ## O que você encontra
 
-Os cursos partem da observação da vida real e avançam por autoconhecimento, valores e escolhas, visão de vida, organização pessoal, atenção, hábitos, vínculos, aprendizagem, cuidado responsável e transições. Cada curso tem carga estimada de nove horas: sete sessões de aproximadamente 50–60 minutos e uma entrega final aplicada de 1–2 horas. A estimativa considera leitura/reflexão, atividade, registro escrito no Book e quiz; o tempo real varia conforme o contexto e o ritmo de cada pessoa.
+Os cursos partem da observação da vida real e avançam por autoconhecimento, valores e escolhas, visão de vida, organização pessoal, atenção, hábitos, vínculos, aprendizagem, cuidado responsável e transições. Cada curso tem dedicação estimada de 6h50–9h: sete sessões de aproximadamente 50–60 minutos (5h50–7h) e uma entrega final aplicada de 1–2 horas. A soma para os dez cursos é 68h20–90h. A estimativa considera leitura/reflexão, atividade, registro escrito no Book e quiz; o tempo real varia conforme o contexto e o ritmo de cada pessoa. O campo `estimated_workload_hours` mantém o teto de 9h por curso.
 
 Os sete registros de cada Book podem ser preenchidos e impressos em conjunto. A página “Meu volume” reúne os Books dos dez cursos em um volume imprimível. A mini-prova exige resposta própria de pelo menos 150 caracteres, justificativa de 80 caracteres e revisão dos três critérios. A tela de certificado exige os requisitos e consentimento explícito desmarcado por padrão, mas a emissão/impressão/exportação permanece bloqueada sem serviço de validação ativo. Nenhum registro permanente falso é criado.
 
