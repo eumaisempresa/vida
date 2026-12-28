@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1b2a">
-  <meta name="description" content="Consulte o registro de conclusão de cursos das Trilhas EU+.">
-  <title>Validar certificado · Trilhas EU+</title>
+  <meta name="description" content="Consulte o registro público de conclusão da trilha EU+ Vida.">
+  <title>Validar certificado | EU+ Vida</title>
   <link rel="stylesheet" href="validacao/validar-certificado.css">
-  <script src="validacao/euplus-mf-config.js" defer></script>
-  <script src="validacao/euplus-course-client.js" defer></script>
-  <script src="validacao/validar-certificado.js?v=20261222-contrato-v14" defer></script>
+  <script src="validacao/euplus-mf-config.js?v=20261228-v19-public-validation" defer></script>
+  <script src="validacao/euplus-course-client.js?v=20261228-v19-public-validation" defer></script>
+  <script src="validacao/validar-certificado.js?v=20261228-v19-public-validation" defer></script>
 </head>
 <body>
   <main class="validation-shell">
@@ -18,14 +18,15 @@
       <p class="eyebrow">CONSULTA PÚBLICA</p>
       <h1 id="page-title">Validar registro de conclusão</h1>
       <p>Informe o código impresso no certificado para consultar o registro da trilha.</p>
-      <form id="validation-form">
+      <form id="validation-form" novalidate>
         <label for="serial">Código de validação</label>
-        <input id="serial" name="serial" type="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="EU-GES01-…" required>
+        <input id="serial" name="serial" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="EU-…" required>
         <button id="validate-button" type="submit">Consultar registro</button>
       </form>
-      <div id="validation-status" class="status" role="status" aria-live="polite">A consulta pública está aguardando a configuração segura da ponte.</div>
+      <div id="validation-status" class="status" role="status" aria-live="polite">A consulta pública exige autorização separada do titular para exibir dados mínimos.</div>
       <section id="validation-result" class="result" aria-live="polite" hidden></section>
-      <p class="notice">Esta página consulta apenas o registro interno de conclusão da trilha. Ele não é diploma oficial nem credencial oficial.</p>
+      <p class="notice">A exibição pública é opcional e distinta do consentimento para emitir o certificado. Somente com autorização pública vigente a consulta mostra primeiro nome e data de conclusão; sem essa autorização ou após revogação, nenhum dado identificável é exibido. Esta página não solicita nem altera consentimentos.</p>
+      <p class="notice">A consulta verifica o registro interno de conclusão e não constitui diploma ou credencial oficial. <a href="https://ails.eumaisempresa.com.br/privacidade/">Política de privacidade AILs</a></p>
     </section>
     <footer>Ecossistema EU+ · <a href="https://www.eumaisempresa.com.br">eumaisempresa.com.br</a></footer>
   </main>
