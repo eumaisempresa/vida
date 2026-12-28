@@ -24,10 +24,11 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn('panel.appendChild(invitation)', self.app)
 
     def test_certificate_requires_consent_and_stays_blocked_without_validation_backend(self):
-        self.assertIn('Li e concordo com o uso do meu nome completo impresso', self.app)
-        self.assertIn('consent.checked = false', self.app)
+        self.assertIn('Autorizo a emissão e o registro interno do certificado', self.app)
+        self.assertIn('Autorizo separadamente a consulta pública', self.app)
+        self.assertIn('issueConsent.checked = false', self.app)
         self.assertIn('serviço de validação precisa ser ativado', self.app)
-        self.assertIn('Nenhum certificado, código ou registro permanente será criado localmente', self.app)
+        self.assertIn('nenhum certificado, código ou registro permanente será criado localmente', self.app)
 
     def test_contribution_and_sharing_have_equal_visual_weight(self):
         self.assertIn("link('Contribuição voluntária', 'https://www.asaas.com/000/c/sn1pse2obv3fpi7w'", self.app)

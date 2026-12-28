@@ -9,6 +9,7 @@ const {
   isValidOptionOrder,
   migrateQuizState,
   courseProgress,
+  ASSESSMENT_PASS_PERCENT,
 } = require('../progress.js');
 
 const course = {
@@ -30,17 +31,17 @@ function fullState() {
   };
 }
 
-test('certificado só é liberado após sete testes, sete Books e mini-prova escrita completa', () => {
+test('certificado é liberado com avaliação final aprovada, sem exigir quizzes ou Books', () => {
   const result = courseProgress(course, fullState());
-  assert.deepEqual(result, { modules: 7, books: 7, total: 7, assessment: true, complete: true });
+  assert.deepEqual(result, { modules: 7, books: 7, total: 7, assessment: true, assessmentPercent: 100, complete: true });
 });
 
-test('resposta do Book abaixo do mínimo impede conclusão sem apagar o texto', () => {
+test('resposta do Book abaixo do mínimo não impede conclusão nem apaga o texto', () => {
   const state = fullState();
   state.books['curso-01']['4'] = 'x'.repeat(BOOK_MIN_CHARS - 1);
   const result = courseProgress(course, state);
   assert.equal(result.books, 6);
-  assert.equal(result.complete, false);
+  assert.equal(result.complete, true);
   assert.equal(state.books['curso-01']['4'].length, BOOK_MIN_CHARS - 1);
 });
 
@@ -64,10 +65,21 @@ test('entrega e justificativa escritas com tamanho mínimo permitem conclusão',
   assert.equal(courseProgress(course, state).complete, true);
 });
 
-test('um teste pendente impede a conclusão', () => {
+test('um teste pendente não impede a conclusão', () => {
   const state = fullState();
   state.modules['curso-01']['7'].passed = false;
-  assert.equal(courseProgress(course, state).complete, false);
+  assert.equal(courseProgress(course, state).complete, true);
+});
+
+test('a avaliação final exige pelo menos 70 por cento dos critérios', () => {
+  const tenCriteriaCourse = { ...course, final_assessment: { rubric: Array.from({ length: 10 }, (_, index) => `Critério ${index + 1}`) } };
+  const state = fullState();
+  state.assessments['curso-01'].rubric = Object.fromEntries(Array.from({ length: 10 }, (_, index) => [String(index), index < 6]));
+  assert.equal(ASSESSMENT_PASS_PERCENT, 70);
+  assert.equal(courseProgress(tenCriteriaCourse, state).assessment, false);
+  for (let index = 0; index < 7; index += 1) state.assessments['curso-01'].rubric[String(index)] = true;
+  assert.equal(courseProgress(tenCriteriaCourse, state).assessment, true);
+  assert.equal(courseProgress(tenCriteriaCourse, state).complete, true);
 });
 
 test('rubrica incompleta impede a mini-prova concluída', () => {

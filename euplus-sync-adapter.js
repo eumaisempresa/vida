@@ -1,4 +1,4 @@
-/* EU+ access adapter: código temporário obrigatório; cadastro opcional para salvar andamento. */
+/* EU+ access adapter: conteúdo aberto; cadastro e salvamento em conta indisponíveis. */
 (function (root) {
   'use strict';
   var script = document.currentScript, frontId = script && script.dataset.frontId, rootNode = document.getElementById('euplus-sync-root');
@@ -7,7 +7,7 @@
     if (!rootNode || rootNode.dataset.mounted === 'true') return;
     if (!enabled) {
       rootNode.dataset.mounted = 'true';
-      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Cadastro opcional</h2><p>O conteúdo está aberto sem código por e-mail e sem passe de 60 dias. O andamento fica apenas enquanto esta página está aberta e pode ser perdido ao recarregar ou fechar; não há salvamento em conta disponível nesta versão.</p><p>Salvar progresso e trabalhos em conta dependerá de cadastro opcional com consentimento explícito quando a integração estiver disponível; atualizações e novidades exigem opt-in separado.</p></section>';
+      rootNode.innerHTML = '<section class="euplus-sync-panel euplus-access-panel" aria-labelledby="euplus-sync-title"><p class="euplus-eyebrow">EU+ · acesso aberto</p><h2 id="euplus-sync-title">Acesso e andamento</h2><p>Você pode estudar sem cadastro, código ou pagamento. O cadastro e o salvamento em conta ainda não estão disponíveis. O progresso e as respostas ficam somente nesta sessão e podem ser perdidos ao recarregar ou fechar.</p><p>O Book pode ser impresso ou salvo em PDF; a cópia dos dados não pode ser importada automaticamente. Atualizações e novidades exigem opt-in separado.</p></section>';
       return;
     }
     if (!root.EUPlusSyncUI || !root.EUPlusCourseClient || !root.EUPlusFrontStagingBridge) return;

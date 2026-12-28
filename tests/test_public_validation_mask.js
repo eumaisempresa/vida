@@ -19,70 +19,66 @@ function load(response, serial = NEW_SERIAL) {
   dom.window.document.getElementById('validation-form').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
   return { dom, calls };
 }
-function valid(serial) { return { valid: true, verificationCode: serial, printedName: 'S*** A***', course: 'Curso canônico', date: '2026-12-22', status: 'active' }; }
+function valid() { return { valid: true, firstName: 'Sofia', date: '2026-12-22' }; }
 function tick() { return new Promise((resolve) => setImmediate(resolve)); }
 
 for (const [name, serial] of [['formato canônico atual', NEW_SERIAL], ['formato legado', LEGACY_SERIAL], ['formato legado adicional', LEGACY_ADDITIONAL_SERIAL]]) {
-  test(`aceita ${name}, envia o serial idêntico e exige eco na resposta`, async () => {
-    const { dom, calls } = load((method, payload) => valid(payload.serial), serial); await tick();
+  test(`aceita ${name}, envia o serial solicitado e exibe somente o contrato mínimo`, async () => {
+    const { dom, calls } = load(valid, serial); await tick();
     try {
       assert.equal(dom.window.document.getElementById('validation-result').hidden, false);
       assert.equal(calls.length, 1);
       assert.equal(calls[0].method, 'mfValidateCourseCertificate');
       assert.equal(calls[0].payload.serial, serial);
-      assert.match(dom.window.document.getElementById('validation-result').textContent, new RegExp(serial));
+      const text = dom.window.document.getElementById('validation-result').textContent;
+      assert.match(text, /Sofia/);
+      assert.match(text, /2026-12-22/);
+      assert.doesNotMatch(text, /Código|Curso|status|consentimento/);
     } finally { dom.window.close(); }
   });
 }
 
 test('aceita o mesmo resultado dentro de wrapper de uma camada', async () => {
-  const { dom } = load((method, payload) => ({ ok: true, result: valid(payload.serial) })); await tick();
+  const { dom } = load(() => ({ ok: true, result: valid() })); await tick();
   try { assert.equal(dom.window.document.getElementById('validation-result').hidden, false); } finally { dom.window.close(); }
 });
 
 for (const [name, response] of [
-  ['nome integral não aprovado', valid(NEW_SERIAL), 'Nome Integral Privado'],
-  ['nome com prefixo longo seguido de asteriscos não aprovado', valid(NEW_SERIAL), 'NomeInteiro***'],
-  ['firstName legado sem printedName', { valid: true, firstName: 'Nome Legado', verificationCode: NEW_SERIAL, course: 'C', date: 'D', status: 'active' }],
-  ['XSS no nome', valid(NEW_SERIAL), '<img src=x onerror=alert(1)>'],
-  ['resposta sem campos canônicos', { valid: true, printedName: 'S***', verificationCode: NEW_SERIAL }],
-  ['verificationCode diferente do solicitado', { ...valid(NEW_SERIAL), verificationCode: 'EU-' + 'C'.repeat(24) }],
+  ['firstName ausente', { valid: true, date: '2026-12-22' }],
+  ['data ausente', { valid: true, firstName: 'Sofia' }],
+  ['nome com marcação', { valid: true, firstName: '<img>', date: '2026-12-22' }],
+  ['nome composto', { valid: true, firstName: 'Sofia Maria', date: '2026-12-22' }],
+  ['data impossível', { valid: true, firstName: 'Sofia', date: '2026-02-30' }],
+  ['valid falso', { valid: false, firstName: 'Sofia', date: '2026-12-22' }],
 ]) test(`falha fechada para ${name}`, async () => {
-  const candidate = name.includes('nome integral') ? { ...response, printedName: 'Nome Integral Privado' } : name.includes('prefixo') ? { ...response, printedName: 'NomeInteiro***' } : name.includes('XSS') ? { ...response, printedName: '<img src=x onerror=alert(1)>' } : response;
-  const { dom } = load(candidate); await tick();
-  try { assert.equal(dom.window.document.getElementById('validation-result').hidden, true); assert.equal(dom.window.document.getElementById('validation-result').querySelectorAll('script,img,b').length, 0); } finally { dom.window.close(); }
+  const { dom } = load(response); await tick();
+  try { assert.equal(dom.window.document.getElementById('validation-result').hidden, true); assert.equal(dom.window.document.querySelectorAll('img,b').length, 0); } finally { dom.window.close(); }
+});
+
+test('não depende de consentimento ou campos extras da resposta', async () => {
+  const { dom } = load({ ...valid(), publicConsent: false, publicConsentRevoked: true, verificationCode: 'não exibir', course: 'não exibir', status: 'não exibir' }); await tick();
+  try {
+    const text = dom.window.document.getElementById('validation-result').textContent;
+    assert.match(text, /Sofia/);
+    assert.doesNotMatch(text, /não exibir|Código|Curso|status/);
+  } finally { dom.window.close(); }
 });
 
 test('formato inválido não consulta nem exibe resultado', async () => {
-  const { dom, calls } = load(valid(NEW_SERIAL), 'EU-INVALIDO'); await tick();
+  const { dom, calls } = load(valid, 'EU-INVALIDO'); await tick();
   try { assert.equal(calls.length, 0); assert.equal(dom.window.document.getElementById('validation-result').hidden, true); assert.match(dom.window.document.getElementById('validation-status').textContent, /formato/); } finally { dom.window.close(); }
 });
 
-const CANONICAL_NAME_CASES = [
-  ['uma palavra com uma máscara', '*'], ['uma palavra com cinco máscaras', '*****'], ['uma palavra com limite legado', '*'.repeat(120)], ['acentuado em duas palavras', 'É*** O***'], ['apóstrofo', 'D*** O***'],
-  ['hífen', 'A*** B***'], ['duas palavras', 'S*** A***']
-];
-for (const [name, printedName] of CANONICAL_NAME_CASES) {
-  test(`aceita saída canônica mfMaskName_ para ${name}`, async () => {
-    const { dom } = load({ ...valid(NEW_SERIAL), printedName }); await tick();
-    try { assert.equal(dom.window.document.getElementById('validation-result').hidden, false); assert.match(dom.window.document.getElementById('validation-result').textContent, new RegExp(printedName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); } finally { dom.window.close(); }
-  });
-}
-for (const printedName of ['J***', '*'.repeat(121), 'J***  S***', 'J*** S*** T***', ' J***', 'J*** ', 'J***\tS***', 'Nome Completo', 'J** S***']) {
-  test(`rejeita máscara não canônica: ${JSON.stringify(printedName)}`, async () => {
-    const { dom } = load({ ...valid(NEW_SERIAL), printedName }); await tick();
-    try { assert.equal(dom.window.document.getElementById('validation-result').hidden, true); } finally { dom.window.close(); }
-  });
-}
 for (const [name, serial] of [['11 caracteres', 'A'.repeat(11)], ['81 caracteres', 'A'.repeat(81)]]) {
   test(`rejeita serial com ${name} antes da consulta`, async () => {
-    const { dom, calls } = load(valid(serial), serial); await tick();
+    const { dom, calls } = load(valid, serial); await tick();
     try { assert.equal(calls.length, 0); assert.equal(dom.window.document.getElementById('validation-result').hidden, true); } finally { dom.window.close(); }
   });
 }
-test('aceita os limites de 12 e 80 caracteres e mantém o eco exato', async () => {
+
+test('aceita os limites de 12 e 80 caracteres', async () => {
   for (const serial of ['A'.repeat(12), 'A'.repeat(80)]) {
-    const { dom, calls } = load(valid(serial), serial); await tick();
+    const { dom, calls } = load(valid, serial); await tick();
     try { assert.equal(calls[0].payload.serial, serial); assert.equal(dom.window.document.getElementById('validation-result').hidden, false); } finally { dom.window.close(); }
   }
 });

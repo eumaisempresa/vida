@@ -35,11 +35,14 @@ class AccessPolicyTests(unittest.TestCase):
         self.assertIn("ails.eumaisempresa.com.br/privacidade/", self.index)
 
     def test_certificate_consent_is_explicit_unchecked_and_issue_is_blocked(self):
-        self.assertIn("Li e concordo com o uso do meu nome completo impresso", self.app)
-        self.assertIn("consent.checked = false", self.app)
-        self.assertIn("Marque o consentimento explícito", self.app)
+        self.assertIn("Autorizo a emissão e o registro interno do certificado", self.app)
+        self.assertIn("Autorizo separadamente a consulta pública", self.app)
+        self.assertIn("issueConsent.checked = false", self.app)
+        self.assertIn("Marque o consentimento de emissão", self.app)
+        self.assertIn("pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}%", self.app)
+        self.assertIn("Books, quizzes e atividades permanecem abertos e opcionais", self.app)
         self.assertIn("serviço de validação precisa ser ativado", self.app)
-        self.assertIn("Nenhum certificado, código ou registro permanente será criado localmente", self.app)
+        self.assertIn("nenhum certificado, código ou registro permanente será criado localmente", self.app)
         self.assertNotIn("window.print()", self.app[self.app.index("function renderCertificate"):self.app.index("function renderVolume")])
 
 

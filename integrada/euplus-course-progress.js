@@ -8,6 +8,7 @@
   const BOOK_MIN_CHARS = 80;
   const ASSESSMENT_MIN_CHARS = 150;
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80;
+  const ASSESSMENT_PASS_PERCENT = 70;
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
   function hasMinimumText(value, minimum) { return typeof value === 'string' && value.trim().length >= minimum; }
@@ -21,16 +22,17 @@
     const passedModules = modules.filter((m) => moduleState[String(m.number)] && moduleState[String(m.number)].passed === true).length;
     const completedBooks = modules.filter((m) => hasMinimumText(books[String(m.number)], BOOK_MIN_CHARS)).length;
     const criteria = Array.isArray(safeCourse.final_assessment && safeCourse.final_assessment.rubric) ? safeCourse.final_assessment.rubric : [];
-    const rubricComplete = criteria.length > 0 && criteria.every((_, i) => savedAssessment.rubric && savedAssessment.rubric[String(i)] === true);
+    const rubricPassed = criteria.length > 0
+      && criteria.filter((_, i) => savedAssessment.rubric && savedAssessment.rubric[String(i)] === true).length / criteria.length * 100 >= ASSESSMENT_PASS_PERCENT;
     const assessment = savedAssessment.completed === true && hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)
-      && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS) && rubricComplete;
+      && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS) && rubricPassed;
     const profileModules = modules.filter((m) => m && m.leadership_profile_tool);
     const profileTools = profileModules.filter((m) => moduleState[String(m.number)] && moduleState[String(m.number)].profile_complete === true).length;
     return {
       modules: passedModules, books: completedBooks, total: modules.length, assessment,
       profileTools, profileToolsTotal: profileModules.length,
-      complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length
-        && profileTools === profileModules.length && assessment
+      assessmentPercent: criteria.length ? Math.round(criteria.filter((_, i) => savedAssessment.rubric && savedAssessment.rubric[String(i)] === true).length / criteria.length * 100) : 0,
+      complete: modules.length > 0 && assessment
     };
   }
   function deriveCourseMarkers(course, state, frontId) {

@@ -8,6 +8,7 @@
   const BOOK_MIN_CHARS = 80;
   const ASSESSMENT_MIN_CHARS = 150;
   const ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80;
+  const ASSESSMENT_PASS_PERCENT = 70;
 
   function hasMinimumText(value, minimum) {
     return typeof value === 'string' && value.trim().length >= minimum;
@@ -62,17 +63,19 @@
     const completedBooks = modules.filter((module) => hasMinimumText(bookAnswers[String(module.number)], BOOK_MIN_CHARS)).length;
     const savedAssessment = state.assessments?.[courseId] || {};
     const criteria = Array.isArray(course.final_assessment?.rubric) ? course.final_assessment.rubric : [];
-    const rubricComplete = criteria.length > 0 && criteria.every((_, index) => savedAssessment.rubric?.[String(index)] === true);
+    const rubricPassed = criteria.length > 0
+      && criteria.filter((_, index) => savedAssessment.rubric?.[String(index)] === true).length / criteria.length * 100 >= ASSESSMENT_PASS_PERCENT;
     const assessment = savedAssessment.completed === true
       && hasMinimumText(savedAssessment.text, ASSESSMENT_MIN_CHARS)
       && hasMinimumText(savedAssessment.justification, ASSESSMENT_JUSTIFICATION_MIN_CHARS)
-      && rubricComplete;
+      && rubricPassed;
     return {
       modules: passedModules,
       books: completedBooks,
       total: modules.length,
       assessment,
-      complete: modules.length > 0 && passedModules === modules.length && completedBooks === modules.length && assessment,
+      assessmentPercent: criteria.length ? Math.round(criteria.filter((_, index) => savedAssessment.rubric?.[String(index)] === true).length / criteria.length * 100) : 0,
+      complete: modules.length > 0 && assessment,
     };
   }
 
@@ -80,6 +83,7 @@
     BOOK_MIN_CHARS,
     ASSESSMENT_MIN_CHARS,
     ASSESSMENT_JUSTIFICATION_MIN_CHARS,
+    ASSESSMENT_PASS_PERCENT,
     MIN_BOOK_CHARS: BOOK_MIN_CHARS,
     MIN_ASSESSMENT_CHARS: ASSESSMENT_MIN_CHARS,
     hasMinimumText,
