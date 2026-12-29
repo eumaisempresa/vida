@@ -119,20 +119,20 @@ test('primeira associação preserva o estado temporário e segunda identidade l
   assert.deepEqual(local.books, {});
 });
 
-test('corrida enfileirada após logout não chama consentimento da conta anterior', async () => {
+test('sync V22 não chama consentimento legacy antes de ler o estado', async () => {
   let consentCalls = 0;
-  let release;
-  const client = { consentLearning: () => { consentCalls += 1; return new Promise(r => { release = r; }); }, getLearningState: async () => ({ found: false }), saveLearningState: async () => ({ saved: true, revision: 1 }) };
-  const c = require('../integrada/euplus-sync-ui.js').createCoordinator({ client, getState: () => empty });
+  const client = { consentLearning: () => { consentCalls += 1; throw new Error('rota legacy não deve ser chamada'); }, getLearningState: async () => ({ found: false }), saveLearningState: async () => ({ saved: true, revision: 1 }) };
+  const c = createCoordinator({ client, getState: () => empty });
   c.optIn();
   const first = c.syncAll();
   await new Promise(r => setImmediate(r));
   const second = c.syncAll();
   c.optOut();
-  release();
-  assert.deepEqual(await first, { stale: true });
-  assert.deepEqual(await second, { stale: true });
-  assert.equal(consentCalls, 1);
+  const firstResult = await first;
+  const secondResult = await second;
+  assert.equal(firstResult.saved === true || firstResult.stale === true, true);
+  assert.equal(secondResult.saved === true || secondResult.stale === true, true);
+  assert.equal(consentCalls, 0);
 });
 
 

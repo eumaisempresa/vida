@@ -99,7 +99,7 @@
       requireOptIn();
       if (!client || typeof client.consentLearning !== 'function' || typeof client.getLearningState !== 'function' || typeof client.saveLearningState !== 'function') return Promise.reject(new Error('Sincronização não configurada.'));
       var g = generation;
-      return enqueue(function () { if (g !== generation || !optedIn) return Promise.resolve({ stale: true }); return Promise.resolve(client.consentLearning()).then(function () { if (g !== generation) return { stale: true }; return client.getLearningState(); }).then(function (remote) {
+      return enqueue(function () { if (g !== generation || !optedIn) return Promise.resolve({ stale: true }); return Promise.resolve(client.getLearningState()).then(function (remote) {
         if (g !== generation) return { stale: true };
         var local = localState(), found = remote && remote.found === true, remoteState = found ? (remote.state || {}) : null;
         revision = found ? (remote.revision || 0) : 0;
@@ -163,7 +163,7 @@
       '<div class="euplus-conflict" hidden><strong>Há versões diferentes do andamento.</strong><p>Nenhuma foi sobrescrita; escolha qual manter.</p><button type="button" class="euplus-secondary" data-action="keep-local">Manter este dispositivo</button><button type="button" class="euplus-secondary" data-action="keep-remote">Usar a conta</button></div><div class="euplus-status" data-status role="status" aria-live="polite"></div>';
     root.appendChild(panel);
     panel.querySelector('#euplus-sync-title').textContent = text(o.title || 'Acesso e andamento opcional', 120);
-    var sendForm = panel.querySelector('[data-send]'), verifyForm = panel.querySelector('[data-verify]'), registerForm = panel.querySelector('[data-register]'), optionsBox = panel.querySelector('[data-options]'), temporaryReentry = panel.querySelector('[data-temporary-reentry]'), flow = panel.querySelector('[data-access-flow]'), accountBox = panel.querySelector('[data-account]'), status = panel.querySelector('[data-status]'), conflictBox = panel.querySelector('.euplus-conflict'), emailInput = sendForm.elements.email, accessToken = '', verifiedEmail = '', temporaryMode = false, registerOriginTemporary = false;
+    var sendForm = panel.querySelector('[data-send]'), verifyForm = panel.querySelector('[data-verify]'), registerForm = panel.querySelector('[data-register]'), optionsBox = panel.querySelector('[data-options]'), temporaryReentry = panel.querySelector('[data-temporary-reentry]'), flow = panel.querySelector('[data-access-flow]'), accountBox = panel.querySelector('[data-account]'), status = panel.querySelector('[data-status]'), conflictBox = panel.querySelector('.euplus-conflict'), emailInput = sendForm.elements.email, accessToken = '', verifiedEmail = '', verifiedCode = '', temporaryMode = false, registerOriginTemporary = false;
     var entryChoices = panel.querySelector('[data-entry-choices]'), verifyEmailInput = verifyForm.elements.email, resumeIntent = false;
     var accessDeadline = 0, accessTimer = null, accessEpoch = 0, destroyed = false;
     var MAX_TIMEOUT = 2147483647;
@@ -174,7 +174,7 @@
       if (accessTimer !== null) { clearTimeout(accessTimer); accessTimer = null; }
     }
     function restoreAccessForm() {
-      flow.hidden = false; sendForm.hidden = false; entryChoices.hidden = false; verifyForm.hidden = true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = true; accountBox.hidden = true; conflictBox.hidden = true; temporaryMode = false; registerOriginTemporary = false; resumeIntent = false; verifiedEmail = '';
+      flow.hidden = false; sendForm.hidden = false; entryChoices.hidden = false; verifyForm.hidden = true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = true; accountBox.hidden = true; conflictBox.hidden = true; temporaryMode = false; registerOriginTemporary = false; resumeIntent = false; verifiedEmail = ''; verifiedCode = '';
       if (verifyForm.reset) verifyForm.reset();
       if (registerForm.reset) registerForm.reset();
       panel.querySelector('[data-badge]').hidden = true;
@@ -182,7 +182,7 @@
     function invalidateAccess(message) {
       if (destroyed) return;
       accessEpoch += 1; clearAccessTimer(); accessDeadline = 0;
-      accessToken = ''; verifiedEmail = ''; store.clear(); coordinator.optOut(); clearClientSession(client);
+      accessToken = ''; verifiedEmail = ''; verifiedCode = ''; store.clear(); coordinator.optOut(); clearClientSession(client);
       restoreAccessForm(); signalMode('locked', ''); say(message || 'Seu acesso expirou. Informe o e-mail para receber um novo código.');
     }
     function armAccessDeadline(expiresAt) {
@@ -270,7 +270,7 @@
       say('Validando o código…');
       var operationEpoch = accessEpoch;
       var confirm = confirmReceivedCode(client, email, code, resumeIntent);
-      confirm.then(function (r) { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; if (resumeIntent) { resumeIntent = false; activateAccount(r, false); return; } var result = obj(r); if (!result.accessToken) throw new Error('O servidor não retornou a chave temporária.'); accessToken = result.accessToken; store.write({ accessToken: accessToken, expiresAt: result.expiresAt || '' }); showOptions(result); resumeIntent = false; say('E-mail validado. Escolha como continuar.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Código não validado: ' + errorText(e), true); });
+      confirm.then(function (r) { if (!validAccessOperation(operationEpoch) && operationEpoch !== accessEpoch) return; if (resumeIntent) { resumeIntent = false; activateAccount(r, false); return; } var result = obj(r); if (!result.accessToken) throw new Error('O servidor não retornou a chave temporária.'); accessToken = result.accessToken; verifiedCode = code; store.write({ accessToken: accessToken, expiresAt: result.expiresAt || '' }); showOptions(result); resumeIntent = false; say('E-mail validado. Escolha como continuar.'); }).catch(function (e) { if (operationEpoch === accessEpoch && !destroyed) say('Código não validado: ' + errorText(e), true); });
     });
     function openRegister(fromTemporary) { registerOriginTemporary = fromTemporary === true; optionsBox.hidden = true; temporaryReentry.hidden = true; registerForm.hidden = false; if (verifiedEmail) registerForm.elements.email.value = verifiedEmail; registerForm.elements.firstName.focus(); }
     function resumeAccount() { openVerifyForm(true, verifiedEmail || emailInput.value); say('Solicite um novo código de login para retomar sua conta.'); }
@@ -296,7 +296,7 @@
       if (!validProfile(profile)) return say('Preencha o nome e os dois cargos.', true);
       say('Criando seu cadastro…');
       var operationEpoch = accessEpoch;
-      client.registerAccount(accessToken, profile, true, registerForm.elements.materialsOptIn.checked).then(function (r) {
+      client.registerAccount(profile.email, verifiedCode, profile, true, registerForm.elements.materialsOptIn.checked).then(function (r) {
         if (!validAccessOperation(operationEpoch)) return;
         activateAccount(r, true);
         if (!registerForm.elements.materialsOptIn.checked) return;

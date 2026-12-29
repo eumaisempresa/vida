@@ -1,0 +1,49 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const client = require('../integrada/euplus-course-client.js');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const keys = (value) => Object.keys(value).sort();
+
+test('cadastro V22 envia exatamente os cinco campos confirmados', () => {
+  const payload = client.registerAccountPayload(
+    'Pessoa@Example.com',
+    '123456',
+    { firstName: 'Pessoa', currentRole: 'Analista', desiredRole: 'Gestora', email: 'Pessoa@Example.com', whatsapp: '+55 11 99999-9999', extra: 'não enviar' },
+    true,
+    false,
+  );
+  assert.deepEqual(keys(payload), ['code', 'email', 'newsConsent', 'profile', 'saveProgressConsent']);
+  assert.equal(payload.email, 'pessoa@example.com');
+  assert.equal(payload.code, '123456');
+  assert.deepEqual(keys(payload.profile).sort(), ['currentRole', 'desiredRole', 'email', 'firstName', 'whatsapp']);
+  assert.equal(payload.saveProgressConsent, true);
+  assert.equal(payload.newsConsent, false);
+});
+
+test('cadastro V22 rejeita código que não tenha seis dígitos', () => {
+  assert.throws(() => client.registerAccountPayload('a@example.com', '12345', {
+    firstName: 'A', currentRole: 'R', desiredRole: 'D', email: 'a@example.com', whatsapp: '',
+  }, true, false), /6 dígitos/);
+});
+
+test('mfSaveCourseProgress não envia consent legado nem outros campos', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'integrada/euplus-course-client.js'), 'utf8');
+  assert.match(source, /Object\.assign\(base, \{ progress: whitelistProgress\(progress\) \}\)/);
+  assert.doesNotMatch(source, /Object\.assign\(base, \{ progress: whitelistProgress\(progress\), consent: true \}\)/);
+});
+
+test('mfSaveLearningState V22 envia apenas payload confirmado e limita 18.000 caracteres', () => {
+  const payload = client.saveLearningStatePayload('session', 'vida', { modules: {}, books: {} }, 7);
+  assert.deepEqual(keys(payload), ['expectedRevision', 'frontId', 'sessionToken', 'state']);
+  assert.equal(payload.expectedRevision, 7);
+  assert.throws(() => client.saveLearningStatePayload('session', 'vida', { text: 'x'.repeat(18001) }, 0), /18\.000/);
+  const source = fs.readFileSync(path.join(__dirname, '..', 'integrada/euplus-course-client.js'), 'utf8');
+  assert.doesNotMatch(source, /mfSaveLearningState', \{ sessionToken, frontId: settings\.frontId, expectedRevision: expectedRevision == null \? 0 : expectedRevision, state, consent: true \}/);
+});
+
+test('UI usa e-mail e código validados ao chamar cadastro V22', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'integrada/euplus-sync-ui.js'), 'utf8');
+  assert.match(source, /client\.registerAccount\(profile\.email, verifiedCode, profile, true,/);
+});
