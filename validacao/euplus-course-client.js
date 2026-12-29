@@ -12,11 +12,9 @@
   const PROFILE_KEYS = ['firstName', 'currentRole', 'desiredRole', 'email', 'whatsapp'];
   const PROGRESS_KEYS = ['modules', 'books', 'miniProva'];
   const DELETE_CONFIRMATION = 'APAGAR MULTIFRENTE';
-  const ACTIONS = new Set([
-    'mfCreateAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
-    'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfSaveCourseProgress',
-    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfIssueCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
-  ]);
+  // The public validation page is read-only: no account, profile, progress,
+  // consent, certificate-issue, or deletion action may cross this bridge.
+  const ACTIONS = new Set(['mfValidateCourseCertificate']);
 
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
   function cleanString(value, max) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
@@ -248,11 +246,8 @@
     function requestEmailCode(email) { return call('mfRequestEmailCode', { email: cleanString(email, 254), sessionToken }); }
     function confirmEmailCode(email, code) { const generation = sessionGeneration; return call('mfConfirmEmailCode', { email: cleanString(email, 254), code: cleanString(code, 12), sessionToken }).then((result) => rememberAccount(result, generation)); }
     function load() { const generation = sessionGeneration; return call('mfLoad', { sessionToken }).then((result) => rememberAccount(result, generation)); }
-    function saveProfile(profile) {
-      const clean = whitelistProfile(profile);
-      if (!clean.email || !clean.firstName || !clean.currentRole || !clean.desiredRole) throw new Error('firstName, currentRole, desiredRole e email são obrigatórios; whatsapp é opcional.');
-      if (!accountState || accountState.emailVerified !== true || clean.email.toLowerCase() !== cleanString(accountState.email, 254).toLowerCase()) throw new Error('Confirme o e-mail da conta antes de salvar o perfil; ele deve coincidir com o e-mail verificado.');
-      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean });
+    function saveProfile() {
+      return Promise.reject(new Error('Atualização de perfil legada indisponível no contrato V22.'));
     }
     function getProfile() { return call('mfGetStudentProfile', { sessionToken, frontId: settings.frontId }); }
     function saveCourseProgress(courseId, progress) {

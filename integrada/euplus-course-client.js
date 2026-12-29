@@ -16,7 +16,7 @@
   const ACTIONS = new Set([
     'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
     'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSetConsentPreferences', 'mfSaveCourseProgress',
-    'mfGetCourseProgress', 'mfConsentLearning', 'mfGetLearningState', 'mfSaveLearningState', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfGetCourseProgress', 'mfGetLearningState', 'mfSaveLearningState', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
   ]);
   const API_ROUTE_BY_METHOD = Object.freeze({
     requestRegistrationCode: 'mfRequestRegistrationCode',
@@ -328,12 +328,8 @@
     function requestEmailCode(email) { const clean = cleanString(email, 254).toLowerCase(); if (!clean) return Promise.reject(new Error('Informe seu e-mail.')); return transport.request(API_ROUTE_BY_METHOD.requestEmailCode, { email: clean }); }
     function confirmEmailCode(email, code) { const clean = cleanString(email, 254).toLowerCase(), c = cleanString(code, 12).replace(/\s/g, ''); if (!clean || !/^\d{6}$/.test(c)) return Promise.reject(new Error('Informe o e-mail e o código de 6 dígitos.')); const generation = sessionGeneration; return transport.request(API_ROUTE_BY_METHOD.confirmEmailCode, { email: clean, code: c }).then((result) => rememberAccount(result, generation)); }
     function load() { const generation = sessionGeneration; return call('mfLoad', { sessionToken }).then((result) => rememberAccount(result, generation)); }
-    function saveProfile(profile, preferences) {
-      const clean = whitelistProfile(profile);
-      if (!clean.firstName || !clean.currentRole || !clean.desiredRole) throw new Error('firstName, currentRole e desiredRole são obrigatórios; email e whatsapp são opcionais.');
-      const choice = preferences === true || preferences === false ? preferences : object(preferences).saveProgressConsent;
-      if (choice !== true && choice !== false) return Promise.reject(new Error('Escolha explicitamente se deseja salvar o perfil.'));
-      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent: choice });
+    function saveProfile() {
+      return Promise.reject(new Error('Escolha explicitamente o perfil pelo cadastro V22; atualização legada indisponível.'));
     }
     function setContactMaterialsConsent(consent) {
       if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para novos materiais.'));
@@ -351,9 +347,8 @@
       return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
-    function consentLearning(consent) {
-      if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para o aprendizado.'));
-      return call('mfConsentLearning', { sessionToken, consent });
+    function consentLearning() {
+      return Promise.reject(new Error('escolha explícita de aprendizado legada indisponível no contrato V22.'));
     }
     function getLearningState() { return call('mfGetLearningState', { sessionToken, frontId: settings.frontId }); }
     function saveLearningState(state, expectedRevision) {
