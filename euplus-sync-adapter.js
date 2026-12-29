@@ -15,7 +15,8 @@
         bridgeUrl: root.EUPlusMF_BRIDGE_URL,
         bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN,
         frontId: frontId,
-        consent: false
+        consent: false,
+        certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true
       }),
       frontId: frontId,
       title: 'Cadastro e sincronização opcional · EU+ ' + frontId,

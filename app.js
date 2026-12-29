@@ -665,7 +665,10 @@
     const req = el('section', 'panel');
     req.append(el('h2', '', 'Requisitos'), el('p', '', `Avaliação final: ${progress.assessment ? `${progress.assessmentPercent}% · aprovada` : `pendente · mínimo ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}%`}.`), el('p', 'field-help', 'Cursos, Books, quizzes e atividades permanecem abertos e opcionais; não são exigidos para o certificado.'));
     if (!progress.complete) req.appendChild(el('p', 'feedback error', 'Continue pelo curso para concluir os requisitos.'));
-    if (progress.complete) {
+    const certificateEnabled = window.EUPlusMF_CERTIFICATE_ENABLED === true;
+    if (!certificateEnabled) {
+      req.appendChild(el('p', 'feedback error', 'A emissão e a impressão/exportação de certificados estão indisponíveis nesta versão; nenhum pedido será enviado ao backend.'));
+    } else if (progress.complete) {
       const form = el('section', 'panel no-print');
       const label = el('label', 'field-label', 'Nome completo impresso');
       const input = el('input', 'text-input'); input.type = 'text'; input.id = `certificate-name-${course.course_id}`; input.autocomplete = 'name'; label.htmlFor = input.id;

@@ -201,7 +201,7 @@
   }
 
   function createClient(options) {
-    const settings = Object.assign({ enabled: false, bridgeUrl: '', frontId: '', sessionToken: '', consent: false }, options || {});
+    const settings = Object.assign({ enabled: false, bridgeUrl: '', frontId: '', sessionToken: '', consent: false, certificateEnabled: false }, options || {});
     if (!validFront(settings.frontId)) throw new Error('frontId deve ser uma das cinco frentes EU+: empreender, negocio, gestor, vida ou missao.');
     const transport = createTransport(settings);
     let optIn = settings.consent === true;
@@ -256,13 +256,11 @@
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
     function issueCourseCertificate(courseId, derivedMarkers, certificateConsent) {
-      const clean = whitelistProgress(derivedMarkers);
+      if (settings.certificateEnabled !== true) return Promise.reject(new Error('Emissão de certificados indisponível até a ativação confirmada do backend.'));
+      if (!sessionToken) return Promise.reject(new Error('Sessão cadastrada necessária para emitir o certificado.'));
+      if (!validCourse(courseId)) return Promise.reject(new Error('courseId obrigatório.'));
       if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
-      if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão derivada localmente; não aceite um indicador livre.'));
-      const expected = Object.keys(clean.modulos).length > 0 && Object.keys(clean.books).length === Object.keys(clean.modulos).length && clean.avaliacoes['mini-prova'] && clean.avaliacoes['mini-prova'].concluida === true;
-      if (!expected) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão real de módulos, Books e mini-prova.'));
-      if (settings.frontId === 'gestor' && courseId === 'curso-06' && clean.gestorProfileComplete !== true) return Promise.reject(new Error('Certificado Gestor curso-06 exige o perfil especial concluído.'));
-      return saveCourseProgress(courseId, clean).then(() => call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { idempotencyKey: 'certificate-' + settings.frontId + '-' + cleanString(courseId, 120) })));
+      return call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { certificateConsent: true }));
     }
     function validateCourseCertificate(serial) { return call('mfValidateCourseCertificate', { serial: cleanString(serial, 120) }); }
     function deleteMultiFrontData(confirmation) {
@@ -274,7 +272,7 @@
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, createAccount, requestEmailCode, confirmEmailCode, load, saveProfile, getProfile, saveCourseProgress, getCourseProgress, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isCertificateEnabled: () => settings.certificateEnabled === true, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, createAccount, requestEmailCode, confirmEmailCode, load, saveProfile, getProfile, saveCourseProgress, getCourseProgress, issueCourseCertificate, validateCourseCertificate, deleteMultiFrontData, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
   return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, whitelistProfile, whitelistProgress, createTransport, createClient };
 });

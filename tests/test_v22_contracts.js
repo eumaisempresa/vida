@@ -65,6 +65,21 @@ test('cliente de validação não envia consentimento implícito e certificado m
   assert.match(source, /certificateConsent !== true/);
   const instance = validationClient.createClient({ frontId: 'vida', enabled: false, consent: true, sessionToken: 's' });
   return assert.rejects(instance.saveCourseProgress('curso-01', {}), /desabilitada|ponte/)
-    .then(() => assert.rejects(instance.issueCourseCertificate('curso-01', { complete: true }, false), /Consentimento explícito/))
+    .then(() => assert.rejects(instance.issueCourseCertificate('curso-01', { complete: true }, true), /indisponível|ativação/))
     .finally(() => instance.dispose());
+});
+
+test('emissão integrada é localmente bloqueada sem flag, sessão ou consentimento e guest nunca faz RPC', async () => {
+  const instance = client.createClient({ frontId: 'vida', enabled: false, consent: true });
+  assert.equal(instance.isCertificateEnabled(), false);
+  await assert.rejects(instance.issueCourseCertificate('curso-01', 'Pessoa Exemplo', true, {
+    modules: { '1': { passed: true } }, books: { '1': 'texto' }, score: 100,
+  }), /indisponível|ativação/);
+  await assert.rejects(instance.issueGuestCourseCertificate('curso-01', 'Pessoa Exemplo', 'guest', {}, true), /cadastrada|autenticada/);
+  instance.dispose();
+  const source = fs.readFileSync(path.join(__dirname, '..', 'integrada/euplus-course-client.js'), 'utf8');
+  assert.match(source, /certificateEnabled !== true/);
+  assert.doesNotMatch(source, /saveCourseProgress\(courseId, clean\).*issueCourseCertificate/);
+  assert.doesNotMatch(source, /issueGuestCourseCertificate[\s\S]*transport\.request\(API_ROUTE_BY_METHOD\.issueGuestCourseCertificate/);
+  assert.match(source, /certificateConsent: true/);
 });
