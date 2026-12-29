@@ -192,7 +192,16 @@
       frame.title = 'EU+ sincronização opcional';
       frame.setAttribute('aria-hidden', 'true');
       frame.style.display = 'none';
-      frame.src = settings.bridgeUrl;
+      var bridgeUrl = settings.bridgeUrl;
+      try {
+        var pageAddress = new URL(hostWindow.location.href);
+        var bridgeAddress = new URL(bridgeUrl, pageAddress.href);
+        if (bridgeUrl && pageAddress.protocol === 'https:' && bridgeAddress.protocol === 'https:') {
+          bridgeAddress.searchParams.set('parentOrigin', pageAddress.origin);
+          bridgeUrl = bridgeAddress.toString();
+        }
+      } catch (_) {}
+      frame.src = bridgeUrl;
       readyState = 'pending';
       readyPromise = new Promise((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
       (doc.body || doc.documentElement).appendChild(frame);
@@ -202,6 +211,20 @@
       if (readyState === 'ready') return Promise.resolve(observedOrigin);
       if (readyState === 'failed') return Promise.reject(new Error('A ponte EU+ não ficou pronta.'));
       return readyPromise;
+    }
+    function checkReady(timeoutMs) {
+      if (!enabled) return Promise.reject(new Error('Ponte desabilitada.'));
+      if (!hostWindow || !doc || typeof hostWindow.addEventListener !== 'function') return Promise.reject(new Error('Ambiente de ponte indisponível.'));
+      var ready;
+      try { ready = ensureReady(); } catch (error) { return Promise.reject(error); }
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          const error = new Error('Tempo esgotado aguardando handshake ready da ponte EU+.');
+          if (readyState === 'pending') failReady(error);
+          reject(error);
+        }, Math.max(1, Number(timeoutMs) || 12000));
+        ready.then((origin) => { clearTimeout(timer); resolve(origin); }, (error) => { clearTimeout(timer); reject(error); });
+      });
     }
     function cancelPending(reason) { rejectAll(reason || new Error('Operação invalidada.')); }
     function dispose() {
@@ -266,7 +289,7 @@
       hostWindow.addEventListener('message', listener);
     }
     function getResponseFrame() { return responseFrame; }
-    return { enabled, request, cancelPending, dispose, hasFrame: () => Boolean(frame), getTargetOrigin: () => observedOrigin, getResponseFrame };
+    return { enabled, request, checkReady, cancelPending, dispose, hasFrame: () => Boolean(frame), getTargetOrigin: () => observedOrigin, getResponseFrame };
   }
 
   function createClient(options) {
