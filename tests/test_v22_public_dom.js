@@ -1,0 +1,66 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { JSDOM } = require('jsdom');
+const ui = require('../integrada/euplus-sync-ui.js');
+const clientApi = require('../integrada/euplus-course-client.js');
+
+const empty = { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+const tick = () => new Promise((r) => setImmediate(r));
+function mock() {
+  const calls = []; let state = null; let revision = 0; let token = '';
+  return {
+    calls, isEnabled: true, setOptIn(v) { calls.push(['setOptIn', v]); }, isOptedIn() { return true; },
+    setSessionToken(v) { token = v; calls.push(['setSessionToken', v]); }, clearSession() { token = ''; calls.push(['clearSession']); },
+    requestRegistrationCode(email) { calls.push(['mfRequestRegistrationCode', { email }]); return Promise.resolve({ sent: true }); },
+    requestEmailCode(email) { calls.push(['mfRequestEmailCode', { email }]); return Promise.resolve({ sent: true }); },
+    registerAccount(email, code, profile, save, news) { calls.push(['mfRegisterAccount', email, code, profile, save, news]); return Promise.resolve({ signedIn: true, sessionToken: 's-reg', state: { email, emailVerified: true, saveProgressConsent: save, newsConsent: news }, expiresAt: '2099-01-01T00:00:00Z' }); },
+    confirmEmailCode(email, code) { calls.push(['mfConfirmEmailCode', { email, code }]); return Promise.resolve({ signedIn: true, sessionToken: 's-login', state: { email, emailVerified: true, saveProgressConsent: true, newsConsent: false }, expiresAt: '2099-01-01T00:00:00Z' }); },
+    getLearningState() { calls.push(['mfGetLearningState', token]); return Promise.resolve(state ? { found: true, revision, state } : { found: false, revision: 0 }); },
+    saveLearningState(next, expected) { calls.push(['mfSaveLearningState', expected, next]); state = next; revision = expected + 1; return Promise.resolve({ saved: true, revision }); },
+    setConsentPreferences(save, news) { calls.push(['mfSetConsentPreferences', save, news]); return Promise.resolve({ saved: true }); },
+    dispose() {},
+  };
+}
+function mount(client, local) {
+  const dom = new JSDOM('<section id="root"></section><p id="save-status"></p>');
+  const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), client, frontId: 'vida', getState: () => local.value, replaceState: (v, guard) => { if (guard && !guard()) return false; local.value = v; return true; }, clearState: () => { local.value = structuredClone(empty); }, eventTarget: dom.window, debounceMs: 1 });
+  return { dom, mounted };
+}
+
+test('V22 DOM: cadastro true e false, login/restauração, preferências separadas e logout sem RPC real', async () => {
+  const client = mock(); const local = { value: structuredClone(empty) }; const { dom, mounted } = mount(client, local); const p = mounted.panel;
+  p.querySelector('[data-action=register]').click();
+  p.querySelector('[data-registration] input[name=email]').value = 'Pessoa@Example.com';
+  p.querySelector('[data-action=request-registration]').click(); await tick();
+  for (const [name, value] of [['firstName','Pessoa'],['currentRole','Analista'],['desiredRole','Gestora'],['code','123456']]) p.querySelector(`[data-registration] [name=${name}]`).value = value;
+  p.querySelector('[data-registration]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
+  assert.equal(client.calls.some((x) => x[0] === 'mfRegisterAccount' && x[4] === false && x[5] === false), true);
+  p.querySelector('[data-action=logout]').click();
+  p.querySelector('[data-action=register]').click(); p.querySelector('[data-registration] input[name=email]').value = 'Pessoa@Example.com';
+  p.querySelector('[data-registration] input[name=saveProgress]').checked = true; p.querySelector('[data-registration] input[name=news]').checked = false; p.querySelector('[data-registration] input[name=code]').value = '654321';
+  p.querySelector('[data-registration]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
+  assert.equal(client.calls.some((x) => x[0] === 'mfRegisterAccount' && x[4] === true && x[5] === false), true);
+  p.querySelector('[data-action=logout]').click(); p.querySelector('[data-action=login]').click();
+  p.querySelector('[data-login] input[name=email]').value = 'Pessoa@Example.com'; p.querySelector('[data-action=request-login]').click(); await tick();
+  p.querySelector('[data-login] input[name=code]').value = '111111'; p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
+  assert.ok(client.calls.some((x) => x[0] === 'mfGetLearningState'));
+  p.querySelector('[data-save]').checked = false; p.querySelector('[data-news]').checked = true; p.querySelector('[data-action=save-consents]').click(); await tick();
+  assert.deepEqual(client.calls.at(-1), ['mfSetConsentPreferences', false, true]);
+  p.querySelector('[data-action=logout]').click(); assert.equal(p.querySelector('[data-account]').hidden, true);
+  mounted.destroy(); dom.window.close();
+});
+
+test('V22 payloads e coordinator limitam estado, conflito, autosave e não chamam consent legacy', async () => {
+  assert.deepEqual(Object.keys(clientApi.registerAccountPayload('A@b.com','123456',{firstName:'A',currentRole:'R',desiredRole:'D',email:'A@b.com',whatsapp:''},false,false)).sort(), ['code','email','newsConsent','profile','saveProgressConsent']);
+  assert.throws(() => clientApi.saveLearningStatePayload('s','vida',{text:'x'.repeat(18001)},0), /18\.000/);
+  let local = structuredClone(empty); let legacy = 0; let saves = 0;
+  const client = { getLearningState: async () => ({ found: false }), saveLearningState: async () => { saves += 1; return { saved: true, revision: saves }; }, consentLearning: () => { legacy += 1; } };
+  const c = ui.createCoordinator({ client, getState: () => local, debounceMs: 1 });
+  assert.rejects(c.syncAll(), /autorizad/); c.optIn(); await c.syncAll(); local.books = { c: { '1': 'texto local' } }; await new Promise((r) => setTimeout(r, 5)); await c.flushAutosave(); assert.ok(saves >= 2); assert.equal(legacy, 0); c.close();
+});
+
+test('curso permanece aberto sem client e sem pré-requisito de Book ou quiz', () => {
+  const dom = new JSDOM('<section id="root"></section>'); const local = { value: structuredClone(empty) };
+  const m = ui.mount({ root: dom.window.document.querySelector('#root'), client: { isEnabled: false }, getState: () => local.value });
+  assert.match(m.panel.textContent, /Estude livremente/); assert.equal(m.panel.querySelector('[data-action=register]').hidden, false); m.destroy(); dom.window.close();
+});
