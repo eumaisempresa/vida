@@ -27,10 +27,10 @@ class AccessPolicyTests(unittest.TestCase):
         self.assertNotIn("60 dias", self.index)
         self.assertNotIn("código de uso único", self.index)
 
-    def test_backend_is_disabled_and_copy_is_transparent(self):
-        self.assertIn("EUPlusMF_STAGING_ENABLED = false", self.config)
+    def test_backend_is_publicly_integrated_and_copy_is_transparent(self):
+        self.assertIn("EUPlusMF_STAGING_ENABLED = true", self.config)
         self.assertIn("Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.", self.index)
-        self.assertIn("só afirmaremos salvamento em conta quando a integração estiver ativa e testada", self.sync)
+        self.assertIn("saveProgressConsent", self.sync)
         self.assertIn("opt-in separado", self.index)
         self.assertIn("ails.eumaisempresa.com.br/privacidade/", self.index)
 

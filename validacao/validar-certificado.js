@@ -22,11 +22,10 @@
   function isObject(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
   }
-  function hasExactKeys(value, expected) {
-    var actual = Object.keys(value).sort();
-    return actual.length === expected.length && actual.every(function (key, index) {
-      return key === expected[index];
-    });
+  function unwrapPublicResponse(value) {
+    if (!isObject(value)) return null;
+    if (isObject(value.result) && Object.keys(value).length <= 2) return value.result;
+    return value;
   }
   function validIsoDate(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -37,9 +36,10 @@
       date.getUTCDate() === parts[2];
   }
   function parsePublicResponse(raw) {
+    raw = unwrapPublicResponse(raw);
     if (!isObject(raw) || typeof raw.valid !== 'boolean') return null;
-    if (raw.valid === false) return hasExactKeys(raw, ['valid']) ? { valid: false } : null;
-    if (!hasExactKeys(raw, ['date', 'firstName', 'valid'])) return null;
+    if (raw.valid === false) return { valid: false };
+    if (typeof raw.date !== 'string' || typeof raw.firstName !== 'string') return null;
     if (typeof raw.firstName !== 'string' || raw.firstName.trim() !== raw.firstName ||
         !/^[\p{L}][\p{L}'’-]{0,79}$/u.test(raw.firstName) || !validIsoDate(raw.date)) return null;
     return { valid: true, firstName: raw.firstName, date: raw.date };
@@ -83,7 +83,7 @@
     }
     var serial = String(serialInput.value || '').trim().toUpperCase();
     if (!/^[A-Z0-9-]{12,80}$/.test(serial)) {
-      status.textContent = 'Confira o código impresso no certificado e tente novamente.';
+      status.textContent = 'Confira o formato do código impresso no certificado e tente novamente.';
       serialInput.focus();
       return;
     }
@@ -98,7 +98,7 @@
       showResult(certificate);
       status.textContent = 'Consulta concluída.';
     } catch (error) {
-      status.textContent = 'Não foi possível concluir a consulta agora. Tente novamente mais tarde.';
+      status.textContent = 'Não foi possível consultar agora. Tente novamente mais tarde.';
     } finally {
       button.disabled = false;
     }

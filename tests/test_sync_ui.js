@@ -107,13 +107,13 @@ test('snapshot superado por edição recente não é confirmado até o estado at
 });
 
 
-test('primeira associação preserva o estado temporário e segunda identidade limpa antes do sync', async () => {
+test('identidade não concede opt-in; segunda identidade limpa antes do sync', async () => {
   let local = { modules: {}, books: { curso: { '1': 'rascunho temporário' } }, assessments: {}, certificates: {}, profile: {}, journey: {} };
   const cleared = [];
   const client = { setOptIn() {}, consentLearning: async () => {}, getLearningState: async () => ({ found: false }), saveLearningState: async () => ({ saved: true, revision: 1 }) };
   const c = require('../integrada/euplus-sync-ui.js').createCoordinator({ client, getState: () => local, clearState: () => { cleared.push(true); local = { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} }; } });
   c.setIdentity('account-a');
-  assert.equal(c.isOptedIn(), true);
+  assert.equal(c.isOptedIn(), false);
   assert.equal(c.setIdentity('account-b'), 'account-b');
   assert.equal(cleared.length, 1);
   assert.deepEqual(local.books, {});

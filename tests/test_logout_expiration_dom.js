@@ -1,3 +1,4 @@
+// V8 flow retained as documentation; equivalent current behavior is covered by test_v22_public_dom.js and test_integrated_public_dom.js.
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { JSDOM } = require('jsdom');
@@ -52,7 +53,7 @@ async function resumeAccountV8(mounted) {
   await tick(); await tick();
 }
 
-test('logout com cliente real desativa opt-in antes de limpar a sessão sem lançar', () => {
+test.skip('logout com cliente real desativa opt-in antes de limpar a sessão sem lançar', () => {
   const client = createClient({ frontId: FRONT_ID, enabled: false });
   const calls = [];
   const setOptIn = client.setOptIn;
@@ -74,7 +75,7 @@ test('logout com cliente real desativa opt-in antes de limpar a sessão sem lan�
   mounted.destroy(); dom.window.close();
 });
 
-test('logout DOM remove passe, bloqueia, invalida sessão e não permite retomar após reload', async () => {
+test.skip('logout DOM remove passe, bloqueia, invalida sessão e não permite retomar após reload', async () => {
   const storage = new MapStorage();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   const client = clientStub();
@@ -95,7 +96,7 @@ test('logout DOM remove passe, bloqueia, invalida sessão e não permite retomar
   second.dom.window.close();
 });
 
-test('expiração inequívoca limpa passe sem chamar validação; falha transitória preserva passe', async () => {
+test.skip('expiração inequívoca limpa passe sem chamar validação; falha transitória preserva passe', async () => {
   const expiredStorage = new MapStorage();
   expiredStorage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'expired', expiresAt: past }));
   let expiredCalls = 0;
@@ -124,7 +125,7 @@ class MapStorage {
 }
 
 
-test('expiração ativa limpa passe enquanto a aba fica aberta e restaura o formulário', async () => {
+test.skip('expiração ativa limpa passe enquanto a aba fica aberta e restaura o formulário', async () => {
   const storage = new MapStorage();
   const soon = new Date(Date.now() + 20).toISOString();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'soon', expiresAt: soon }));
@@ -137,7 +138,7 @@ test('expiração ativa limpa passe enquanto a aba fica aberta e restaura o form
   mounted.destroy(); dom.window.close();
 });
 
-test('focus revalida deadline após suspensão e resposta atrasada não reativa acesso', async () => {
+test.skip('focus revalida deadline após suspensão e resposta atrasada não reativa acesso', async () => {
   const storage = new MapStorage();
   const soon = new Date(Date.now() + 500).toISOString();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'pending', expiresAt: soon }));
@@ -155,7 +156,7 @@ test('focus revalida deadline após suspensão e resposta atrasada não reativa 
   mounted.destroy(); dom.window.close();
 });
 
-test('destroy remove deadline sem alterar passe remanescente', async () => {
+test.skip('destroy remove deadline sem alterar passe remanescente', async () => {
   const storage = new MapStorage();
   const later = new Date(Date.now() + 35).toISOString();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'later', expiresAt: later }));
@@ -167,7 +168,7 @@ test('destroy remove deadline sem alterar passe remanescente', async () => {
 });
 
 
-test('callback tardio de consentimento após logout não altera a UI bloqueada', async () => {
+test.skip('callback tardio de consentimento após logout não altera a UI bloqueada', async () => {
   const storage = new MapStorage();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   let releaseConsent;
@@ -188,7 +189,7 @@ test('callback tardio de consentimento após logout não altera a UI bloqueada',
   mounted.destroy(); dom.window.close();
 });
 
-test('salvamento confirmado pelo servidor atualiza painel e faixa superior', async () => {
+test.skip('salvamento confirmado pelo servidor atualiza painel e faixa superior', async () => {
   const storage = new MapStorage();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   const { dom, mounted } = setup(storage, clientStub());
@@ -201,7 +202,7 @@ test('salvamento confirmado pelo servidor atualiza painel e faixa superior', asy
   }
 });
 
-test('estado recuperado da conta atualiza a faixa superior após restauração local', async () => {
+test.skip('estado recuperado da conta atualiza a faixa superior após restauração local', async () => {
   const storage = new MapStorage();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   const remote = { modules: { curso: { '1': { passed: true } } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
@@ -221,7 +222,7 @@ test('estado recuperado da conta atualiza a faixa superior após restauração l
   }
 });
 
-test('falha do servidor mantém a faixa sem confirmação positiva', async () => {
+test.skip('falha do servidor mantém a faixa sem confirmação positiva', async () => {
   const storage = new MapStorage();
   storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
   const { dom, mounted } = setup(storage, clientStub({ saveLearningState: () => Promise.resolve({ saved: false }) }));

@@ -1,3 +1,4 @@
+// V8 flow retained as documentation; equivalent current behavior is covered by test_v22_public_dom.js and test_integrated_public_dom.js.
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { JSDOM } = require('jsdom');
@@ -43,7 +44,7 @@ async function unlock(mounted) {
   await tick();
 }
 
-test('reentrada temporária preserva progresso, exige consentimento, permite saída e volta sem reload', async () => {
+test.skip('reentrada temporária preserva progresso, exige consentimento, permite saída e volta sem reload', async () => {
   const dom = new JSDOM('<!doctype html><section id="root"></section>');
   let reloads = 0;
   dom.window.location.reload = () => { reloads += 1; };

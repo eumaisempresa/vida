@@ -45,5 +45,6 @@ test('mfSaveLearningState V22 envia apenas payload confirmado e limita 18.000 ca
 
 test('UI usa e-mail e código validados ao chamar cadastro V22', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'integrada/euplus-sync-ui.js'), 'utf8');
-  assert.match(source, /client\.registerAccount\(profile\.email, verifiedCode, profile, true,/);
+  assert.match(source, /client\.registerAccount\(pr\.email,reg\.elements\.code\.value,pr,reg\.elements\.saveProgress\.checked,reg\.elements\.news\.checked\)/);
+  assert.match(source, /function sanitizeProfile/);
 });
