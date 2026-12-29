@@ -1,0 +1,196 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+
+const ROOT = path.join(__dirname, '..');
+const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+const courseId = 'curso-01';
+const state = { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+const DISPLAY_TOKEN = 'd'.repeat(64);
+
+function fetchFixture(url) {
+  const relative = String(url).replace(/^https?:\/\/[^/]+\//, '').replace(/^\.\//, '');
+  const file = path.join(ROOT, relative);
+  return Promise.resolve({ ok: fs.existsSync(file), status: fs.existsSync(file) ? 200 : 404, json: async () => JSON.parse(fs.readFileSync(file, 'utf8')) });
+}
+
+function setup(enabled, client) {
+  const dom = new JSDOM('<!doctype html><p id="save-status"></p><button id="export-backup" hidden></button><button id="clear-data" hidden></button><main id="app" tabindex="-1"></main>', { url: 'https://trilhas.example/vida/', runScripts: 'outside-only' });
+  dom.window.fetch = fetchFixture;
+  dom.window.scrollTo = () => {};
+  dom.window.HTMLElement.prototype.scrollIntoView = () => {};
+  dom.window.EUPlusMF_CERTIFICATE_ENABLED = enabled;
+  dom.window.EUPlusActiveCourseClient = client;
+  dom.window.eval(read('progress.js'));
+  dom.window.eval(read('app.js'));
+  return dom;
+}
+
+function makeClient(calls, overrides = {}) {
+  return {
+    isEnabled: true,
+    isOptedIn: () => true,
+    getSessionToken: () => 'session-private',
+    startFinalAssessment: async (id) => { calls.push(['start', id]); return overrides.start || { started: true, attemptToken: 'attempt-private', expiresAt: '2099-01-01T00:00:00Z', mode: 'legacy_written', minTextChars: 150, minJustificationChars: 80 }; },
+    submitFinalAssessment: async (token, data, id) => { calls.push(['submit', token, data, id]); return overrides.submit || { submitted: true, replayed: false, score: 85, passed: true, feedback: 'Aprovada.', status: { submitted: true, complete: true, passed: true, score: 85 } }; },
+    getCourseCertificationStatus: async (id) => { calls.push(['status', id]); return overrides.status || { courseId: id, eligible: true, certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 85 } }; },
+    setCertificateConsent: async (value) => { calls.push(['issue-consent', value]); return { saved: true, certificateConsent: value, certificateIssueConsent: value }; },
+    setCertificateDisplayConsent: async (value) => { calls.push(['display-consent', value]); return { saved: true, certificateDisplayConsent: value, revocationTokens: value ? [DISPLAY_TOKEN] : [] }; },
+    issueCourseCertificate: async (id, name) => { calls.push(['issue', id, name]); return overrides.issue || { issued: true, replayed: false, verificationCode: 'EU-123', issuedAt: '2099-01-01T00:00:00Z', printedName: name, displayRevocationToken: DISPLAY_TOKEN, operationalLink: 'https://private.example/operations' }; },
+  };
+}
+
+async function show(dom, hash) {
+  for (let index = 0; index < 20; index += 1) await tick();
+  assert.equal(dom.window.EUPlusFrontStagingBridge.replaceLearningState(state), true);
+  dom.window.location.hash = hash;
+  dom.window.dispatchEvent(new dom.window.Event('hashchange'));
+  await tick(); await tick();
+}
+
+function fillOfficialAssessment(dom) {
+  const doc = dom.window.document;
+  doc.querySelector(`#assessment-${courseId}`).value = 'x'.repeat(160);
+  doc.querySelector(`#assessment-justification-${courseId}`).value = 'y'.repeat(90);
+  doc.querySelectorAll('.rubric input[type="checkbox"]').forEach((input) => { input.checked = true; });
+}
+
+test('DOM: gate fechado deixa a prova e o certificado sem RPC', async () => {
+  const calls = []; const dom = setup(false, makeClient(calls));
+  await show(dom, `#prova/${courseId}`);
+  dom.window.document.querySelector('.official-assessment button.button-primary').click();
+  await show(dom, `#certificado/${courseId}`);
+  dom.window.document.querySelector(`#certificate-consent-${courseId}`).click();
+  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  await tick();
+  assert.deepEqual(calls, []);
+  dom.window.close();
+});
+
+test('DOM: prova oficial usa start legacy_written, payload de três booleans e token somente em memória', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls));
+  await show(dom, `#prova/${courseId}`);
+  const official = dom.window.document.querySelector('.official-assessment');
+  official.querySelector('button').click(); await tick();
+  assert.deepEqual(calls.map((entry) => entry[0]), ['start']);
+  assert.equal(official.getAttribute('data-attempt-token'), null);
+  fillOfficialAssessment(dom);
+  official.querySelectorAll('button')[1].click(); await tick(); await tick();
+  assert.equal(calls[1][0], 'submit');
+  assert.equal(calls[1][1], 'attempt-private');
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1][2])), { text: 'x'.repeat(160), justification: 'y'.repeat(90), rubricSelections: [true, true, true] });
+  assert.equal(calls[1][3], courseId);
+  assert.equal('answer' in calls[1][2], false);
+  assert.equal('rubric' in calls[1][2], false);
+  assert.equal(dom.window.document.documentElement.outerHTML.includes('attempt-private'), false);
+  assert.equal(dom.window.document.body.textContent.includes('attempt-private'), false);
+  dom.window.close();
+});
+
+test('DOM: início com formato diferente do contrato não abre a tentativa', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls, { start: { started: true, attemptToken: 'attempt-private', mode: 'official', minTextChars: 150, minJustificationChars: 80 } }));
+  await show(dom, `#prova/${courseId}`);
+  const official = dom.window.document.querySelector('.official-assessment');
+  official.querySelector('button').click(); await tick(); await tick();
+  assert.equal(official.querySelectorAll('button')[1].hidden, true);
+  assert.equal(official.getAttribute('data-attempt-token'), null);
+  dom.window.close();
+});
+
+test('DOM: certificado usa status submetido, consentimentos remotos separados e aceita replay/link sem exibi-los', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls));
+  await show(dom, `#certificado/${courseId}`);
+  assert.ok(calls.map((entry) => entry[0]).every((kind) => kind === 'status'));
+  const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
+  const displayConsent = dom.window.document.querySelector(`#certificate-public-consent-${courseId}`);
+  issueConsent.click(); displayConsent.click();
+  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  await tick(); await tick(); await tick(); await tick();
+  assert.ok(calls.some((entry) => entry[0] === 'status'));
+  assert.ok(calls.some((entry) => entry[0] === 'issue-consent' && entry[1] === true));
+  assert.ok(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true));
+  assert.ok(calls.some((entry) => entry[0] === 'issue'));
+  assert.equal(calls.some((entry) => entry[0] === 'start' || entry[0] === 'submit'), false);
+  const text = dom.window.document.body.textContent;
+  assert.match(text, /EU-123/);
+  assert.equal(text.includes(DISPLAY_TOKEN), false);
+  assert.equal(text.includes('private.example'), false);
+  issueConsent.click();
+  assert.equal(dom.window.document.querySelector('.certificate-issued'), null);
+  dom.window.close();
+});
+
+test('DOM: emissão privada sem token público funciona com o consentimento de display desmarcado', async () => {
+  const calls = [];
+  const privateIssue = { issued: true, replayed: false, verificationCode: 'VIDA-PRIVATE', issuedAt: '2099-01-01T00:00:00Z', printedName: 'Pessoa Exemplo' };
+  const dom = setup(true, makeClient(calls, { issue: privateIssue }));
+  await show(dom, `#certificado/${courseId}`);
+  const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
+  issueConsent.click();
+  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  await tick(); await tick(); await tick();
+  assert.equal(calls.some((entry) => entry[0] === 'issue'), true);
+  assert.equal(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true), false);
+  assert.match(dom.window.document.body.textContent, /VIDA-PRIVATE/);
+  assert.equal(dom.window.document.documentElement.outerHTML.includes('undefined'), false);
+  dom.window.close();
+});
+
+test('DOM: nota remota acima de 100 bloqueia status de emissão e submissão não aprova', async () => {
+  const statusCalls = [];
+  const statusDom = setup(true, makeClient(statusCalls, { status: { courseId, eligible: true, certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 101 } } }));
+  await show(statusDom, `#certificado/${courseId}`);
+  statusDom.window.document.querySelector(`#certificate-consent-${courseId}`).click();
+  statusDom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  statusDom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  await tick(); await tick(); await tick();
+  assert.equal(statusCalls.some((entry) => entry[0] === 'issue'), false);
+  statusDom.window.close();
+
+  const submitCalls = [];
+  const submitDom = setup(true, makeClient(submitCalls, { submit: { submitted: true, passed: true, score: 101 } }));
+  await show(submitDom, `#prova/${courseId}`);
+  const official = submitDom.window.document.querySelector('.official-assessment');
+  official.querySelector('button').click(); await tick();
+  fillOfficialAssessment(submitDom);
+  official.querySelectorAll('button')[1].click(); await tick(); await tick();
+  assert.doesNotMatch(official.querySelector('[role="status"]').textContent, /aprovada pelo backend/i);
+  submitDom.window.close();
+});
+
+test('DOM: emissões privadas rejeitam token malformado ou data inválida', async () => {
+  for (const issue of [
+    { issued: true, verificationCode: 'VIDA-BAD-TOKEN', issuedAt: '2099-01-01T00:00:00Z', printedName: 'Pessoa Exemplo', displayRevocationToken: 'bad-token' },
+    { issued: true, verificationCode: 'VIDA-BAD-DATE', issuedAt: 'data-inválida', printedName: 'Pessoa Exemplo' }
+  ]) {
+    const calls = [];
+    const dom = setup(true, makeClient(calls, { issue }));
+    await show(dom, `#certificado/${courseId}`);
+    dom.window.document.querySelector(`#certificate-consent-${courseId}`).click();
+    dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+    dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+    await tick(); await tick(); await tick();
+    assert.equal(dom.window.document.querySelector('.certificate-issued'), null);
+    dom.window.close();
+  }
+});
+
+test('DOM: status sem submitted=true bloqueia emissão; exibição pública não é requisito', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls, { status: { courseId, eligible: true, certificateConsent: true, finalAssessment: { complete: true, passed: true, score: 85 } } }));
+  await show(dom, `#certificado/${courseId}`);
+  const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
+  issueConsent.click();
+  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  await tick(); await tick(); await tick();
+  assert.equal(calls.some((entry) => entry[0] === 'issue'), false);
+  assert.equal(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true), false);
+  assert.match(dom.window.document.querySelector('.certificate-wrap [role="status"]').textContent, /requisitos de emissão/);
+  dom.window.close();
+});

@@ -81,5 +81,6 @@ test('emissão integrada é localmente bloqueada sem flag, sessão ou consentime
   assert.match(source, /certificateEnabled !== true/);
   assert.doesNotMatch(source, /saveCourseProgress\(courseId, clean\).*issueCourseCertificate/);
   assert.doesNotMatch(source, /issueGuestCourseCertificate[\s\S]*transport\.request\(API_ROUTE_BY_METHOD\.issueGuestCourseCertificate/);
-  assert.match(source, /certificateConsent: true/);
+  assert.match(source, /Object\.assign\(coursePayload\(courseId\), \{ printedName: fullName \}\)/);
+  assert.doesNotMatch(source, /Object\.assign\(coursePayload\(courseId\), \{ printedName: fullName, certificateConsent: true \}\)/);
 });

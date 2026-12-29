@@ -35,15 +35,27 @@ class AccessPolicyTests(unittest.TestCase):
         self.assertIn("ails.eumaisempresa.com.br/privacidade/", self.index)
 
     def test_certificate_consent_is_explicit_unchecked_and_issue_is_blocked(self):
-        self.assertIn("Autorizo a emissão e o registro interno do certificado", self.app)
-        self.assertIn("Autorizo separadamente a consulta pública", self.app)
+        self.assertIn("Aceito expressamente os Termos do certificado e autorizo a emissão", self.app)
+        self.assertIn("não autoriza exibição pública", self.app)
+        self.assertIn("Autorizo separadamente a exibição pública opcional", self.app)
+        self.assertIn("limitada ao meu primeiro nome e à data", self.app)
         self.assertIn("issueConsent.checked = false", self.app)
-        self.assertIn("Marque o consentimento de emissão", self.app)
+        self.assertIn("Aceite expressamente os Termos do certificado", self.app)
         self.assertIn("pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}%", self.app)
         self.assertIn("Books, quizzes e atividades permanecem abertos e opcionais", self.app)
-        self.assertIn("serviço de validação precisa ser ativado", self.app)
-        self.assertIn("nenhum certificado, código ou registro permanente será criado localmente", self.app)
+        self.assertIn("prova oficial, persistência independente dos consentimentos nem status de certificação", self.app)
+        self.assertIn("nenhum certificado, código, registro permanente ou dado público será criado", self.app)
+        self.assertIn("EUPlusMF_CERTIFICATE_ENABLED = false", self.config)
         self.assertNotIn("window.print()", self.app[self.app.index("function renderCertificate"):self.app.index("function renderVolume")])
+
+    def test_v23_client_exposes_only_confirmed_final_and_certificate_wrappers(self):
+        client = (ROOT / "integrada" / "euplus-course-client.js").read_text(encoding="utf-8")
+        for method in ("startFinalAssessment", "submitFinalAssessment", "setCertificateConsent", "setCertificateDisplayConsent", "getCourseCertificationStatus"):
+            self.assertIn(method, client)
+        for route in ("mfStartFinalAssessment", "mfSubmitFinalAssessment", "mfSetCertificateConsent", "mfSetCertificateDisplayConsent", "mfGetCourseCertificationStatus"):
+            self.assertIn(route, client)
+        self.assertIn("mfIssueCourseCertificate", client)
+        self.assertIn("printedName: fullName", client)
 
 
 if __name__ == "__main__":

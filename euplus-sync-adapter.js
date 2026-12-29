@@ -8,16 +8,19 @@
     if (!rootNode || rootNode.dataset.mounted === 'true') return;
     rootNode.dataset.mounted = 'true';
     if (!root.EUPlusSyncUI || !root.EUPlusCourseClient || !root.EUPlusFrontStagingBridge) return;
+    var client = root.EUPlusCourseClient.createClient({
+      enabled: root.EUPlusMF_STAGING_ENABLED === true,
+      bridgeUrl: root.EUPlusMF_BRIDGE_URL,
+      bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN,
+      frontId: frontId,
+      consent: false,
+      certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true
+    });
+    // A referência é volátil: logout/opt-out invalida o token no próprio cliente.
+    root.EUPlusActiveCourseClient = client;
     root.EUPlusSyncUI.mount({
       root: rootNode,
-      client: root.EUPlusCourseClient.createClient({
-        enabled: root.EUPlusMF_STAGING_ENABLED === true,
-        bridgeUrl: root.EUPlusMF_BRIDGE_URL,
-        bridgeOrigin: root.EUPlusMF_BRIDGE_ORIGIN,
-        frontId: frontId,
-        consent: false,
-        certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true
-      }),
+      client: client,
       frontId: frontId,
       title: 'Cadastro e sincronização opcional · EU+ ' + frontId,
       getCourses: root.EUPlusFrontStagingBridge.getCourses,
