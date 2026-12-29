@@ -331,7 +331,9 @@
     function saveProfile(profile, preferences) {
       const clean = whitelistProfile(profile);
       if (!clean.firstName || !clean.currentRole || !clean.desiredRole) throw new Error('firstName, currentRole e desiredRole são obrigatórios; email e whatsapp são opcionais.');
-      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent: true });
+      const choice = preferences === true || preferences === false ? preferences : object(preferences).saveProgressConsent;
+      if (choice !== true && choice !== false) return Promise.reject(new Error('Escolha explicitamente se deseja salvar o perfil.'));
+      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent: choice });
     }
     function setContactMaterialsConsent(consent) {
       if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para novos materiais.'));
@@ -349,7 +351,10 @@
       return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
-    function consentLearning() { return call('mfConsentLearning', { sessionToken, consent: true }); }
+    function consentLearning(consent) {
+      if (consent !== true && consent !== false) return Promise.reject(new Error('Informe uma escolha explícita para o aprendizado.'));
+      return call('mfConsentLearning', { sessionToken, consent });
+    }
     function getLearningState() { return call('mfGetLearningState', { sessionToken, frontId: settings.frontId }); }
     function saveLearningState(state, expectedRevision) {
       return call('mfSaveLearningState', saveLearningStatePayload(sessionToken, settings.frontId, state, expectedRevision));

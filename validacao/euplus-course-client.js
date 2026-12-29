@@ -252,21 +252,22 @@
       const clean = whitelistProfile(profile);
       if (!clean.email || !clean.firstName || !clean.currentRole || !clean.desiredRole) throw new Error('firstName, currentRole, desiredRole e email são obrigatórios; whatsapp é opcional.');
       if (!accountState || accountState.emailVerified !== true || clean.email.toLowerCase() !== cleanString(accountState.email, 254).toLowerCase()) throw new Error('Confirme o e-mail da conta antes de salvar o perfil; ele deve coincidir com o e-mail verificado.');
-      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean, consent: true });
+      return call('mfSaveStudentProfile', { sessionToken, frontId: settings.frontId, profile: clean });
     }
     function getProfile() { return call('mfGetStudentProfile', { sessionToken, frontId: settings.frontId }); }
     function saveCourseProgress(courseId, progress) {
       const base = coursePayload(courseId);
-      return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress), consent: true }));
+      return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
-    function issueCourseCertificate(courseId, derivedMarkers) {
+    function issueCourseCertificate(courseId, derivedMarkers, certificateConsent) {
       const clean = whitelistProgress(derivedMarkers);
+      if (certificateConsent !== true) return Promise.reject(new Error('Consentimento explícito do certificado necessário.'));
       if (!derivedMarkers || derivedMarkers.complete !== true) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão derivada localmente; não aceite um indicador livre.'));
       const expected = Object.keys(clean.modulos).length > 0 && Object.keys(clean.books).length === Object.keys(clean.modulos).length && clean.avaliacoes['mini-prova'] && clean.avaliacoes['mini-prova'].concluida === true;
       if (!expected) return Promise.reject(new Error('Certificado só pode ser emitido após conclusão real de módulos, Books e mini-prova.'));
       if (settings.frontId === 'gestor' && courseId === 'curso-06' && clean.gestorProfileComplete !== true) return Promise.reject(new Error('Certificado Gestor curso-06 exige o perfil especial concluído.'));
-      return saveCourseProgress(courseId, clean).then(() => call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { consent: true, idempotencyKey: 'certificate-' + settings.frontId + '-' + cleanString(courseId, 120) })));
+      return saveCourseProgress(courseId, clean).then(() => call('mfIssueCourseCertificate', Object.assign(coursePayload(courseId), { idempotencyKey: 'certificate-' + settings.frontId + '-' + cleanString(courseId, 120) })));
     }
     function validateCourseCertificate(serial) { return call('mfValidateCourseCertificate', { serial: cleanString(serial, 120) }); }
     function deleteMultiFrontData(confirmation) {

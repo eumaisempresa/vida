@@ -1,236 +1,74 @@
-// V8 flow retained as documentation; equivalent current behavior is covered by test_v22_public_dom.js and test_integrated_public_dom.js.
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { JSDOM } = require('jsdom');
 const ui = require('../integrada/euplus-sync-ui.js');
 const { createClient } = require('../integrada/euplus-course-client.js');
 
-const FRONT_ID = 'vida';
-const future = new Date(Date.now() + 86400000).toISOString();
-const past = new Date(Date.now() - 86400000).toISOString();
-function clientStub(overrides = {}) {
-  let optedIn = false;
-  return {
-    isEnabled: true,
-    setOptIn: (value) => { optedIn = value; },
-    isOptedIn: () => optedIn,
-    clearSession: () => { clientStub.cleared += 1; },
-    validateCourseAccess: overrides.validateCourseAccess || (() => Promise.resolve({ valid: true, expiresAt: future })),
-    requestCourseAccessCode: () => Promise.resolve({ sent: true }),
-    verifyCourseAccessCode: () => Promise.resolve({ accessToken: 'token-a', expiresAt: future }),
-    requestEmailCode: () => Promise.resolve({ sent: true }),
-    confirmEmailCode: () => Promise.resolve({ accountId: 'account-a', expiresAt: future }),
-    getContactMaterialsConsent: () => Promise.resolve({ consented: false }),
-    consentLearning: () => Promise.resolve(),
-    getLearningState: () => Promise.resolve({ found: false }),
-    saveLearningState: () => Promise.resolve({ saved: true, revision: 1 }),
+const empty = { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+function mock(overrides = {}) {
+  const calls = []; let opted = false; let state = null; let revision = 0; let token = '';
+  return { calls, isEnabled: true,
+    setOptIn(v) { opted = v; calls.push(['setOptIn', v]); }, isOptedIn() { return opted; },
+    setSessionToken(v) { token = v; calls.push(['setSessionToken', v]); }, clearSession() { token = ''; calls.push(['clearSession']); },
+    requestRegistrationCode: async (email) => { calls.push(['requestRegistrationCode', email]); return { sent: true }; },
+    requestEmailCode: async (email) => { calls.push(['requestEmailCode', email]); return { sent: true }; },
+    registerAccount: async (email, code, profile, save, news) => { calls.push(['registerAccount', email, code, profile, save, news]); return { signedIn: true, sessionToken: 'session', state: { ...profile, emailVerified: true, saveProgressConsent: save, newsConsent: news } }; },
+    confirmEmailCode: async (email, code) => { calls.push(['confirmEmailCode', email, code]); return { signedIn: true, sessionToken: 'session', state: { email, emailVerified: true, saveProgressConsent: true, newsConsent: false } }; },
+    getLearningState: async () => state ? { found: true, revision, state } : { found: false, revision: 0 },
+    saveLearningState: async (next, expected) => { calls.push(['saveLearningState', expected, next]); state = structuredClone(next); revision = expected + 1; return { saved: true, revision }; },
+    setConsentPreferences: async (save, news) => { calls.push(['setConsentPreferences', save, news]); return { saved: true }; },
     ...overrides,
   };
 }
-clientStub.cleared = 0;
-function setup(storage, client, syncOptions = {}) {
-  const dom = new JSDOM('<!doctype html><p id="save-status">Andamento atualizado nesta sessão; aguardando confirmação da conta.</p><section id="root"></section>', { url: 'http://localhost/' + FRONT_ID + '/' });
-  const mounted = ui.mount({ root: dom.window.document.getElementById('root'), storage, frontId: FRONT_ID, client, title: 'EU+', ...syncOptions });
-  return { dom, mounted };
+function setup(client, local = structuredClone(empty), extra = {}) {
+  const dom = new JSDOM('<!doctype html><p id="save-status">Andamento local.</p><section id="root"></section>');
+  const box = { value: local };
+  const mounted = ui.mount({ root: dom.window.document.querySelector('#root'), client, frontId: 'vida', getState: () => box.value, replaceState: (v, guard) => { if (guard && !guard()) return false; box.value = v; return true; }, clearState: () => { box.value = structuredClone(empty); }, onSaved: (x) => { dom.window.document.querySelector('#save-status').textContent = x.restored ? 'Andamento recuperado da conta.' : 'Andamento salvo na conta.'; }, ...extra });
+  return { dom, mounted, box };
 }
-const tick = () => new Promise((resolve) => setImmediate(resolve));
-async function resumeAccountV8(mounted) {
-  const panel = mounted.panel;
-  const win = panel.ownerDocument.defaultView;
-  panel.querySelector('[data-send] input[name=email]').value = 'aluno@example.com';
-  panel.querySelector('[data-send]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
-  await tick();
-  panel.querySelector('[data-verify] input[name=code]').value = '123456';
-  panel.querySelector('[data-verify]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
-  await tick();
-  panel.querySelector('[data-action=temporary]').click();
-  panel.querySelector('[data-action=temporary-resume]').click();
-  await tick();
-  panel.querySelector('[data-action=request-account-code]').click();
-  await tick();
-  panel.querySelector('[data-verify] input[name=code]').value = '654321';
-  panel.querySelector('[data-verify]').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
-  await tick(); await tick();
+async function register(panel, dom, save = true) {
+  panel.querySelector('[data-action=register]').click();
+  const f = panel.querySelector('[data-registration]');
+  f.elements.email.value = 'Pessoa@Example.com'; f.elements.firstName.value = 'Pessoa'; f.elements.currentRole.value = 'Analista'; f.elements.desiredRole.value = 'Gestora'; f.elements.code.value = '123456'; f.elements.saveProgress.checked = save;
+  f.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
 }
 
-test.skip('logout com cliente real desativa opt-in antes de limpar a sessão sem lançar', () => {
-  const client = createClient({ frontId: FRONT_ID, enabled: false });
-  const calls = [];
-  const setOptIn = client.setOptIn;
-  const clearSession = client.clearSession;
-  client.setOptIn = (value) => { calls.push('setOptIn:' + value); return setOptIn(value); };
-  client.clearSession = () => { calls.push('clearSession'); return clearSession(); };
-  client.setOptIn(true);
-  client.setSessionToken('session-token', { accountId: 'account-a' });
-  const storage = new MapStorage();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
-  const { dom, mounted } = setup(storage, client);
-  assert.doesNotThrow(() => mounted.panel.querySelector('[data-action="logout"]').click());
-  assert.deepEqual(calls, ['setOptIn:true', 'setOptIn:false', 'clearSession']);
-  assert.equal(client.isOptedIn(), false);
-  assert.equal(client.getSessionToken(), '');
-  assert.equal(client.getAccountState(), null);
-  assert.throws(() => client.getLearningState(), /Opt-in explícito/);
-  assert.equal(storage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  mounted.destroy(); dom.window.close();
+test('logout do cliente real desativa opt-in, limpa sessão e não lança', () => {
+  const client = createClient({ frontId: 'vida', enabled: false }); client.setOptIn(true); client.setSessionToken('session', { accountId: 'a' });
+  assert.doesNotThrow(() => { client.setOptIn(false); client.clearSession(); });
+  assert.equal(client.isOptedIn(), false); assert.equal(client.getSessionToken(), ''); assert.equal(client.getAccountState(), null); assert.throws(() => client.getLearningState(), /Opt-in explícito/); client.dispose();
 });
 
-test.skip('logout DOM remove passe, bloqueia, invalida sessão e não permite retomar após reload', async () => {
-  const storage = new MapStorage();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
-  const client = clientStub();
-  const { dom, mounted } = setup(storage, client);
-  await tick();
-  mounted.panel.querySelector('[data-action="resume"]').click();
-  await tick();
-  mounted.panel.querySelector('[data-action="logout"]').click();
-  assert.equal(storage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  assert.equal(clientStub.cleared > 0, true);
-  assert.match(mounted.panel.querySelector('[data-status]').textContent, /novo código/);
-  mounted.destroy();
-  const second = setup(storage, client);
-  await tick();
-  assert.equal(second.mounted.panel.querySelector('[data-action="resume"]').hidden, true);
-  second.mounted.destroy();
-  dom.window.close();
-  second.dom.window.close();
+test('conteúdo aberto permanece acessível após logout e novo mount não herda conta', async () => {
+  const client = mock(); const first = setup(client); await register(first.mounted.panel, first.dom); assert.equal(first.mounted.panel.querySelector('[data-account]').hidden, false);
+  first.mounted.panel.querySelector('[data-action=logout]').click(); assert.equal(first.mounted.panel.querySelector('[data-account]').hidden, true); assert.match(first.mounted.panel.querySelector('[data-status]').textContent, /conteúdo continua aberto/);
+  const second = setup(client); assert.equal(second.mounted.panel.querySelector('[data-public]').hidden, false); assert.equal(second.mounted.panel.querySelector('[data-account]').hidden, true); first.mounted.destroy(); second.mounted.destroy(); first.dom.window.close(); second.dom.window.close();
 });
 
-test.skip('expiração inequívoca limpa passe sem chamar validação; falha transitória preserva passe', async () => {
-  const expiredStorage = new MapStorage();
-  expiredStorage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'expired', expiresAt: past }));
-  let expiredCalls = 0;
-  const expired = setup(expiredStorage, clientStub({ validateCourseAccess: () => { expiredCalls += 1; return Promise.reject(new Error('rede')); } }));
-  await tick();
-  assert.equal(expiredCalls, 0);
-  assert.equal(expiredStorage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  expired.mounted.destroy(); expired.dom.window.close();
-
-  const networkStorage = new MapStorage();
-  networkStorage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'keep', expiresAt: future }));
-  const network = setup(networkStorage, clientStub({ validateCourseAccess: () => Promise.reject(new Error('falha de rede')) }));
-  await tick();
-  assert.notEqual(networkStorage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  assert.match(network.mounted.panel.querySelector('[data-status]').textContent, /Não foi possível validar/);
-  network.mounted.destroy(); network.dom.window.close();
+test('sessão stale não reaplica salvamento depois de opt-out', async () => {
+  let release; let saves = 0; const client = mock({ saveLearningState: () => new Promise((resolve) => { release = resolve; }) });
+  const { mounted, dom } = setup(client); const c = mounted.coordinator; c.optIn(); const pending = c.flushAutosave(); await tick(); c.optOut(); release({ saved: true, revision: 1 }); const result = await pending; assert.equal(result.stale, true); assert.equal(saves, 0); mounted.destroy(); dom.window.close();
 });
 
-class MapStorage {
-  constructor() { this.data = new Map(); }
-  getItem(key) { return this.data.has(key) ? this.data.get(key) : null; }
-  setItem(key, value) { this.data.set(key, String(value)); }
-  removeItem(key) { this.data.delete(key); }
-  get(key) { return this.getItem(key); }
-  set(key, value) { this.setItem(key, value); }
-}
-
-
-test.skip('expiração ativa limpa passe enquanto a aba fica aberta e restaura o formulário', async () => {
-  const storage = new MapStorage();
-  const soon = new Date(Date.now() + 20).toISOString();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'soon', expiresAt: soon }));
-  const { dom, mounted } = setup(storage, clientStub({ validateCourseAccess: () => Promise.resolve({ valid: true, expiresAt: soon }) }));
-  await new Promise((resolve) => setTimeout(resolve, 45));
-  assert.equal(storage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  assert.equal(mounted.panel.querySelector('[data-send]').hidden, false);
-  assert.equal(mounted.panel.querySelector('[data-options]').hidden, true);
-  assert.match(mounted.panel.querySelector('[data-status]').textContent, /expirou/);
-  mounted.destroy(); dom.window.close();
+test('salvamento confirmado atualiza faixa e falha não confirma', async () => {
+  const client = mock(); const { mounted, dom } = setup(client); await register(mounted.panel, dom, true); assert.equal(dom.window.document.querySelector('#save-status').textContent, 'Andamento salvo na conta.'); mounted.panel.querySelector('[data-action=logout]').click(); mounted.destroy(); dom.window.close();
+  const failing = mock({ saveLearningState: async () => ({ saved: false }) }); const x = setup(failing); x.mounted.coordinator.optIn(); await assert.rejects(x.mounted.coordinator.flushAutosave(), /não confirmado/); assert.equal(x.dom.window.document.querySelector('#save-status').textContent, 'Andamento local.'); x.mounted.destroy(); x.dom.window.close();
 });
 
-test.skip('focus revalida deadline após suspensão e resposta atrasada não reativa acesso', async () => {
-  const storage = new MapStorage();
-  const soon = new Date(Date.now() + 500).toISOString();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'pending', expiresAt: soon }));
-  let release;
-  const client = clientStub({ validateCourseAccess: () => new Promise((resolve) => { release = resolve; }) });
-  const { dom, mounted } = setup(storage, client);
-  await tick();
-  await new Promise((resolve) => setTimeout(resolve, 550));
-  dom.window.dispatchEvent(new dom.window.Event('focus'));
-  assert.equal(storage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  release({ valid: true, expiresAt: new Date(Date.now() + 86400000).toISOString() });
-  await tick();
-  assert.equal(mounted.panel.querySelector('[data-options]').hidden, true);
-  assert.equal(mounted.panel.querySelector('[data-send]').hidden, false);
-  mounted.destroy(); dom.window.close();
+test('estado remoto é restaurado apenas quando o local está vazio', async () => {
+  const remote = { modules: { '1': { concluido: true } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
+  const client = mock({ getLearningState: async () => ({ found: true, revision: 4, state: remote }) }); const x = setup(client); x.mounted.coordinator.optIn(); await x.mounted.coordinator.syncAll(); assert.deepEqual(x.box.value, remote); assert.equal(x.dom.window.document.querySelector('#save-status').textContent, 'Andamento recuperado da conta.'); x.mounted.destroy(); x.dom.window.close();
 });
 
-test.skip('destroy remove deadline sem alterar passe remanescente', async () => {
-  const storage = new MapStorage();
-  const later = new Date(Date.now() + 35).toISOString();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'later', expiresAt: later }));
-  const { dom, mounted } = setup(storage, clientStub());
-  mounted.destroy();
-  await new Promise((resolve) => setTimeout(resolve, 50));
-  assert.notEqual(storage.get(ui.ACCESS_KEY_PREFIX + FRONT_ID), null);
-  dom.window.close();
+test('conflito exige escolha explícita e não sobrescreve silenciosamente', async () => {
+  const client = mock({ getLearningState: async () => ({ found: true, revision: 3, state: { modules: { remote: true }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} } }) }); const x = setup(client, { modules: { local: true }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} }); x.mounted.coordinator.optIn(); await assert.rejects(x.mounted.coordinator.syncAll(), /versões diferentes/); await assert.rejects(x.mounted.coordinator.resolveConflict('invalid'), /Escolha local ou remoto/); x.mounted.destroy(); x.dom.window.close();
 });
 
-
-test.skip('callback tardio de consentimento após logout não altera a UI bloqueada', async () => {
-  const storage = new MapStorage();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
-  let releaseConsent;
-  const client = clientStub({
-    getContactMaterialsConsent: () => new Promise((resolve) => { releaseConsent = resolve; }),
-    setContactMaterialsConsent: () => new Promise((resolve) => { releaseConsent = resolve; }),
-  });
-  const { dom, mounted } = setup(storage, client);
-  await tick();
-  mounted.panel.querySelector('[data-action="resume"]').click();
-  await tick();
-  mounted.panel.querySelector('[data-action="save-news"]').click();
-  mounted.panel.querySelector('[data-action="logout"]').click();
-  releaseConsent({ consented: true });
-  await tick();
-  assert.match(mounted.panel.querySelector('[data-status]').textContent, /novo código/);
-  assert.equal(mounted.panel.querySelector('[data-send]').hidden, false);
-  mounted.destroy(); dom.window.close();
+test('callback tardio após logout não altera estado local nem reativa conta', async () => {
+  let release; const client = mock({ setConsentPreferences: () => new Promise((resolve) => { release = resolve; }) }); const x = setup(client); await register(x.mounted.panel, x.dom, false); const p = x.mounted.panel; p.querySelector('[data-save]').checked = true; p.querySelector('[data-action=save-consents]').click(); p.querySelector('[data-action=logout]').click(); release({ saved: true }); await tick(); assert.equal(p.querySelector('[data-account]').hidden, true); assert.notEqual(p.querySelector('[data-status]').textContent, 'Preferências salvas.'); x.mounted.destroy(); x.dom.window.close();
 });
 
-test.skip('salvamento confirmado pelo servidor atualiza painel e faixa superior', async () => {
-  const storage = new MapStorage();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
-  const { dom, mounted } = setup(storage, clientStub());
-  try {
-    await resumeAccountV8(mounted);
-    assert.equal(mounted.panel.querySelector('[data-account-label]').textContent, 'Conta ativa. Books, respostas e textos serão salvos após a sincronização.');
-    assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento salvo na conta.');
-  } finally {
-    mounted.destroy(); dom.window.close();
-  }
-});
-
-test.skip('estado recuperado da conta atualiza a faixa superior após restauração local', async () => {
-  const storage = new MapStorage();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
-  const remote = { modules: { curso: { '1': { passed: true } } }, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
-  let local = {};
-  const client = clientStub({ getLearningState: () => Promise.resolve({ found: true, revision: 4, state: remote }) });
-  const { dom, mounted } = setup(storage, client, {
-    getState: () => local,
-    replaceState: (state, isCurrent) => { if (!isCurrent()) return false; local = state; return true; },
-  });
-  try {
-    await resumeAccountV8(mounted);
-    assert.deepEqual(local, remote);
-    assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento recuperado da conta.');
-    assert.match(mounted.panel.querySelector('[data-status]').textContent, /sincronizado/);
-  } finally {
-    mounted.destroy(); dom.window.close();
-  }
-});
-
-test.skip('falha do servidor mantém a faixa sem confirmação positiva', async () => {
-  const storage = new MapStorage();
-  storage.set(ui.ACCESS_KEY_PREFIX + FRONT_ID, JSON.stringify({ frontId: FRONT_ID, accessToken: 'token-a', expiresAt: future }));
-  const { dom, mounted } = setup(storage, clientStub({ saveLearningState: () => Promise.resolve({ saved: false }) }));
-  try {
-    await resumeAccountV8(mounted);
-    assert.equal(dom.window.document.getElementById('save-status').textContent, 'Andamento atualizado nesta sessão; aguardando confirmação da conta.');
-    assert.match(mounted.panel.querySelector('[data-status]').textContent, /sincronização não confirmada/);
-  } finally {
-    mounted.destroy(); dom.window.close();
-  }
+test('cadastro sem autorização mantém sessão local e autorização posterior é explícita', async () => {
+  const client = mock(); const x = setup(client); await register(x.mounted.panel, x.dom, false); assert.equal(client.calls.some((c) => c[0] === 'saveLearningState'), false); assert.equal(x.mounted.coordinator.isOptedIn(), false); const p = x.mounted.panel; p.querySelector('[data-save]').checked = true; p.querySelector('[data-news]').checked = false; p.querySelector('[data-action=save-consents]').click(); await tick(); assert.equal(x.mounted.coordinator.isOptedIn(), true); assert.equal(client.calls.some((c) => c[0] === 'setConsentPreferences' && c[1] === true && c[2] === false), true); assert.equal(client.calls.some((c) => c[0] === 'saveLearningState'), true); x.mounted.destroy(); x.dom.window.close();
 });

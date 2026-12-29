@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const client = require('../integrada/euplus-course-client.js');
+const validationClient = require('../validacao/euplus-course-client.js');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -47,4 +48,23 @@ test('UI usa e-mail e código validados ao chamar cadastro V22', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'integrada/euplus-sync-ui.js'), 'utf8');
   assert.match(source, /client\.registerAccount\(pr\.email,reg\.elements\.code\.value,pr,reg\.elements\.saveProgress\.checked,reg\.elements\.news\.checked\)/);
   assert.match(source, /function sanitizeProfile/);
+});
+
+test('métodos legacy de perfil e aprendizado exigem escolha explícita', async () => {
+  const instance = client.createClient({ frontId: 'vida', enabled: false });
+  await assert.rejects(instance.saveProfile({ firstName: 'A', currentRole: 'R', desiredRole: 'D' }), /Escolha explicitamente/);
+  await assert.rejects(instance.consentLearning(), /escolha explícita/);
+  instance.dispose();
+});
+
+test('cliente de validação não envia consentimento implícito e certificado mantém gate', () => {
+  const source = fs.readFileSync(path.join(__dirname, '..', 'validacao/euplus-course-client.js'), 'utf8');
+  assert.doesNotMatch(source, /mfSaveStudentProfile', \{ sessionToken, frontId: settings\.frontId, profile: clean, consent: true \}/);
+  assert.doesNotMatch(source, /Object\.assign\(base, \{ progress: whitelistProgress\(progress\), consent: true \}\)/);
+  assert.doesNotMatch(source, /mfIssueCourseCertificate', Object\.assign\(coursePayload\(courseId\), \{ consent: true/);
+  assert.match(source, /certificateConsent !== true/);
+  const instance = validationClient.createClient({ frontId: 'vida', enabled: false, consent: true, sessionToken: 's' });
+  return assert.rejects(instance.saveCourseProgress('curso-01', {}), /desabilitada|ponte/)
+    .then(() => assert.rejects(instance.issueCourseCertificate('curso-01', { complete: true }, false), /Consentimento explícito/))
+    .finally(() => instance.dispose());
 });
