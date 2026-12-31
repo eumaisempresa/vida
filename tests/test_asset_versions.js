@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const VERSION = '20261231-sync-assessment-2';
+const CLIENT_VERSION = '20261231-registration-code-1';
 const APP_VERSION = '20261231-proof-controls-3';
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
@@ -23,6 +24,7 @@ test('app.js usa o cache-buster específico da correção de controles de prova'
 
 test('página principal referencia recursos alterados com a versão de sincronização atual', () => {
   for (const resource of expectedResources) {
+    if (resource === 'integrada/euplus-course-client.js') continue;
     const escaped = resource.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const pattern = new RegExp(`(?:src|href)="${escaped}\\?v=${VERSION}"`);
     assert.match(INDEX, pattern, `${resource} precisa da versão ${VERSION}`);
@@ -31,10 +33,16 @@ test('página principal referencia recursos alterados com a versão de sincroniz
 
 test('página principal não mantém versões antigas nos recursos alterados', () => {
   for (const resource of expectedResources) {
+    if (resource === 'integrada/euplus-course-client.js') continue;
     const escaped = resource.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const pattern = new RegExp(`(?:src|href)="${escaped}\\?v=(?!${VERSION})[^" ]+"`);
     assert.doesNotMatch(INDEX, pattern, `${resource} ainda aponta para uma versão antiga`);
   }
+});
+
+test('cliente real de cadastro usa cache-buster próprio da ponte de código', () => {
+  assert.match(INDEX, new RegExp(`src="integrada/euplus-course-client\\.js\\?v=${CLIENT_VERSION}"`));
+  assert.doesNotMatch(INDEX, /src="integrada\/euplus-course-client\.js\?v=(?!20261231-registration-code-1)[^" ]+"/);
 });
 
 test('progress.js permanece sem cache-buster até ser alterado', () => {
