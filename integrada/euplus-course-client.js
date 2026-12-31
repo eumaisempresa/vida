@@ -17,7 +17,7 @@
     'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
     'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSetConsentPreferences', 'mfSaveCourseProgress',
     'mfGetCourseProgress', 'mfGetLearningState', 'mfSaveLearningState', 'mfSetCertificateConsent', 'mfSetCertificateDisplayConsent',
-    'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfGetFinalAvailabilityReadOnly', 'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
   ]);
   const API_ROUTE_BY_METHOD = Object.freeze({
     requestRegistrationCode: 'mfRequestRegistrationCode',
@@ -296,6 +296,7 @@
     const settings = Object.assign({ enabled: false, bridgeUrl: '', frontId: '', sessionToken: '', consent: false, certificateEnabled: false }, options || {});
     if (!validFront(settings.frontId)) throw new Error('frontId deve ser uma das cinco frentes EU+: empreender, negocio, gestor, vida ou missao.');
     const transport = createTransport(settings);
+    const finalAvailabilityRequests = new Map();
     let optIn = settings.consent === true;
     let sessionToken = optIn ? cleanString(settings.sessionToken, 240) : '';
     let accountState = null;
@@ -388,6 +389,15 @@
       });
     }
     function getCourseCertificationStatus(courseId) { return call('mfGetCourseCertificationStatus', coursePayload(courseId)); }
+    function getFinalAvailabilityReadOnly(courseId) {
+      const cleanCourseId = cleanString(courseId, 120);
+      if (!validCourse(cleanCourseId)) return Promise.reject(new Error('courseId obrigatório.'));
+      if (finalAvailabilityRequests.has(cleanCourseId)) return finalAvailabilityRequests.get(cleanCourseId);
+      const request = transport.request('mfGetFinalAvailabilityReadOnly', { frontId: cleanString(settings.frontId, 40).toLowerCase(), courseId: cleanCourseId })
+        .catch((error) => { finalAvailabilityRequests.delete(cleanCourseId); throw error; });
+      finalAvailabilityRequests.set(cleanCourseId, request);
+      return request;
+    }
     function startFinalAssessment(courseId) { return call('mfStartFinalAssessment', coursePayload(courseId)); }
     function submitFinalAssessment(attemptToken, data, courseId) {
       const token = cleanString(attemptToken, 240);
@@ -424,7 +434,7 @@
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isCertificateEnabled: () => settings.certificateEnabled === true, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setConsentPreferences, setContactMaterialsConsent, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, setCertificateConsent, setCertificateDisplayConsent, getCourseCertificationStatus, startFinalAssessment, submitFinalAssessment, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, issueGuestCourseCertificate, validateCourseCertificate, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isCertificateEnabled: () => settings.certificateEnabled === true, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setConsentPreferences, setContactMaterialsConsent, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, setCertificateConsent, setCertificateDisplayConsent, getCourseCertificationStatus, getFinalAvailabilityReadOnly, startFinalAssessment, submitFinalAssessment, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, issueGuestCourseCertificate, validateCourseCertificate, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
   return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, API_ROUTE_BY_METHOD, SUPPORTED_ACTIONS: Array.from(ACTIONS), whitelistProfile, whitelistProgress, finalAssessmentPayload, registerAccountPayload, saveLearningStatePayload, createTransport, createClient };
 });
