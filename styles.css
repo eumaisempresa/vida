@@ -173,3 +173,5 @@
 .course-card:focus-visible,.module-card:focus-visible{outline:3px solid #8a672d;outline-offset:3px}
 .optional-badge{display:inline-flex;align-items:center;width:max-content;margin:.35rem 0 .15rem;padding:.3rem .65rem;border:1px solid #8a672d;border-radius:999px;background:#fff8e8;color:#5b4217;font-size:.75rem;font-weight:800;letter-spacing:.04em}
 .certificate-disabled-notice{margin-top:1rem;border-left:4px solid #8a672d;background:#fff8e8;color:#3d301f}
+
+.private-credential-panel{margin-top:1.25rem;border-left:4px solid var(--gold,#bd934f)}.private-credential-panel h2{margin-top:0}.private-credential-reveal{display:grid;gap:.6rem;margin:1rem 0}.private-credential-item{display:flex;align-items:center;gap:.7rem;padding:.7rem;border:1px solid #e0d4b5;border-radius:8px;background:#fffdf8}.private-credential-value{word-break:break-all;letter-spacing:.04em}.private-credential-panel .field-label{margin-top:.8rem}

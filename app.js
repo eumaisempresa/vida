@@ -19,6 +19,8 @@
   let courses = [];
   let accessMode = 'temporary';
   let accountIdentity = null;
+  // Credenciais privadas ficam somente em memória; nunca entram no progresso, exportação, URL ou logs.
+  let privateRevocationCredentials = [];
   let state = emptyState();
 
   const CONTRIBUTION_MESSAGE = 'Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.';
@@ -97,6 +99,19 @@
     button.addEventListener('click', callback);
     return button;
   }
+
+  function validRevocationCredential(value) { return typeof value === 'string' && /^[a-f0-9]{64}$/i.test(value.trim()); }
+  function issuedRevocationCredential(result) { const source = result && typeof result === 'object' ? result : {}; const token = [source.displayRevocationToken, source.revocationToken, source.revocationCredential].find(validRevocationCredential); return token ? token.trim().toLowerCase() : ''; }
+  function privateCredentialPanel() {
+    const section = el('section', 'private-credential-panel no-print'); section.setAttribute('aria-labelledby', 'private-credential-title');
+    section.append(el('h2', '', 'Revogar exibição pública dos certificados desta conta'), el('p', '', 'A credencial abaixo é privada, não é um código público e não é salva no andamento desta trilha. Usá-la revoga a exibição pública dos certificados associados, sem apagar certificados ou registros.'), el('p', 'field-help', 'Este recurso pode ser usado sem sessão após limpar o vínculo da conta. A credencial só será enviada por uma integração explicitamente disponível e nunca é registrada nesta página.'));
+    const reveal = el('div', 'private-credential-reveal'); privateRevocationCredentials.forEach((token, index) => { const item = el('div', 'private-credential-item'); const code = el('code', 'private-credential-value', token); code.setAttribute('aria-label', `Credencial privada ${index + 1}`); item.append(code); reveal.append(item); }); if (!privateRevocationCredentials.length) reveal.append(el('p', 'field-help', 'Nenhuma credencial está sendo exibida nesta tela. Ela só aparece imediatamente após uma emissão que a devolva explicitamente.'));
+    const label = el('label', 'field-label', 'Credencial privada para usar depois'); label.htmlFor = 'revocation-credential-input'; const input = el('input', 'text-input'); input.id = label.htmlFor; input.type = 'password'; input.autocomplete = 'off'; input.maxLength = 64; input.spellcheck = false;
+    const status = el('p', 'private-status-line'); status.setAttribute('role', 'status');
+    const revoke = actionButton('Revogar exibição pública', 'button button-secondary', () => { const token = input.value.trim(); if (!validRevocationCredential(token)) { status.textContent = 'Informe uma credencial privada válida de 64 caracteres hexadecimais.'; input.focus(); return; } const handler = window.EUPlusCertificateRevocationClient; const fn = handler && (handler.revokeByToken || handler.revokeCertificateDisplayByToken); if (typeof fn !== 'function') { status.textContent = 'A integração de revogação está indisponível; a credencial não foi enviada.'; return; } revoke.disabled = true; Promise.resolve(fn.call(handler, token)).then((result) => { status.textContent = result && result.revoked === true ? 'Exibição pública revogada.' : 'A credencial não foi aceita; nada foi alterado.'; }).catch(() => { status.textContent = 'Não foi possível revogar agora; a credencial não foi registrada nesta página.'; }).finally(() => { revoke.disabled = false; }); });
+    section.append(reveal, label, input, revoke, status); return section;
+  }
+  function receiveIssuedCertificate(result) { const token = issuedRevocationCredential(result); if (!token || privateRevocationCredentials.includes(token)) return false; privateRevocationCredentials = [...privateRevocationCredentials, token]; if (location.hash.startsWith('#certificado/')) render(); return true; }
 
   function contributionInvitation() {
     const section = el('section', 'contribution-panel no-print');
@@ -838,7 +853,7 @@
       req.appendChild(disabledNotice);
     }
     const nav = el('div', 'actions-row no-print'); nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha de formação', '#trilha'));
-    wrap.append(heading, req, form, nav); page.appendChild(wrap); setMain(page);
+    wrap.append(heading, req, form, privateCredentialPanel(), nav); page.appendChild(wrap); setMain(page);
     if (certificateEnabled) loadStatus().then(() => { status.textContent = 'Status oficial consultado; revise os consentimentos antes de solicitar.'; }).catch((error) => { status.textContent = error.message; });
   }
 
@@ -991,6 +1006,7 @@
   function normalizeLegacyState(legacy) {
     return EUPlusProgress.migrateQuizState(legacy, QUIZ_REORDER);
   }
+  window.EUPlusCertificateDelivery = Object.freeze({ receiveIssueResult: receiveIssuedCertificate });
   window.EUPlusFrontStagingBridge = {
     getCourses: function () { return syncCourseList(); },
     getProgress: function (course) { return window.EUPlusCourseSyncProgress.deriveCourseMarkers(course, state, 'vida'); },

@@ -16,6 +16,10 @@
       consent: false,
       certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true
     });
+    root.EUPlusCertificateRevocationClient = Object.freeze({
+      revokeCertificateDisplayByToken: function (token) { return client.revokeCertificateDisplayByToken(token); },
+      revokeByToken: function (token) { return client.revokeCertificateDisplayByToken(token); }
+    });
     if (root.location && root.location.origin === root.EUPlusMF_SITE_ORIGIN && typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
     // A referência é volátil: logout/opt-out invalida o token no próprio cliente.
     root.EUPlusActiveCourseClient = client;
