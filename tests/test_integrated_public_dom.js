@@ -57,7 +57,7 @@ test('integração pública real: curso/Book, autosave, restauração, consentim
     Object.assign(client, {
       isEnabled: true,
       requestRegistrationCode: async () => ({ sent: true }),
-      registerAccount: async (email, code, profile, save, news) => ({ signedIn: true, sessionToken: 'A', state: { ...profile, saveProgressConsent: save, newsConsent: news } }),
+      registerAccount: async (email, code, profile, save, news) => ({ registered: true, sessionToken: 'A', state: { ...profile, saveProgressConsent: save, newsConsent: news } }),
       getLearningState: async () => remote ? { found: true, revision, state: remote } : { found: false, revision: 0 },
       saveLearningState: async (state, expected) => { calls.push(['save', state]); remote = structuredClone(state); revision = expected + 1; return { saved: true, revision }; },
       setConsentPreferences: async () => ({ saved: true }),
@@ -78,6 +78,8 @@ test('integração pública real: curso/Book, autosave, restauração, consentim
   form.elements.email.value = 'a@example.com'; form.elements.firstName.value = 'Ana'; form.elements.currentRole.value = 'Analista'; form.elements.desiredRole.value = 'Gestora'; form.elements.code.value = '123456'; form.elements.saveProgress.checked = true;
   form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
   assert.equal(calls.length >= 1, true);
+  assert.equal(root.querySelector('[data-account]').hidden, false);
+  assert.doesNotMatch(root.querySelector('[data-status]').textContent, /Sessão não confirmada pelo servidor/);
   assert.ok(remote.books['curso-01']['1']);
   const restored = structuredClone(remote);
   dom.window.document.querySelector('[data-action="logout"]').click();
