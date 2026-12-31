@@ -8,7 +8,7 @@ const VERSION = '20261231-sync-assessment-2';
 const ADAPTER_VERSION = '20261231-book-sync-contribution-1';
 const CLIENT_VERSION = '20261231-private-revocation-1';
 const UI_VERSION = '20261231-book-sync-contribution-1';
-const CERTIFICATE_VERSION = '20261231-certificate-issuance-1';
+const CERTIFICATE_VERSION = '20261231-certificate-issuance-4';
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const expectedResources = [
@@ -22,8 +22,8 @@ const expectedResources = [
 test('app.js e a configuração da ponte usam o cache-buster da emissão de certificado', () => {
   assert.match(INDEX, new RegExp(`src="app\\.js\\?v=${CERTIFICATE_VERSION}"`));
   assert.match(INDEX, new RegExp(`src="euplus-mf-config\\.js\\?v=${CERTIFICATE_VERSION}"`));
-  assert.doesNotMatch(INDEX, /src="app\.js\?v=(?!20261231-certificate-issuance-1)[^" ]+"/);
-  assert.doesNotMatch(INDEX, /src="euplus-mf-config\.js\?v=(?!20261231-certificate-issuance-1)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="app\.js\?v=(?!20261231-certificate-issuance-4)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="euplus-mf-config\.js\?v=(?!20261231-certificate-issuance-4)[^" ]+"/);
 });
 
 test('página principal referencia recursos alterados com a versão de sincronização atual', () => {

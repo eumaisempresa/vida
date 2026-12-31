@@ -293,7 +293,7 @@
     const totalText = el('strong', '', `${totalPassed} de ${totalModules} testes de módulo aprovados`);
     const percent = totalModules ? Math.round((totalPassed / totalModules) * 100) : 0;
     overviewTop.append(totalText, el('span', '', `${percent}% da trilha`));
-    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso inclui uma mini-prova aplicada. A emissão de certificados está bloqueada até que o serviço de validação seja ativado e testado.'));
+    summary.append(overviewTop, progressBar(percent, 'Progresso total dos testes de módulo'), el('p', 'progress-label', 'Cada curso inclui uma mini-prova aplicada. O serviço de validação confirma os requisitos oficiais para a emissão; a confirmação não garante resultado e não remove os gates de consentimento e status.'));
     page.appendChild(summary);
 
     const content = el('div', 'content-wrap');
@@ -414,7 +414,8 @@
       if (referenceList.childElementCount) main.appendChild(references);
     }
     const bookLabel = el('label', 'field-label', 'Registre no Book deste curso');
-    const bookHelp = el('p', 'field-help', `A resposta fica apenas enquanto esta página está aberta e pode ser perdida ao recarregar ou fechar; o salvamento em conta está indisponível. Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
+    const bookPersistence = accessMode === 'account' ? bookPersistenceMessage() : 'A resposta fica apenas enquanto esta página está aberta e pode ser perdida ao recarregar ou fechar; o salvamento em conta está indisponível.';
+    const bookHelp = el('p', 'field-help', `${bookPersistence} Para contar como atividade concluída, registre ao menos ${MIN_BOOK_CHARS} caracteres; você pode editar depois e imprimir ou salvar o Book em PDF.`);
     const bookArea = el('textarea', 'text-area');
     bookArea.id = 'book-answer';
     bookArea.value = bookValue(course.course_id, module.number);
@@ -819,21 +820,27 @@
     const status = el('p', 'status-line'); status.setAttribute('role', 'status');
     const client = window.EUPlusActiveCourseClient; const certificateEnabled = window.EUPlusMF_CERTIFICATE_ENABLED === true;
     const officialAssessmentPassed = (result) => result && result.courseId === course.course_id && result.eligible === true && result.certificateConsent === true && result.finalAssessment && result.finalAssessment.submitted === true && result.finalAssessment.complete === true && result.finalAssessment.passed === true && typeof result.finalAssessment.score === 'number' && Number.isFinite(result.finalAssessment.score) && result.finalAssessment.score >= EUPlusProgress.ASSESSMENT_PASS_PERCENT && result.finalAssessment.score <= 100;
+    let officialStatusPassed = false;
     let issuedPanel = null;
     const removeIssued = () => { if (issuedPanel) { issuedPanel.remove(); issuedPanel = null; } };
+    const updateIssueButtonState = () => {
+      if (typeof issue === 'undefined') return;
+      issue.disabled = !issuedPanel && (!certificateEnabled || !officialStatusPassed || input.value.trim().split(/\s+/).filter(Boolean).length < 2 || !issueConsent.checked);
+    };
     issueConsent.addEventListener('change', () => {
       removeIssued();
       issue.textContent = 'Solicitar certificado';
+      updateIssueButtonState();
       if (issueConsent.checked) {
         if (!certificateEnabled || !client || typeof client.setCertificateConsent !== 'function') { issueConsent.checked = false; status.textContent = 'A emissão permanece bloqueada enquanto a flag de certificados estiver desligada; nenhuma chamada foi feita.'; return; }
         Promise.resolve(client.setCertificateConsent(true)).then((saved) => {
           if (!saved || saved.saved !== true || saved.certificateConsent !== true || saved.certificateIssueConsent !== true) throw new Error('Consentimento de emissão não confirmado pelo servidor.');
-        }).catch((error) => { issueConsent.checked = false; status.textContent = error.message || 'Consentimento de emissão não salvo.'; });
+        }).catch((error) => { issueConsent.checked = false; updateIssueButtonState(); status.textContent = error.message || 'Consentimento de emissão não salvo.'; });
       } else {
         if (!certificateEnabled || !client || typeof client.setCertificateConsent !== 'function') { issueConsent.checked = true; status.textContent = 'A revogação do aceite de emissão não foi confirmada pelo servidor.'; return; }
         Promise.resolve(client.setCertificateConsent(false)).then((saved) => {
           if (!saved || saved.saved !== true || saved.certificateConsent !== false || saved.certificateIssueConsent !== false) throw new Error('Revogação do aceite de emissão não confirmada pelo servidor.');
-        }).catch((error) => { issueConsent.checked = true; status.textContent = error.message || 'Revogação do aceite de emissão não confirmada.'; });
+        }).catch((error) => { issueConsent.checked = true; updateIssueButtonState(); status.textContent = error.message || 'Revogação do aceite de emissão não confirmada.'; });
       }
     });
     publicConsent.addEventListener('change', () => {
@@ -851,8 +858,9 @@
     });
     const loadStatus = (isCurrent) => {
       if (!certificateEnabled || !client || client.isEnabled !== true || typeof client.getCourseCertificationStatus !== 'function') return Promise.reject(new Error('Status oficial indisponível; emissão bloqueada.'));
-      return Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => { if (typeof isCurrent === 'function') isCurrent(); if (!result || result.courseId !== course.course_id) throw new Error('Status oficial para o curso solicitado não foi confirmado.'); if (officialAssessmentPassed(result)) req.querySelector('.status-line').textContent = `Avaliação oficial aprovada: ${Number(result.finalAssessment.score)}%.`; else req.querySelector('.status-line').textContent = 'Avaliação oficial incompleta ou não aprovada.'; return result; });
+      return Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => { if (typeof isCurrent === 'function') isCurrent(); if (!result || result.courseId !== course.course_id) throw new Error('Status oficial para o curso solicitado não foi confirmado.'); officialStatusPassed = officialAssessmentPassed(result); updateIssueButtonState(); if (officialAssessmentPassed(result)) req.querySelector('.status-line').textContent = `Avaliação oficial aprovada: ${Number(result.finalAssessment.score)}%.`; else req.querySelector('.status-line').textContent = 'Avaliação oficial incompleta ou não aprovada.'; return result; }).catch((error) => { officialStatusPassed = false; updateIssueButtonState(); throw error; });
     };
+    input.addEventListener('input', updateIssueButtonState);
     const issue = actionButton('Solicitar certificado', 'button button-primary', () => {
       if (issuedPanel) { window['print'](); return; }
       if (!issueConsent.checked) { status.textContent = 'Aceite expressamente os Termos do certificado para solicitar a emissão.'; return; }
@@ -890,14 +898,13 @@
           delivered = true;
         }
         requireCurrentIssueContext();
-        if (delivered) {
-          wrap = document.querySelector('.certificate-wrap');
-          nav = wrap && wrap.querySelector('.actions-row');
-          status = wrap && wrap.querySelector('.panel.no-print [role="status"]');
-        }
-        issuedPanel = el('section', 'certificate-issued print-document'); issuedPanel.append(el('h2', '', 'Certificado emitido oficialmente'), el('p', 'certificate-print-line', `Nome: ${result.printedName}`), el('p', 'certificate-print-line', `Código de verificação: ${result.verificationCode}`), el('p', 'certificate-print-line', `Emitido em: ${result.issuedAt}`)); if (wrap && nav) wrap.insertBefore(issuedPanel, nav); if (status) status.textContent = 'Certificado emitido pelo serviço oficial.';
-      }).catch((error) => { if (!error || error.stale !== true) status.textContent = error.message || 'Emissão bloqueada.'; }).finally(() => { issue.disabled = false; });
+        const targetWrap = delivered ? document.querySelector('.certificate-wrap') : wrap;
+        const targetNav = targetWrap && targetWrap.querySelector('.actions-row');
+        const targetStatus = targetWrap && targetWrap.querySelector('.panel.no-print [role="status"]');
+        issuedPanel = el('section', 'certificate-paper certificate-issued print-document'); issuedPanel.append(el('p', 'certificate-title', 'Certificado de conclusão'), el('h2', 'certificate-name', result.printedName), el('p', 'certificate-course', course.title), el('p', 'certificate-print-line certificate-code', `Código de verificação: ${result.verificationCode}`), el('p', 'certificate-date certificate-print-line', `Emitido em: ${result.issuedAt}`)); if (targetWrap && targetNav) targetWrap.insertBefore(issuedPanel, targetNav); if (targetStatus) targetStatus.textContent = 'Certificado emitido pelo serviço oficial.';
+      }).catch((error) => { if (!error || error.stale !== true) status.textContent = error.message || 'Emissão bloqueada.'; }).finally(() => { updateIssueButtonState(); });
     });
+    issue.disabled = true;
     form.append(label, input, issueConsentLabel, publicConsentLabel, el('p', 'field-help', 'A emissão exige consentimento separado e confirmado no servidor. A exibição pública é opcional, começa desmarcada e não é requisito. Nenhuma escolha é persistida localmente ou tratada como sucesso. nenhum certificado, código, registro permanente ou dado público será criado sem confirmação remota. Books, quizzes e atividades permanecem abertos e opcionais; não são exigidos para o certificado. Nenhum progresso ou conclusão local substitui o status oficial.'), issue, status);
     if (!certificateEnabled) {
       form.hidden = true;
@@ -1015,7 +1022,7 @@
   function updateAccountControls() {
     exportButton.hidden = accessMode !== 'account';
     clearButton.hidden = accessMode !== 'account';
-    saveStatus.textContent = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
+    saveStatus.textContent = accessMode === 'account' ? bookPersistenceMessage() : 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
   }
   exportButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), app: 'EU+ Vida', state: getLearningState() }, null, 2)], { type: 'application/json;charset=utf-8' });

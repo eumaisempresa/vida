@@ -157,7 +157,7 @@ test('DOM: certificado usa status submetido, consentimentos remotos separados e 
   const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
   const displayConsent = dom.window.document.querySelector(`#certificate-public-consent-${courseId}`);
   issueConsent.click(); displayConsent.click();
-  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  const name = dom.window.document.querySelector(`#certificate-name-${courseId}`); name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
   await tick(); await tick(); await tick(); await tick();
   assert.ok(calls.some((entry) => entry[0] === 'status'));
@@ -181,7 +181,7 @@ test('DOM: emissão privada sem token público funciona com o consentimento de d
   await show(dom, `#certificado/${courseId}`);
   const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
   issueConsent.click();
-  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  const name = dom.window.document.querySelector(`#certificate-name-${courseId}`); name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
   await tick(); await tick(); await tick();
   assert.equal(calls.some((entry) => entry[0] === 'issue'), true);
@@ -222,7 +222,7 @@ test('DOM: emissões privadas rejeitam token malformado ou data inválida', asyn
     const dom = setup(true, makeClient(calls, { issue }));
     await show(dom, `#certificado/${courseId}`);
     dom.window.document.querySelector(`#certificate-consent-${courseId}`).click();
-    dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+    const name = dom.window.document.querySelector(`#certificate-name-${courseId}`); name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
     dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
     await tick(); await tick(); await tick();
     assert.equal(dom.window.document.querySelector('.certificate-issued'), null);
@@ -235,11 +235,52 @@ test('DOM: status sem submitted=true bloqueia emissão; exibição pública não
   await show(dom, `#certificado/${courseId}`);
   const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
   issueConsent.click();
-  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
+  const name = dom.window.document.querySelector(`#certificate-name-${courseId}`); name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
   await tick(); await tick(); await tick();
   assert.equal(calls.some((entry) => entry[0] === 'issue'), false);
   assert.equal(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true), false);
-  assert.match(dom.window.document.querySelector('.certificate-wrap [role="status"]').textContent, /requisitos de emissão/);
+  assert.equal(dom.window.document.querySelector('.certificate-wrap button.button-primary').disabled, true);
+  assert.match(dom.window.document.querySelector('.certificate-wrap .panel .status-line').textContent, /incompleta ou não aprovada/i);
+  dom.window.close();
+});
+
+
+test('DOM: botão de emissão permanece seguro com nome vazio ou aceite desmarcado e usa status oficial', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls));
+  await show(dom, `#certificado/${courseId}`);
+  const issue = dom.window.document.querySelector('.certificate-wrap button.button-primary');
+  const name = dom.window.document.querySelector(`#certificate-name-${courseId}`);
+  const consent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
+  assert.equal(issue.disabled, true);
+  assert.equal(calls.some((entry) => entry[0] === 'issue'), false);
+  name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(issue.disabled, true);
+  consent.click();
+  await tick();
+  assert.equal(issue.disabled, false);
+  issue.click();
+  await tick(); await tick(); await tick();
+  assert.ok(calls.some((entry) => entry[0] === 'status'));
+  assert.ok(calls.some((entry) => entry[0] === 'issue'));
+  dom.window.close();
+});
+
+test('DOM: entrega de credencial em emissão pendente sobrevive ao render e documento usa o modelo imprimível aprovado', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls));
+  dom.window.dispatchEvent(new dom.window.CustomEvent('euplus:access-mode-changed', { detail: { frontId: 'vida', mode: 'account', identityKey: 'conta@example.test' } }));
+  await show(dom, `#certificado/${courseId}`);
+  const consent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
+  consent.click();
+  const name = dom.window.document.querySelector(`#certificate-name-${courseId}`);
+  name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  await tick(); await tick(); await tick(); await tick(); await tick();
+  const issued = dom.window.document.querySelector('.certificate-issued');
+  assert.ok(issued);
+  assert.ok(issued.classList.contains('certificate-paper'));
+  assert.match(issued.textContent, /Pessoa Exemplo/);
+  assert.match(issued.textContent, /EU-123/);
+  assert.ok(dom.window.document.querySelector('.private-credential-value'));
   dom.window.close();
 });
