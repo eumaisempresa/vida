@@ -54,10 +54,51 @@ async function show(dom, hash) {
 
 function fillOfficialAssessment(dom) {
   const doc = dom.window.document;
-  doc.querySelector(`#assessment-${courseId}`).value = 'x'.repeat(160);
-  doc.querySelector(`#assessment-justification-${courseId}`).value = 'y'.repeat(90);
-  doc.querySelectorAll('.rubric input[type="checkbox"]').forEach((input) => { input.checked = true; });
+  const answer = doc.querySelector(`#assessment-${courseId}`);
+  const justification = doc.querySelector(`#assessment-justification-${courseId}`);
+  answer.value = 'x'.repeat(160); answer.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  justification.value = 'y'.repeat(90); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  doc.querySelectorAll('.rubric input[type="checkbox"]').forEach((input) => { input.checked = true; input.dispatchEvent(new dom.window.Event('change', { bubbles: true })); });
 }
+
+test('DOM: envio e autoavaliação começam desabilitados e só habilitam com mínimos locais', async () => {
+  const dom = setup(true, makeClient([]));
+  await show(dom, `#prova/${courseId}`);
+  const official = dom.window.document.querySelector('.assessment-card');
+  const start = Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial');
+  const submit = Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial');
+  const local = Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Registrar autoavaliação local');
+  assert.equal(start.disabled, false);
+  assert.equal(submit.disabled, true);
+  assert.equal(local.disabled, true);
+  const answer = dom.window.document.querySelector(`#assessment-${courseId}`);
+  const justification = dom.window.document.querySelector(`#assessment-justification-${courseId}`);
+  answer.value = 'x'.repeat(150); answer.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(local.disabled, true);
+  justification.value = 'y'.repeat(80); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(local.disabled, false);
+  assert.equal(submit.disabled, true);
+  dom.window.close();
+});
+
+test('DOM: envio oficial só habilita após tentativa, textos e rubrica preenchidos', async () => {
+  const calls = []; const dom = setup(true, makeClient(calls));
+  await show(dom, `#prova/${courseId}`);
+  const official = dom.window.document.querySelector('.assessment-card');
+  const start = Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial');
+  const submit = Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial');
+  assert.equal(submit.disabled, true);
+  start.click(); await tick();
+  assert.equal(submit.disabled, true);
+  const answer = dom.window.document.querySelector(`#assessment-${courseId}`);
+  const justification = dom.window.document.querySelector(`#assessment-justification-${courseId}`);
+  answer.value = 'x'.repeat(150); answer.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  justification.value = 'y'.repeat(80); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  assert.equal(submit.disabled, false);
+  submit.click(); await tick();
+  assert.equal(calls.some((entry) => entry[0] === 'submit'), true);
+  dom.window.close();
+});
 
 test('DOM: flag de certificado fechada não bloqueia a prova, mas mantém emissão sem RPC', async () => {
   const calls = []; const dom = setup(false, makeClient(calls));
