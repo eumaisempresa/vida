@@ -125,7 +125,9 @@
   function receiveIssuedCertificate(result) {
     const source = result && typeof result === 'object' ? result : {};
     const deliveredIdentity = source.accountIdentity || source.identityKey;
-    if (!acceptIssuedCredentials || (deliveredIdentity && deliveredIdentity !== accountIdentity)) return false;
+    // A ponte pode entregar uma resposta tardia sem carregar a identidade de origem.
+    // Em uma conta ativa, aceitar esse retorno anexaria uma emissão de A à sessão de B.
+    if (!acceptIssuedCredentials || (accessMode === 'account' && deliveredIdentity !== accountIdentity) || (deliveredIdentity && deliveredIdentity !== accountIdentity)) return false;
     const token = issuedRevocationCredential(result);
     if (!token || privateRevocationCredentials.includes(token)) return false;
     privateRevocationCredentials = [...privateRevocationCredentials, token];
@@ -760,6 +762,7 @@
         submitted = true; attemptToken = ''; attemptSessionToken = '';
         officialStatus.textContent = result.passed && result.score >= 70 ? `Aprovada pelo backend: ${result.score}%.` : `Não aprovada pelo backend: ${result.score}%.`;
         submit.hidden = true; start.hidden = false; start.disabled = true;
+        if (result.passed && result.score >= EUPlusProgress.ASSESSMENT_PASS_PERCENT && !panel.querySelector('.contribution-panel')) panel.appendChild(contributionInvitation());
       }).catch((error) => { officialStatus.textContent = error.message || 'Não foi possível enviar a tentativa oficial. Não repetiremos automaticamente.'; updateSubmitState(); });
     });
     start.disabled = true; submit.hidden = true;
@@ -795,11 +798,6 @@
       if (typeof client.getFinalAssessment !== 'function') throw new Error('Cliente sem rota de conteúdo oficial.');
       status.textContent = 'Consultando o conteúdo oficial…';
       Promise.resolve(client.getFinalAssessment(course.course_id)).then(setOfficialContent).catch((error) => { status.textContent = error.message || 'Não foi possível carregar o conteúdo oficial.'; start.disabled = true; });
-      if (typeof client.getCourseCertificationStatus === 'function') {
-        Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => {
-          if (officialAssessmentPassed(result) && !panel.querySelector('.contribution-panel')) panel.appendChild(contributionInvitation());
-        }).catch(() => {});
-      }
     } catch (error) { status.textContent = error.message; start.disabled = true; }
   }
   function renderCertificate(course) {
@@ -818,7 +816,7 @@
     publicConsentLabel.append(publicConsent, el('span', '', 'Autorizo separadamente a exibição pública opcional, limitada ao meu primeiro nome e à data; começa desmarcada, não é requisito e pode ser revogada.'));
     const status = el('p', 'status-line'); status.setAttribute('role', 'status');
     const client = window.EUPlusActiveCourseClient; const certificateEnabled = window.EUPlusMF_CERTIFICATE_ENABLED === true;
-    const validStatus = (result) => result && result.courseId === course.course_id && result.eligible === true && result.certificateConsent === true && result.finalAssessment && result.finalAssessment.submitted === true && result.finalAssessment.complete === true && result.finalAssessment.passed === true && typeof result.finalAssessment.score === 'number' && Number.isFinite(result.finalAssessment.score) && result.finalAssessment.score >= EUPlusProgress.ASSESSMENT_PASS_PERCENT && result.finalAssessment.score <= 100;
+    const officialAssessmentPassed = (result) => result && result.courseId === course.course_id && result.eligible === true && result.certificateConsent === true && result.finalAssessment && result.finalAssessment.submitted === true && result.finalAssessment.complete === true && result.finalAssessment.passed === true && typeof result.finalAssessment.score === 'number' && Number.isFinite(result.finalAssessment.score) && result.finalAssessment.score >= EUPlusProgress.ASSESSMENT_PASS_PERCENT && result.finalAssessment.score <= 100;
     let issuedPanel = null;
     const removeIssued = () => { if (issuedPanel) { issuedPanel.remove(); issuedPanel = null; } };
     issueConsent.addEventListener('change', () => {
@@ -851,7 +849,7 @@
     });
     const loadStatus = () => {
       if (!certificateEnabled || !client || client.isEnabled !== true || typeof client.getCourseCertificationStatus !== 'function') return Promise.reject(new Error('Status oficial indisponível; emissão bloqueada.'));
-      return Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((remote) => { if (!remote || remote.courseId !== course.course_id) throw new Error('Status oficial para o curso solicitado não foi confirmado.'); req.querySelector('.status-line').textContent = validStatus(remote) ? `Avaliação oficial aprovada: ${Number(remote.finalAssessment.score)}%.` : 'Avaliação oficial incompleta ou não aprovada.'; return remote; });
+      return Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => { if (!result || result.courseId !== course.course_id) throw new Error('Status oficial para o curso solicitado não foi confirmado.'); if (officialAssessmentPassed(result)) req.querySelector('.status-line').textContent = `Avaliação oficial aprovada: ${Number(result.finalAssessment.score)}%.`; else req.querySelector('.status-line').textContent = 'Avaliação oficial incompleta ou não aprovada.'; return result; });
     };
     const issue = actionButton('Solicitar certificado', 'button button-primary', () => {
       if (issuedPanel) { window['print'](); return; }
@@ -868,7 +866,7 @@
           return saved;
         });
       }).then(() => loadStatus()).then((remote) => {
-        if (!validStatus(remote)) throw new Error('Status oficial não atende aos requisitos de emissão.');
+        if (!officialAssessmentPassed(remote)) throw new Error('Status oficial não atende aos requisitos de emissão.');
         return client.issueCourseCertificate(course.course_id, input.value.trim(), true);
       }).then((result) => {
         const allowedKeys = new Set(['issued', 'replayed', 'printedName', 'verificationCode', 'issuedAt', 'displayRevocationToken', 'operationalLink']);

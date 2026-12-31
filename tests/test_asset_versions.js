@@ -8,7 +8,7 @@ const VERSION = '20261231-sync-assessment-2';
 const ADAPTER_VERSION = '20261231-book-sync-contribution-1';
 const CLIENT_VERSION = '20261231-private-revocation-1';
 const UI_VERSION = '20261231-book-sync-contribution-1';
-const APP_VERSION = '20261231-book-sync-contribution-1';
+const APP_VERSION = '20261231-assessment-contribution-2';
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const expectedResources = [
@@ -21,7 +21,7 @@ const expectedResources = [
 
 test('app.js usa o cache-buster específico da correção de controles de prova', () => {
   assert.match(INDEX, new RegExp(`src="app\\.js\\?v=${APP_VERSION}"`));
-  assert.doesNotMatch(INDEX, /src="app\.js\?v=(?!20261231-book-sync-contribution-1)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="app\.js\?v=(?!20261231-assessment-contribution-2)[^" ]+"/);
 });
 
 test('página principal referencia recursos alterados com a versão de sincronização atual', () => {
