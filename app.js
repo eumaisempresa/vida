@@ -19,6 +19,7 @@
   let courses = [];
   let accessMode = 'temporary';
   let accountIdentity = null;
+  let credentialContextGeneration = 0;
   let syncStatus = 'unconfirmed';
   let acceptIssuedCredentials = true;
   // Credenciais privadas ficam somente em memória; nunca entram no progresso, exportação, URL ou logs.
@@ -125,9 +126,10 @@
   function receiveIssuedCertificate(result) {
     const source = result && typeof result === 'object' ? result : {};
     const deliveredIdentity = source.accountIdentity || source.identityKey;
+    const deliveredGeneration = source.credentialContextGeneration;
     // A ponte pode entregar uma resposta tardia sem carregar a identidade de origem.
     // Em uma conta ativa, aceitar esse retorno anexaria uma emissão de A à sessão de B.
-    if (!acceptIssuedCredentials || (accessMode === 'account' && deliveredIdentity !== accountIdentity) || (deliveredIdentity && deliveredIdentity !== accountIdentity)) return false;
+    if (!acceptIssuedCredentials || (accessMode === 'account' && deliveredIdentity !== accountIdentity) || (deliveredIdentity && deliveredIdentity !== accountIdentity) || (deliveredGeneration !== undefined && deliveredGeneration !== credentialContextGeneration)) return false;
     const token = issuedRevocationCredential(result);
     if (!token || privateRevocationCredentials.includes(token)) return false;
     privateRevocationCredentials = [...privateRevocationCredentials, token];
@@ -847,9 +849,9 @@
         if (!saved || saved.saved !== true || saved.certificateDisplayConsent !== true || !Array.isArray(saved.revocationTokens)) throw new Error('Consentimento de exibição não confirmado pelo servidor.');
       }).catch((error) => { publicConsent.checked = false; status.textContent = error.message || 'Consentimento de exibição não salvo.'; });
     });
-    const loadStatus = () => {
+    const loadStatus = (isCurrent) => {
       if (!certificateEnabled || !client || client.isEnabled !== true || typeof client.getCourseCertificationStatus !== 'function') return Promise.reject(new Error('Status oficial indisponível; emissão bloqueada.'));
-      return Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => { if (!result || result.courseId !== course.course_id) throw new Error('Status oficial para o curso solicitado não foi confirmado.'); if (officialAssessmentPassed(result)) req.querySelector('.status-line').textContent = `Avaliação oficial aprovada: ${Number(result.finalAssessment.score)}%.`; else req.querySelector('.status-line').textContent = 'Avaliação oficial incompleta ou não aprovada.'; return result; });
+      return Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => { if (typeof isCurrent === 'function') isCurrent(); if (!result || result.courseId !== course.course_id) throw new Error('Status oficial para o curso solicitado não foi confirmado.'); if (officialAssessmentPassed(result)) req.querySelector('.status-line').textContent = `Avaliação oficial aprovada: ${Number(result.finalAssessment.score)}%.`; else req.querySelector('.status-line').textContent = 'Avaliação oficial incompleta ou não aprovada.'; return result; });
     };
     const issue = actionButton('Solicitar certificado', 'button button-primary', () => {
       if (issuedPanel) { window['print'](); return; }
@@ -857,24 +859,44 @@
       if (input.value.trim().split(/\s+/).filter(Boolean).length < 2) { status.textContent = 'Informe o nome completo.'; input.focus(); return; }
       if (!certificateEnabled) { status.textContent = 'A emissão permanece bloqueada enquanto a flag de certificados estiver desligada; nenhuma chamada foi feita.'; return; }
       if (!client || typeof client.setCertificateConsent !== 'function' || (publicConsent.checked && typeof client.setCertificateDisplayConsent !== 'function') || typeof client.issueCourseCertificate !== 'function') { status.textContent = 'Contrato oficial incompleto; emissão bloqueada.'; return; }
+      const issueContext = { mode: accessMode, identity: accountIdentity, generation: credentialContextGeneration };
+      const isCurrentIssueContext = () => acceptIssuedCredentials && issueContext.mode === accessMode && issueContext.generation === credentialContextGeneration && (issueContext.mode !== 'account' || (issueContext.identity && issueContext.identity === accountIdentity));
+      if (!isCurrentIssueContext()) { status.textContent = 'Sessão da conta não confirmada; emissão bloqueada.'; return; }
+      const requireCurrentIssueContext = (value) => { if (!isCurrentIssueContext()) { const stale = new Error('A sessão mudou antes da confirmação da emissão.'); stale.stale = true; throw stale; } return value; };
       issue.disabled = true; status.textContent = 'Persistindo consentimentos e consultando status oficial…';
       Promise.resolve(client.setCertificateConsent(true)).then((saved) => {
+        requireCurrentIssueContext();
         if (!saved || saved.saved !== true || saved.certificateConsent !== true || saved.certificateIssueConsent !== true) throw new Error('Consentimento de emissão não confirmado pelo servidor.');
         if (!publicConsent.checked) return saved;
         return client.setCertificateDisplayConsent(true).then((display) => {
+          requireCurrentIssueContext();
           if (!display || display.saved !== true || display.certificateDisplayConsent !== true || !Array.isArray(display.revocationTokens)) throw new Error('Consentimento de exibição não confirmado pelo servidor.');
           return saved;
         });
-      }).then(() => loadStatus()).then((remote) => {
+      }).then(() => { requireCurrentIssueContext(); return loadStatus(requireCurrentIssueContext); }).then((remote) => {
+        requireCurrentIssueContext();
         if (!officialAssessmentPassed(remote)) throw new Error('Status oficial não atende aos requisitos de emissão.');
         return client.issueCourseCertificate(course.course_id, input.value.trim(), true);
       }).then((result) => {
+        requireCurrentIssueContext();
         const allowedKeys = new Set(['issued', 'replayed', 'printedName', 'verificationCode', 'issuedAt', 'displayRevocationToken', 'operationalLink']);
         const displayToken = result && result.displayRevocationToken;
         const validDisplayToken = displayToken === undefined || displayToken === null || (typeof displayToken === 'string' && (!displayToken.trim() || /^[a-f0-9]{64}$/i.test(displayToken.trim())));
         if (!result || typeof result !== 'object' || Array.isArray(result) || Object.keys(result).some((key) => !allowedKeys.has(key)) || result.issued !== true || (result.replayed !== undefined && typeof result.replayed !== 'boolean') || (result.operationalLink !== undefined && typeof result.operationalLink !== 'string') || typeof result.verificationCode !== 'string' || !result.verificationCode.trim() || typeof result.issuedAt !== 'string' || !result.issuedAt.trim() || !Number.isFinite(Date.parse(result.issuedAt)) || typeof result.printedName !== 'string' || !result.printedName.trim() || !validDisplayToken) throw new Error('Resposta de emissão incompleta; nada será exibido como emitido.');
-        issuedPanel = el('section', 'certificate-issued print-document'); issuedPanel.append(el('h2', '', 'Certificado emitido oficialmente'), el('p', 'certificate-print-line', `Nome: ${result.printedName}`), el('p', 'certificate-print-line', `Código de verificação: ${result.verificationCode}`), el('p', 'certificate-print-line', `Emitido em: ${result.issuedAt}`)); wrap.insertBefore(issuedPanel, nav); status.textContent = 'Certificado emitido pelo serviço oficial.';
-      }).catch((error) => { status.textContent = error.message || 'Emissão bloqueada.'; }).finally(() => { issue.disabled = false; });
+        let delivered = false;
+        if (displayToken && issueContext.mode === 'account' && issueContext.identity) {
+          const delivery = { ...result, accountIdentity: issueContext.identity, credentialContextGeneration: issueContext.generation };
+          if (typeof window.EUPlusCertificateDelivery?.receiveIssueResult !== 'function' || window.EUPlusCertificateDelivery.receiveIssueResult(delivery) !== true) throw new Error('A entrega privada da credencial não foi confirmada; nada será exibido como emitido.');
+          delivered = true;
+        }
+        requireCurrentIssueContext();
+        if (delivered) {
+          wrap = document.querySelector('.certificate-wrap');
+          nav = wrap && wrap.querySelector('.actions-row');
+          status = wrap && wrap.querySelector('.panel.no-print [role="status"]');
+        }
+        issuedPanel = el('section', 'certificate-issued print-document'); issuedPanel.append(el('h2', '', 'Certificado emitido oficialmente'), el('p', 'certificate-print-line', `Nome: ${result.printedName}`), el('p', 'certificate-print-line', `Código de verificação: ${result.verificationCode}`), el('p', 'certificate-print-line', `Emitido em: ${result.issuedAt}`)); if (wrap && nav) wrap.insertBefore(issuedPanel, nav); if (status) status.textContent = 'Certificado emitido pelo serviço oficial.';
+      }).catch((error) => { if (!error || error.stale !== true) status.textContent = error.message || 'Emissão bloqueada.'; }).finally(() => { issue.disabled = false; });
     });
     form.append(label, input, issueConsentLabel, publicConsentLabel, el('p', 'field-help', 'A emissão exige consentimento separado e confirmado no servidor. A exibição pública é opcional, começa desmarcada e não é requisito. Nenhuma escolha é persistida localmente ou tratada como sucesso. nenhum certificado, código, registro permanente ou dado público será criado sem confirmação remota. Books, quizzes e atividades permanecem abertos e opcionais; não são exigidos para o certificado. Nenhum progresso ou conclusão local substitui o status oficial.'), issue, status);
     if (!certificateEnabled) {
@@ -1082,6 +1104,7 @@
   window.addEventListener('euplus:access-mode-changed', (event) => {
     const detail = event.detail || {};
     if (detail.frontId && detail.frontId !== 'vida') return;
+    credentialContextGeneration += 1;
     const nextMode = detail.mode === 'account' ? 'account' : 'temporary';
     const nextIdentity = typeof detail.identityKey === 'string' ? detail.identityKey : '';
     if (accessMode === 'account' && nextMode !== 'account') {
