@@ -72,7 +72,7 @@ test('wrappers usam rotas confirmadas e a emissão continua sob a flag', () => {
   assert.match(clientSource, /certificateEnabled !== true/);
 });
 
-test('flag existente permanece explicitamente desativada', () => {
-  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED = false/);
-  assert.doesNotMatch(config, /EUPlusMF_CERTIFICATE_ENABLED = true/);
+test('flag existente permanece explicitamente ativada', () => {
+  assert.match(config, /EUPlusMF_CERTIFICATE_ENABLED = true/);
+  assert.doesNotMatch(config, /EUPlusMF_CERTIFICATE_ENABLED = false/);
 });

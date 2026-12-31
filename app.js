@@ -769,7 +769,7 @@
     });
     start.disabled = true; submit.hidden = true;
     panel.append(rubric, questions, start, submit, status, officialStatus);
-    const note = el('p', 'field-help', `Books, quizzes e autoavaliação são para estudo e não substituem esta prova. A regra oficial exige pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}% e decisão server-side; a emissão de certificado continua bloqueada enquanto a flag oficial permanecer desligada.`);
+    const note = el('p', 'field-help', `Books, quizzes e autoavaliação são para estudo e não substituem esta prova. A regra oficial exige pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}% e decisão server-side; a emissão de certificado depende do status oficial aprovado e de consentimento explícito.`);
     panel.appendChild(note);
     localFinish = actionButton('Registrar autoavaliação local', 'button button-secondary', () => {
       const localText = panel.querySelector(`#assessment-${course.course_id}`).value.trim();

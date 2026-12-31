@@ -114,7 +114,7 @@ class VidaCurriculumTests(unittest.TestCase):
                 self.assertTrue(all(item.strip() for item in assessment["rubric"]))
                 self.assertTrue(any(term in (assessment["deliverable"] + assessment["challenge"]).lower() for term in ("evidência", "registro", "plano", "artefato", "decisão")))
 
-    def test_app_keeps_progress_local_and_blocks_certificates_without_backend(self):
+    def test_app_keeps_progress_local_and_requires_confirmed_certificate_status(self):
         app = (ROOT / "app.js").read_text(encoding="utf-8")
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         progress = (ROOT / "progress.js").read_text(encoding="utf-8")
@@ -126,7 +126,7 @@ class VidaCurriculumTests(unittest.TestCase):
         self.assertIn("não autoriza exibição pública", app)
         self.assertIn("Autorizo separadamente a exibição pública opcional", app)
         self.assertIn("issueConsent.checked = false", app)
-        self.assertIn("prova oficial, persistência independente dos consentimentos nem status de certificação", app)
+        self.assertIn("emissão de certificado depende do status oficial aprovado e de consentimento explícito", app)
         self.assertIn("BOOK_MIN_CHARS = 80", progress)
         self.assertIn("ASSESSMENT_MIN_CHARS = 150", progress)
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)

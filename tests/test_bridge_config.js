@@ -11,5 +11,5 @@ test('a URL da ponte ativa a rota MultiFront do Apps Script', () => {
   assert.match(bridge.pathname, /\/exec$/);
   assert.equal(bridge.searchParams.get('bridge'), 'mf');
   assert.equal(window.EUPlusMF_SITE_ORIGIN, 'https://trilhas.eumaisempresa.com.br');
-  assert.equal(window.EUPlusMF_CERTIFICATE_ENABLED, false);
+  assert.equal(window.EUPlusMF_CERTIFICATE_ENABLED, true);
 });

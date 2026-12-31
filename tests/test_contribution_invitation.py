@@ -25,12 +25,12 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn('if (officialAssessmentPassed(result)', self.app)
         self.assertNotIn('if (courseProgress(course).assessment)', self.app)
 
-    def test_certificate_requires_consent_and_stays_blocked_without_validation_backend(self):
+    def test_certificate_requires_consent_and_official_status(self):
         self.assertIn('Aceito expressamente os Termos do certificado e autorizo a emissão', self.app)
         self.assertIn('não autoriza exibição pública', self.app)
         self.assertIn('Autorizo separadamente a exibição pública opcional', self.app)
         self.assertIn('issueConsent.checked = false', self.app)
-        self.assertIn('prova oficial, persistência independente dos consentimentos nem status de certificação', self.app)
+        self.assertIn('emissão de certificado depende do status oficial aprovado e de consentimento explícito', self.app)
         self.assertIn('nenhum certificado, código, registro permanente ou dado público será criado', self.app)
 
     def test_contribution_and_sharing_have_equal_visual_weight(self):

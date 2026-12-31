@@ -34,7 +34,7 @@ class AccessPolicyTests(unittest.TestCase):
         self.assertIn("opt-in separado", self.index)
         self.assertIn("ails.eumaisempresa.com.br/privacidade/", self.index)
 
-    def test_certificate_consent_is_explicit_unchecked_and_issue_is_blocked(self):
+    def test_certificate_consent_is_explicit_unchecked_and_issue_requires_official_status(self):
         self.assertIn("Aceito expressamente os Termos do certificado e autorizo a emissão", self.app)
         self.assertIn("não autoriza exibição pública", self.app)
         self.assertIn("Autorizo separadamente a exibição pública opcional", self.app)
@@ -43,9 +43,9 @@ class AccessPolicyTests(unittest.TestCase):
         self.assertIn("Aceite expressamente os Termos do certificado", self.app)
         self.assertIn("pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}%", self.app)
         self.assertIn("Books, quizzes e atividades permanecem abertos e opcionais", self.app)
-        self.assertIn("prova oficial, persistência independente dos consentimentos nem status de certificação", self.app)
+        self.assertIn("emissão de certificado depende do status oficial aprovado e de consentimento explícito", self.app)
         self.assertIn("nenhum certificado, código, registro permanente ou dado público será criado", self.app)
-        self.assertIn("EUPlusMF_CERTIFICATE_ENABLED = false", self.config)
+        self.assertIn("EUPlusMF_CERTIFICATE_ENABLED = true", self.config)
         self.assertNotIn("window.print()", self.app[self.app.index("function renderCertificate"):self.app.index("function renderVolume")])
 
     def test_v23_client_exposes_only_confirmed_final_and_certificate_wrappers(self):
