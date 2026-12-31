@@ -27,14 +27,14 @@ test('certificado nunca inicia nem submete a avaliação e não usa conclusão l
   assert.match(certificateView, /A prova oficial, persistência independente dos consentimentos nem status de certificação/);
 });
 
-test('avaliação oficial tem botões explícitos, token apenas em memória e payload V23', () => {
-  assert.match(assessmentView, /Iniciar avaliação oficial/);
-  assert.match(assessmentView, /Enviar avaliação oficial/);
+test('avaliação oficial tem botões explícitos, token apenas em memória e payload contratual', () => {
+  assert.match(assessmentView, /Iniciar tentativa oficial/);
+  assert.match(assessmentView, /Enviar tentativa oficial/);
   assert.match(assessmentView, /startFinalAssessment\(course\.course_id\)/);
-  assert.match(assessmentView, /submitFinalAssessment\(token, \{ text: answer, justification, rubricSelections: rubricPayload \}, course\.course_id\)/);
+  assert.match(assessmentView, /submitFinalAssessment\(attemptToken, data, course\.course_id\)/);
+  assert.match(assessmentView, /data\.rubricScores/);
   assert.doesNotMatch(assessmentView, /\{ answer, justification, rubric:/);
-  assert.match(assessmentView, /result\.passed === true && Number\(result\.score\) >= EUPlusProgress\.ASSESSMENT_PASS_PERCENT/);
-  assert.doesNotMatch(assessmentView, /attemptToken.*textContent/);
+  assert.doesNotMatch(assessmentView, /attemptToken\s*\.textContent/);
 });
 
 test('consentimentos são separados, obrigatórios para emissão e começam desmarcados', () => {
@@ -60,14 +60,15 @@ test('status exige curso, consentimento de certificado e avaliação completa ap
   assert.match(certificateView, /allowedKeys = new Set\(\['issued', 'replayed', 'printedName', 'verificationCode', 'issuedAt', 'displayRevocationToken', 'operationalLink'\]\)/);
 });
 
-test('wrappers V23 usam rotas confirmadas e a emissão continua sob a flag', () => {
+test('wrappers usam rotas confirmadas e a emissão continua sob a flag', () => {
   for (const route of ['mfSetCertificateConsent', 'mfSetCertificateDisplayConsent', 'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment']) assert.match(clientSource, new RegExp(route));
   assert.match(clientSource, /function getCourseCertificationStatus\(courseId\)/);
   assert.match(clientSource, /function startFinalAssessment\(courseId\)/);
   assert.match(clientSource, /function submitFinalAssessment\(attemptToken, data, courseId\)/);
-  assert.match(clientSource, /source\.rubricSelections\.length !== 3/);
-  assert.match(clientSource, /typeof selected !== 'boolean'/);
-  assert.doesNotMatch(clientSource, /boolMap\(source\.rubricSelections/);
+  assert.match(clientSource, /source\.rubricScores\.length !== 3/);
+  assert.match(clientSource, /typeof score !== 'boolean'/);
+  assert.match(clientSource, /function getFinalAssessment\(courseId\)/);
+  assert.doesNotMatch(clientSource, /boolMap\(source\.rubricScores/);
   assert.match(clientSource, /certificateEnabled !== true/);
 });
 

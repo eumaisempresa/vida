@@ -17,7 +17,7 @@
     'mfRegisterAccount', 'mfRequestEmailCode', 'mfConfirmEmailCode', 'mfLoad',
     'mfSaveStudentProfile', 'mfGetStudentProfile', 'mfGetContactMaterialsConsent', 'mfSetContactMaterialsConsent', 'mfSetConsentPreferences', 'mfSaveCourseProgress',
     'mfGetCourseProgress', 'mfGetLearningState', 'mfSaveLearningState', 'mfSetCertificateConsent', 'mfSetCertificateDisplayConsent',
-    'mfGetFinalAvailabilityReadOnly', 'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
+    'mfGetFinalAssessment', 'mfGetFinalAvailabilityReadOnly', 'mfGetCourseCertificationStatus', 'mfStartFinalAssessment', 'mfSubmitFinalAssessment', 'mfIssueCourseCertificate', 'mfIssueGuestCourseCertificate', 'mfValidateCourseCertificate', 'mfDeleteMultiFrontData'
   ]);
   const API_ROUTE_BY_METHOD = Object.freeze({
     requestRegistrationCode: 'mfRequestRegistrationCode',
@@ -119,8 +119,13 @@
     const result = {};
     if (typeof source.text === 'string') result.text = cleanString(source.text, 12000);
     if (typeof source.justification === 'string') result.justification = cleanString(source.justification, 6000);
-    if (!Array.isArray(source.rubricSelections) || source.rubricSelections.length !== 3 || source.rubricSelections.some((selected) => typeof selected !== 'boolean')) throw new Error('rubricSelections deve conter três seleções booleanas.');
-    result.rubricSelections = source.rubricSelections.slice();
+    if (Array.isArray(source.rubricScores)) {
+      if (source.rubricScores.length !== 3 || source.rubricScores.some((score) => typeof score !== 'boolean' && (!Number.isSafeInteger(score) || score < 0 || score > 10))) throw new Error('rubricScores deve conter três marcações válidas.');
+      result.rubricScores = source.rubricScores.slice();
+    } else if (Array.isArray(source.answerOptionIndexes)) {
+      if (source.answerOptionIndexes.length !== 10 || source.answerOptionIndexes.some((answer) => !Number.isSafeInteger(answer) || answer < 0 || answer > 3)) throw new Error('answerOptionIndexes deve conter dez alternativas válidas.');
+      result.answerOptionIndexes = source.answerOptionIndexes.slice();
+    } else throw new Error('Informe rubricScores ou answerOptionIndexes conforme a prova oficial.');
     return result;
   }
   function exactSavedConsent(result, field, expected) {
@@ -370,6 +375,10 @@
       return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
+    function assessmentCall(action, courseId, extra) {
+      if (!sessionToken) return Promise.reject(new Error('Sessão autenticada necessária para a prova oficial.'));
+      return transport.request(action, Object.assign(coursePayload(courseId), extra || {}));
+    }
     function certificateCall(action, consent) {
       if (!sessionToken) return Promise.reject(new Error('Sessão cadastrada necessária para consentimento de certificado.'));
       return transport.request(action, { sessionToken, consent });
@@ -401,11 +410,14 @@
       finalAvailabilityRequests.set(cleanCourseId, request);
       return request;
     }
-    function startFinalAssessment(courseId) { return call('mfStartFinalAssessment', coursePayload(courseId)); }
+    function getFinalAssessment(courseId) { return assessmentCall('mfGetFinalAssessment', courseId); }
+    function startFinalAssessment(courseId) { return assessmentCall('mfStartFinalAssessment', courseId); }
     function submitFinalAssessment(attemptToken, data, courseId) {
       const token = cleanString(attemptToken, 240);
       if (!token) return Promise.reject(new Error('attemptToken obrigatório.'));
-      return call('mfSubmitFinalAssessment', Object.assign(coursePayload(courseId), finalAssessmentPayload(data), { attemptToken: cleanString(attemptToken, 240) }));
+      let payload;
+      try { payload = finalAssessmentPayload(data); } catch (error) { return Promise.reject(error); }
+      return assessmentCall('mfSubmitFinalAssessment', courseId, Object.assign(payload, { attemptToken: token }));
     }
     function consentLearning() {
       return Promise.reject(new Error('escolha explícita de aprendizado legada indisponível no contrato V22.'));
@@ -437,7 +449,7 @@
         return result;
       });
     }
-    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isCertificateEnabled: () => settings.certificateEnabled === true, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setConsentPreferences, setContactMaterialsConsent, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, setCertificateConsent, setCertificateDisplayConsent, getCourseCertificationStatus, getFinalAvailabilityReadOnly, startFinalAssessment, submitFinalAssessment, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, issueGuestCourseCertificate, validateCourseCertificate, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
+    return { channel: CHANNEL, frontId: settings.frontId, isEnabled: transport.enabled, isCertificateEnabled: () => settings.certificateEnabled === true, isOptedIn: () => optIn, setOptIn, setSessionToken, clearSession, getSessionToken: () => sessionToken, getAccountState: () => accountState, requestRegistrationCode, registerAccount, requestEmailCode, confirmEmailCode, load, saveProfile, setConsentPreferences, setContactMaterialsConsent, getContactMaterialsConsent, getProfile, saveCourseProgress, getCourseProgress, setCertificateConsent, setCertificateDisplayConsent, getCourseCertificationStatus, getFinalAvailabilityReadOnly, getFinalAssessment, startFinalAssessment, submitFinalAssessment, consentLearning, getLearningState, saveLearningState, issueCourseCertificate, issueGuestCourseCertificate, validateCourseCertificate, dispose: transport.dispose, hasIframe: transport.hasFrame, getTargetOrigin: transport.getTargetOrigin };
   }
   return { CHANNEL, FRONTS: Array.from(FRONTS), DEFAULT_BRIDGE_ORIGIN, PROFILE_KEYS, PROGRESS_KEYS, DELETE_CONFIRMATION, API_ROUTE_BY_METHOD, SUPPORTED_ACTIONS: Array.from(ACTIONS), whitelistProfile, whitelistProgress, finalAssessmentPayload, registerAccountPayload, saveLearningStatePayload, createTransport, createClient };
 });

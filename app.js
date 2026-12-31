@@ -604,97 +604,119 @@
   function renderAssessment(course) {
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
-    heading.append(el('p', 'eyebrow', `EU+ VIDA · MINI-PROVA APLICADA`), el('h1', '', course.final_assessment.title), el('p', '', course.final_assessment.challenge), el('p', '', `Entregável: ${course.final_assessment.deliverable}`));
+    const headingEyebrow = el('p', 'eyebrow', 'EU+ VIDA · PROVA OFICIAL');
+    const headingTitle = el('h1', '', course.final_assessment.title);
+    const headingChallenge = el('p', '', course.final_assessment.challenge);
+    const headingDeliverable = el('p', '', `Entregável: ${course.final_assessment.deliverable}`);
+    heading.append(headingEyebrow, headingTitle, headingChallenge, headingDeliverable);
     const actions = el('div', 'heading-actions no-print');
     actions.append(link('← Voltar ao curso', `#curso/${course.course_id}`), link('Abrir Book', `#book/${course.course_id}`));
     heading.appendChild(actions);
-    showFinalAvailabilityStatus(course, heading);
     page.appendChild(heading);
     const wrap = el('div', 'content-wrap narrow');
     const panel = el('section', 'assessment-card');
-    panel.append(el('p', 'eyebrow', 'APLIQUE À SUA VIDA'), el('h2', '', 'Prepare uma entrega pequena e concreta'), el('p', '', 'Use uma situação real da sua vida cotidiana ou um caso de estudo que permita refletir com segurança. A mini-prova é uma atividade de aprendizagem e autoavaliação; a avaliação oficial só acontece quando você a inicia e envia explicitamente ao serviço remoto.'));
-    const saved = state.assessments[course.course_id] || {};
-    const status = el('p', 'status-line');
+    panel.append(el('p', 'eyebrow', 'PROVA OFICIAL'), el('h2', '', 'Conteúdo e correção pelo serviço EU+'), el('p', '', 'Esta prova oficial exige cadastro e sessão autenticada. O conteúdo, a tentativa, a pontuação e a decisão são fornecidos pelo backend; a autoavaliação local abaixo não cria aprovação.'));
+    const status = el('p', 'status-line', 'A prova oficial ainda não foi carregada.');
     status.setAttribute('role', 'status');
-    let officialAttemptToken = '';
-    let officialAttemptSessionToken = '';
-    let finish;
-    const updateDraft = (field, value) => {
-      const assessment = ensureObject(state, 'assessments');
-      assessment[course.course_id] = { ...assessment[course.course_id], [field]: value, completed: false };
-      persist();
-      status.textContent = 'Rascunho alterado. A avaliação oficial só será enviada após iniciar e enviar explicitamente.';
-      if (finish) finish.textContent = 'Concluir mini-prova local';
-    };
-    panel.appendChild(textAreaField('Sua entrega', saved.text || '', 'Descreva o artefato, a decisão, o teste ou o plano que produziu. Inclua contexto suficiente para você retomar depois.', (value) => updateDraft('text', value), `assessment-${course.course_id}`, MIN_ASSESSMENT_CHARS));
-    panel.appendChild(textAreaField('Justificativa: como evidências e critérios sustentam sua decisão?', saved.justification || '', 'Explique o que observou, o que ainda é incerto e por que escolheu esse próximo passo.', (value) => updateDraft('justification', value), `assessment-justification-${course.course_id}`, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS));
-    panel.appendChild(el('h3', '', 'Revise sua entrega'));
-    const minimumCriteria = Math.ceil(course.final_assessment.rubric.length * EUPlusProgress.ASSESSMENT_PASS_PERCENT / 100);
-    panel.appendChild(el('p', '', `Marque os critérios que sua entrega atende. A auto-revisão local usa pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}% (${minimumCriteria} de ${course.final_assessment.rubric.length} critérios); ela não é prova oficial.`));
+    const officialStatus = el('p', 'status-line', '');
+    officialStatus.setAttribute('role', 'status');
+    const saved = state.assessments[course.course_id] || {};
+    const text = textAreaField('Sua evidência textual', saved.text || '', 'A resposta será enviada somente depois que você iniciar a tentativa oficial.', (value) => { ensureObject(state, 'assessments')[course.course_id] = { ...saved, text: value, completed: false }; persist(); }, `assessment-${course.course_id}`, MIN_ASSESSMENT_CHARS);
+    const justification = textAreaField('Justificativa', saved.justification || '', 'Explique as evidências e limites da sua decisão.', (value) => { ensureObject(state, 'assessments')[course.course_id] = { ...saved, justification: value, completed: false }; persist(); }, `assessment-justification-${course.course_id}`, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS);
+    panel.append(text, justification);
     const rubric = el('div', 'rubric');
-    course.final_assessment.rubric.forEach((criterion, index) => {
-      const label = el('label', '');
-      const input = document.createElement('input'); input.type = 'checkbox'; input.checked = Boolean(saved.rubric?.[String(index)]);
-      input.addEventListener('change', () => { ensureObject(ensureObject(state, 'assessments'), course.course_id).rubric = { ...state.assessments[course.course_id].rubric, [String(index)]: input.checked }; persist(); status.textContent = 'Critérios alterados. A avaliação oficial ainda não foi enviada.'; });
-      label.append(input, el('span', '', criterion)); rubric.appendChild(label);
-    });
-    panel.appendChild(rubric);
-    const assessmentComplete = courseProgress(course).assessment;
-    status.textContent = assessmentComplete ? 'Há uma conclusão local registrada; ela não comprova avaliação oficial.' : 'A avaliação oficial está pendente. Books, quizzes e atividades não substituem o envio oficial.';
-    finish = actionButton(assessmentComplete ? 'Atualizar conclusão local' : 'Concluir mini-prova local', 'button button-secondary', () => {
-      const text = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
-      const justification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
-      const checks = Array.from(rubric.querySelectorAll('input[type="checkbox"]'));
-      if (!EUPlusProgress.hasMinimumText(text, MIN_ASSESSMENT_CHARS)) { status.textContent = `Escreva uma entrega própria com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres.`; return; }
-      if (!EUPlusProgress.hasMinimumText(justification, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS)) { status.textContent = `Escreva uma justificativa própria com ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} caracteres.`; return; }
-      if (checks.filter((input) => input.checked).length < minimumCriteria) { status.textContent = `Marque pelo menos ${minimumCriteria} de ${checks.length} critérios.`; return; }
-      const assessment = ensureObject(state, 'assessments'); assessment[course.course_id] = { ...assessment[course.course_id], text, justification, completed: true };
-      persist('Mini-prova local concluída; isso não é uma aprovação oficial.'); status.textContent = 'Conclusão local registrada; inicie e envie a avaliação oficial para obter decisão do backend.';
-    });
-    panel.appendChild(finish);
-
-    const official = el('section', 'panel official-assessment no-print');
-    official.append(el('h3', '', 'Avaliação oficial'), el('p', 'field-help', 'O botão abaixo inicia uma tentativa remota. O token fica somente em memória nesta sessão. Nenhuma conclusão local cria aprovação oficial.'));
-    const officialStatus = el('p', 'status-line'); officialStatus.setAttribute('role', 'status');
-    const start = actionButton('Iniciar avaliação oficial', 'button button-primary', () => {
+    const questions = el('div', 'official-questions');
+    let definition = null;
+    let attemptToken = '';
+    let attemptSessionToken = '';
+    let submitted = false;
+    function authenticatedClient() {
       const client = window.EUPlusActiveCourseClient;
-      if (window.EUPlusMF_CERTIFICATE_ENABLED !== true) { officialStatus.textContent = 'A avaliação oficial permanece bloqueada enquanto a flag de certificados estiver desligada; nenhuma chamada foi feita.'; return; }
-      if (!client || client.isEnabled !== true || !client.getSessionToken?.() || typeof client.startFinalAssessment !== 'function') { officialStatus.textContent = 'A avaliação oficial está indisponível ou sem sessão autorizada.'; return; }
-      start.disabled = true; officialStatus.textContent = 'Iniciando avaliação oficial…';
+      if (!client || client.isEnabled !== true || !client.getSessionToken?.()) throw new Error('Cadastre-se e mantenha uma sessão autenticada para acessar a prova oficial.');
+      return client;
+    }
+    function setOfficialContent(result) {
+      if (!result || result.available !== true || result.frontId !== 'vida' || result.courseId !== course.course_id || !result.mode) throw new Error('Conteúdo oficial ambíguo ou fora do curso solicitado.');
+      definition = result;
+      headingTitle.textContent = result.title || course.final_assessment.title;
+      headingChallenge.textContent = result.challenge || 'Responda à prova oficial conforme as instruções do serviço.';
+      headingDeliverable.textContent = result.deliverable ? `Entregável: ${result.deliverable}` : '';
+      rubric.replaceChildren();
+      questions.replaceChildren();
+      if (result.mode === 'legacy_written') {
+        (Array.isArray(result.rubric) ? result.rubric : []).forEach((criterion, index) => {
+          const label = el('label', '');
+          const input = document.createElement('input'); input.type = 'checkbox'; input.dataset.officialCriterion = String(index);
+          label.append(input, el('span', '', typeof criterion === 'string' ? criterion : (criterion?.criterion || criterion?.description || `Critério ${index + 1}`)));
+          rubric.appendChild(label);
+        });
+        panel.insertBefore(el('p', 'field-help', 'Marque os critérios apenas para preparar o envio. A correção oficial é feita pelo backend.'), rubric);
+      } else if (result.mode === 'executive') {
+        (Array.isArray(result.questions) ? result.questions : []).forEach((question, index) => {
+          const block = el('fieldset', 'official-question'); block.append(el('legend', '', `${index + 1}. ${question.prompt}`));
+          (Array.isArray(question.options) ? question.options : []).forEach((option) => { const label = el('label', 'quiz-option'); const input = document.createElement('input'); input.type = 'radio'; input.name = `official-${course.course_id}-${index}`; input.value = String(option.id); label.append(input, el('span', '', option.text)); block.appendChild(label); });
+          questions.appendChild(block);
+        });
+        panel.insertBefore(el('p', 'field-help', 'Selecione uma alternativa para cada questão. A pontuação é calculada exclusivamente pelo backend.'), questions);
+      } else throw new Error('Modo de prova oficial não reconhecido.');
+      status.textContent = 'Conteúdo oficial carregado. Inicie uma tentativa para habilitar o envio.';
+      start.disabled = false;
+    }
+    const start = actionButton('Iniciar tentativa oficial', 'button button-primary', () => {
+      let client;
+      try { client = authenticatedClient(); } catch (error) { officialStatus.textContent = error.message; return; }
+      if (!definition) { officialStatus.textContent = 'Carregue e confirme o conteúdo oficial antes de iniciar.'; return; }
+      start.disabled = true; officialStatus.textContent = 'Iniciando tentativa oficial…';
       Promise.resolve(client.startFinalAssessment(course.course_id)).then((result) => {
-        if (!result || result.started !== true || typeof result.attemptToken !== 'string' || !result.attemptToken.trim() || result.mode !== 'legacy_written' || Number(result.minTextChars) < MIN_ASSESSMENT_CHARS || Number(result.minJustificationChars) < EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS) throw new Error('Contrato de início da avaliação não confirmado.');
-        officialAttemptToken = result.attemptToken.trim(); officialAttemptSessionToken = client.getSessionToken();
-        start.hidden = true; submit.hidden = false; officialStatus.textContent = 'Avaliação oficial iniciada. Revise a entrega e envie explicitamente.';
-      }).catch((error) => { officialAttemptToken = ''; officialAttemptSessionToken = ''; start.disabled = false; officialStatus.textContent = error.message || 'Não foi possível iniciar a avaliação oficial.'; });
+        if (!result || result.started !== true || typeof result.attemptToken !== 'string' || !result.attemptToken.trim() || result.mode !== definition.mode) throw new Error('Contrato de início da avaliação não confirmado.');
+        attemptToken = result.attemptToken.trim(); attemptSessionToken = client.getSessionToken(); submitted = false; submit.disabled = false; submit.hidden = false; start.hidden = true;
+        officialStatus.textContent = 'Tentativa iniciada. O prazo informado pelo serviço é de 15 minutos; envie uma única vez antes da expiração.';
+        if (result.questions) { definition = { ...definition, ...result }; setOfficialContent(definition); }
+      }).catch((error) => { attemptToken = ''; attemptSessionToken = ''; start.disabled = false; officialStatus.textContent = error.message || 'Não foi possível iniciar a tentativa oficial.'; });
     });
-    const submit = actionButton('Enviar avaliação oficial', 'button button-primary', () => {
-      const client = window.EUPlusActiveCourseClient; const token = officialAttemptToken;
+    const submit = actionButton('Enviar tentativa oficial', 'button button-primary', () => {
+      let client;
+      try { client = authenticatedClient(); } catch (error) { officialStatus.textContent = error.message; return; }
+      if (!attemptToken || attemptSessionToken !== client.getSessionToken() || submitted) { officialStatus.textContent = 'Inicie uma tentativa nesta sessão antes de enviar.'; return; }
       const answer = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
-      const justification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
-      const rubricPayload = Array.from(rubric.querySelectorAll('input[type="checkbox"]')).map((input) => input.checked);
-      if (window.EUPlusMF_CERTIFICATE_ENABLED !== true) { officialStatus.textContent = 'A avaliação oficial permanece bloqueada enquanto a flag de certificados estiver desligada; nenhuma chamada foi feita.'; return; }
-      if (!token || !client || typeof client.submitFinalAssessment !== 'function' || officialAttemptSessionToken !== client.getSessionToken()) { officialStatus.textContent = 'Inicie a avaliação oficial nesta sessão antes de enviar.'; return; }
-      if (!EUPlusProgress.hasMinimumText(answer, MIN_ASSESSMENT_CHARS) || !EUPlusProgress.hasMinimumText(justification, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS) || rubricPayload.length !== 3) { officialStatus.textContent = `A avaliação oficial exige entrega com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres, justificativa com ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS} e três critérios válidos.`; return; }
-      submit.disabled = true; officialStatus.textContent = 'Enviando avaliação oficial…';
-      Promise.resolve(client.submitFinalAssessment(token, { text: answer, justification, rubricSelections: rubricPayload }, course.course_id)).then((result) => {
-        if (result && result.submitted === true) { officialAttemptToken = ''; officialAttemptSessionToken = ''; }
-        if (!result || result.submitted !== true || typeof result.passed !== 'boolean' || typeof result.score !== 'number' || !Number.isFinite(result.score) || result.score < 0 || result.score > 100) throw new Error('Resposta da avaliação oficial não confirmada: nota inválida.');
-        officialStatus.textContent = result.passed === true && Number(result.score) >= EUPlusProgress.ASSESSMENT_PASS_PERCENT ? `Avaliação oficial aprovada pelo backend: ${Number(result.score)}%.` : `Avaliação oficial não aprovada pelo backend: ${Number(result.score)}%.`;
-        submit.hidden = true; start.hidden = false; start.disabled = false;
-      }).catch((error) => { officialStatus.textContent = error.message || 'Não foi possível enviar a avaliação oficial.'; }).finally(() => { submit.disabled = false; });
+      const justificationText = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
+      const data = { text: answer, justification: justificationText };
+      if (definition.mode === 'legacy_written') data.rubricScores = Array.from(rubric.querySelectorAll('input[type="checkbox"]')).map((input) => input.checked);
+      else data.answerOptionIndexes = Array.from(questions.querySelectorAll('fieldset')).map((field) => { const selected = field.querySelector('input:checked'); return selected ? Number(selected.value) : -1; });
+      if (!EUPlusProgress.hasMinimumText(answer, Number(definition.minTextChars) || MIN_ASSESSMENT_CHARS) || !EUPlusProgress.hasMinimumText(justificationText, Number(definition.minJustificationChars) || EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS) || (definition.mode === 'legacy_written' && data.rubricScores.length !== 3) || (definition.mode === 'executive' && data.answerOptionIndexes.some((value) => value < 0))) { officialStatus.textContent = 'Preencha a evidência, a justificativa e todas as respostas exigidas pelo conteúdo oficial.'; return; }
+      submit.disabled = true; officialStatus.textContent = 'Enviando uma única submissão ao serviço oficial…';
+      Promise.resolve(client.submitFinalAssessment(attemptToken, data, course.course_id)).then((result) => {
+        if (!result || result.submitted !== true || typeof result.passed !== 'boolean' || typeof result.score !== 'number' || !Number.isFinite(result.score) || result.score < 0 || result.score > 100 || (result.status && result.status !== 'server_side')) throw new Error('Resposta oficial ambígua: pontuação ou estado não confirmados.');
+        submitted = true; attemptToken = ''; attemptSessionToken = '';
+        officialStatus.textContent = result.passed && result.score >= 70 ? `Aprovada pelo backend: ${result.score}%.` : `Não aprovada pelo backend: ${result.score}%.`;
+        submit.hidden = true; start.hidden = false; start.disabled = true;
+      }).catch((error) => { officialStatus.textContent = error.message || 'Não foi possível enviar a tentativa oficial. Não repetiremos automaticamente.'; submit.disabled = false; });
     });
-    submit.hidden = true; official.append(start, submit, officialStatus); panel.appendChild(official);
+    start.disabled = true; submit.hidden = true;
+    panel.append(rubric, questions, start, submit, status, officialStatus);
+    const note = el('p', 'field-help', `Books, quizzes e autoavaliação são para estudo e não substituem esta prova. A regra oficial exige pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}% e decisão server-side; a emissão de certificado continua bloqueada enquanto a flag oficial permanecer desligada.`);
+    panel.appendChild(note);
+    const localFinish = actionButton('Registrar autoavaliação local', 'button button-secondary', () => {
+      const localText = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
+      const localJustification = panel.querySelector(`#assessment-justification-${course.course_id}`).value.trim();
+      if (!EUPlusProgress.hasMinimumText(localText, MIN_ASSESSMENT_CHARS) || !EUPlusProgress.hasMinimumText(localJustification, EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS)) { officialStatus.textContent = `A autoavaliação local exige entrega com pelo menos ${MIN_ASSESSMENT_CHARS} caracteres e justificativa com ${EUPlusProgress.ASSESSMENT_JUSTIFICATION_MIN_CHARS}.`; return; }
+      ensureObject(state, 'assessments')[course.course_id] = { ...ensureObject(state, 'assessments')[course.course_id], text: localText, justification: localJustification, completed: true, official: false };
+      persist('Autoavaliação local registrada; isso não é correção nem aprovação oficial.');
+      officialStatus.textContent = 'Autoavaliação local registrada para estudo. A decisão oficial continua dependendo da tentativa enviada ao backend.';
+    });
+    panel.appendChild(localFinish);
     if (courseProgress(course).assessment) {
       const invitation = contributionInvitation();
       panel.appendChild(invitation);
-      const hideInvitation = () => { invitation.remove(); panel.removeEventListener('input', hideInvitation); panel.removeEventListener('change', hideInvitation); };
-      panel.addEventListener('input', hideInvitation); panel.addEventListener('change', hideInvitation);
     }
-    const certificate = link('Ver requisitos do certificado →', `#certificado/${course.course_id}`, 'button button-secondary');
-    const actionsRow = el('div', 'actions-row no-print'); actionsRow.appendChild(certificate); panel.appendChild(actionsRow);
     wrap.appendChild(panel); page.appendChild(wrap); setMain(page);
+    try {
+      const client = authenticatedClient();
+      if (typeof client.getFinalAssessment !== 'function') throw new Error('Cliente sem rota de conteúdo oficial.');
+      status.textContent = 'Consultando o conteúdo oficial…';
+      Promise.resolve(client.getFinalAssessment(course.course_id)).then(setOfficialContent).catch((error) => { status.textContent = error.message || 'Não foi possível carregar o conteúdo oficial.'; start.disabled = true; });
+    } catch (error) { status.textContent = error.message; start.disabled = true; }
   }
-
   function renderCertificate(course) {
     const page = document.createElement('div');
     const wrap = el('div', 'certificate-wrap');

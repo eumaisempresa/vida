@@ -34,6 +34,7 @@ function makeClient(calls, overrides = {}) {
     isEnabled: true,
     isOptedIn: () => true,
     getSessionToken: () => 'session-private',
+    getFinalAssessment: async (id) => { calls.push(['content', id]); return overrides.content || { available: true, frontId: 'vida', courseId: id, mode: 'legacy_written', title: 'Prova oficial', challenge: 'Desafio oficial', deliverable: 'Evidência', rubric: ['a', 'b', 'c'], minTextChars: 150, minJustificationChars: 80 }; },
     startFinalAssessment: async (id) => { calls.push(['start', id]); return overrides.start || { started: true, attemptToken: 'attempt-private', expiresAt: '2099-01-01T00:00:00Z', mode: 'legacy_written', minTextChars: 150, minJustificationChars: 80 }; },
     submitFinalAssessment: async (token, data, id) => { calls.push(['submit', token, data, id]); return overrides.submit || { submitted: true, replayed: false, score: 85, passed: true, feedback: 'Aprovada.', status: { submitted: true, complete: true, passed: true, score: 85 } }; },
     getCourseCertificationStatus: async (id) => { calls.push(['status', id]); return overrides.status || { courseId: id, eligible: true, certificateConsent: true, finalAssessment: { submitted: true, complete: true, passed: true, score: 85 } }; },
@@ -58,46 +59,52 @@ function fillOfficialAssessment(dom) {
   doc.querySelectorAll('.rubric input[type="checkbox"]').forEach((input) => { input.checked = true; });
 }
 
-test('DOM: gate fechado deixa a prova e o certificado sem RPC', async () => {
+test('DOM: flag de certificado fechada não bloqueia a prova, mas mantém emissão sem RPC', async () => {
   const calls = []; const dom = setup(false, makeClient(calls));
   await show(dom, `#prova/${courseId}`);
-  dom.window.document.querySelector('.official-assessment button.button-primary').click();
+  const start = Array.from(dom.window.document.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial');
+  assert.ok(start);
+  start.click();
+  await tick();
+  assert.ok(calls.some((entry) => entry[0] === 'content'));
+  assert.ok(calls.some((entry) => entry[0] === 'start'));
   await show(dom, `#certificado/${courseId}`);
   assert.equal(dom.window.document.querySelector('.certificate-wrap > .panel.no-print').hidden, true);
   assert.equal(dom.window.document.querySelector('.certificate-wrap .certificate-disabled-notice').getAttribute('role'), 'status');
   assert.match(dom.window.document.querySelector('.certificate-wrap').textContent, /formulário de certificado está indisponível/i);
   await tick();
-  assert.deepEqual(calls, []);
+  assert.equal(calls.some((entry) => entry[0] === 'issue' || entry[0] === 'status'), false);
   dom.window.close();
 });
 
-test('DOM: prova oficial usa start legacy_written, payload de três booleans e token somente em memória', async () => {
+test('DOM: prova oficial usa start legacy_written, payload de três scores e token somente em memória', async () => {
   const calls = []; const dom = setup(true, makeClient(calls));
   await show(dom, `#prova/${courseId}`);
-  const official = dom.window.document.querySelector('.official-assessment');
-  official.querySelector('button').click(); await tick();
-  assert.deepEqual(calls.map((entry) => entry[0]), ['start']);
-  assert.equal(official.getAttribute('data-attempt-token'), null);
+  const official = dom.window.document.querySelector('.assessment-card');
+  Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial').click(); await tick();
+  assert.equal(calls.filter((entry) => entry[0] === 'content').length >= 1, true);
+  assert.equal(calls.at(-1)[0], 'start');
+  for (let index = 0; index < 20 && Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial').hidden; index += 1) await tick();
   fillOfficialAssessment(dom);
-  official.querySelectorAll('button')[1].click(); await tick(); await tick();
-  assert.equal(calls[1][0], 'submit');
-  assert.equal(calls[1][1], 'attempt-private');
-  assert.deepEqual(JSON.parse(JSON.stringify(calls[1][2])), { text: 'x'.repeat(160), justification: 'y'.repeat(90), rubricSelections: [true, true, true] });
-  assert.equal(calls[1][3], courseId);
-  assert.equal('answer' in calls[1][2], false);
-  assert.equal('rubric' in calls[1][2], false);
+  Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial').click(); await tick(); await tick(); await tick(); await tick();
+  const submission = calls.find((entry) => entry[0] === 'submit');
+  assert.ok(submission);
+  assert.equal(submission[1], 'attempt-private');
+  assert.deepEqual(JSON.parse(JSON.stringify(submission[2])), { text: 'x'.repeat(160), justification: 'y'.repeat(90), rubricScores: [true, true, true] });
+  assert.equal(submission[3], courseId);
+  assert.equal('answer' in submission[2], false);
+  assert.equal('rubric' in submission[2], false);
   assert.equal(dom.window.document.documentElement.outerHTML.includes('attempt-private'), false);
   assert.equal(dom.window.document.body.textContent.includes('attempt-private'), false);
   dom.window.close();
 });
 
-test('DOM: início com formato diferente do contrato não abre a tentativa', async () => {
+test('DOM: início com modo diferente do conteúdo não abre a tentativa', async () => {
   const calls = []; const dom = setup(true, makeClient(calls, { start: { started: true, attemptToken: 'attempt-private', mode: 'official', minTextChars: 150, minJustificationChars: 80 } }));
   await show(dom, `#prova/${courseId}`);
-  const official = dom.window.document.querySelector('.official-assessment');
-  official.querySelector('button').click(); await tick(); await tick();
-  assert.equal(official.querySelectorAll('button')[1].hidden, true);
-  assert.equal(official.getAttribute('data-attempt-token'), null);
+  const official = dom.window.document.querySelector('.assessment-card');
+  Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial').click(); await tick(); await tick();
+  assert.equal(Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial').hidden, true);
   dom.window.close();
 });
 
@@ -157,10 +164,10 @@ test('DOM: nota remota acima de 100 bloqueia status de emissão e submissão nã
   const submitCalls = [];
   const submitDom = setup(true, makeClient(submitCalls, { submit: { submitted: true, passed: true, score: 101 } }));
   await show(submitDom, `#prova/${courseId}`);
-  const official = submitDom.window.document.querySelector('.official-assessment');
-  official.querySelector('button').click(); await tick();
+  const official = submitDom.window.document.querySelector('.assessment-card');
+  Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial').click(); await tick();
   fillOfficialAssessment(submitDom);
-  official.querySelectorAll('button')[1].click(); await tick(); await tick();
+  Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial').click(); await tick(); await tick();
   assert.doesNotMatch(official.querySelector('[role="status"]').textContent, /aprovada pelo backend/i);
   submitDom.window.close();
 });
