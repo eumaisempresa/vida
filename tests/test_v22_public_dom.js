@@ -68,7 +68,7 @@ test('curso permanece aberto sem client e sem pré-requisito de Book ou quiz', (
 });
 
 
-test('cadastro exibe quatro escolhas opcionais desmarcadas e repete somente consentimento de certificado falho', async () => {
+test('cadastro não autoaceita; controles autenticados enviam escolhas explícitas e revertem falha', async () => {
   const calls = []; let failDisplay = true;
   const client = mock();
   client.setCertificateConsent = (consent) => { calls.push(['mfSetCertificateConsent', consent]); return Promise.resolve({ saved: true, certificateConsent: consent }); };
@@ -85,11 +85,40 @@ test('cadastro exibe quatro escolhas opcionais desmarcadas e repete somente cons
   assert.equal(form.querySelector('[name=certificateDisplayConsent]').checked, false);
   assert.equal(form.querySelector('[name=news]').checked, false);
   for (const [name, value] of [['email','pessoa@example.com'],['firstName','Pessoa'],['currentRole','Analista'],['desiredRole','Gestora'],['code','123456']]) form.elements[name].value = value;
-  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
-  assert.deepEqual(calls, [['mfSetCertificateConsent', false], ['mfSetCertificateDisplayConsent', false]]);
-  assert.match(p.querySelector('[data-status]').textContent, /repetir somente a chamada pendente/);
-  failDisplay = false; p.querySelector('[data-action=retry-certificate-consents]').click(); await tick();
-  assert.deepEqual(calls, [['mfSetCertificateConsent', false], ['mfSetCertificateDisplayConsent', false], ['mfSetCertificateDisplayConsent', false]]);
-  assert.match(p.querySelector('[data-certificate-status]').textContent, /confirmados pelo servidor/);
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
+  assert.deepEqual(calls, []);
+  const issue = p.querySelector('[data-certificate-issue]'); const display = p.querySelector('[data-certificate-display]');
+  issue.click(); await tick(); assert.deepEqual(calls, [['mfSetCertificateConsent', true]]);
+  display.click(); await tick();
+  assert.deepEqual(calls, [['mfSetCertificateConsent', true], ['mfSetCertificateDisplayConsent', true]]);
+  assert.equal(display.checked, false);
+  failDisplay = false; display.click(); await tick();
+  assert.deepEqual(calls, [['mfSetCertificateConsent', true], ['mfSetCertificateDisplayConsent', true], ['mfSetCertificateDisplayConsent', true]]);
+  assert.equal(display.checked, true);
+  issue.click(); await tick();
+  assert.deepEqual(calls.at(-1), ['mfSetCertificateConsent', false]);
+  assert.equal(issue.checked, false);
+  mounted.destroy(); dom.window.close();
+});
+
+test('login mostra os dois controles com o estado remoto e não faz RPC de consentimento automático', async () => {
+  const client = mock(); const calls = client.calls;
+  client.confirmEmailCode = async (email, code) => ({ signedIn: true, sessionToken: 'login-existing', state: {
+    email, emailVerified: true, saveProgressConsent: false, newsConsent: false,
+    certificateConsent: true, certificateIssueConsent: true, certificateDisplayConsent: true,
+  } });
+  const local = { value: structuredClone(empty) }; const { dom, mounted } = mount(client, local); const p = mounted.panel;
+  p.querySelector('[data-action=login]').click();
+  p.querySelector('[data-login] input[name=email]').value = 'existente@example.com';
+  p.querySelector('[data-login] input[name=code]').value = '111111';
+  p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
+  const issue = p.querySelector('[data-certificate-issue]'); const display = p.querySelector('[data-certificate-display]');
+  assert.equal(p.querySelector('[data-certificate-consents]').hidden, false);
+  assert.equal(issue.checked, true); assert.equal(display.checked, true);
+  assert.equal(calls.some((call) => call[0].includes('Certificate')), false);
+  issue.click(); display.click(); await tick();
+  assert.deepEqual(calls.filter((call) => call[0].includes('Certificate')), [
+    ['mfSetCertificateConsent', false], ['mfSetCertificateDisplayConsent', false],
+  ]);
   mounted.destroy(); dom.window.close();
 });

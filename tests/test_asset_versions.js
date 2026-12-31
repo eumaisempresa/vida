@@ -6,7 +6,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const VERSION = '20261231-sync-assessment-2';
 const CLIENT_VERSION = '20261231-registration-code-1';
-const UI_VERSION = '20261231-registration-session-1';
+const UI_VERSION = '20261231-certificate-controls-1';
 const APP_VERSION = '20261231-proof-controls-3';
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
@@ -48,7 +48,7 @@ test('cliente real de cadastro usa cache-buster próprio da ponte de código', (
 
 test('UI de ativação usa cache-buster próprio da correção de sessão', () => {
   assert.match(INDEX, new RegExp(`src="integrada/euplus-sync-ui\\.js\\?v=${UI_VERSION}"`));
-  assert.doesNotMatch(INDEX, /src="integrada\/euplus-sync-ui\.js\?v=(?!20261231-registration-session-1)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="integrada\/euplus-sync-ui\.js\?v=(?!20261231-certificate-controls-1)[^" ]+"/);
 });
 
 test('progress.js permanece sem cache-buster até ser alterado', () => {
