@@ -803,6 +803,65 @@
       Promise.resolve(client.getFinalAssessment(course.course_id)).then(setOfficialContent).catch((error) => { status.textContent = error.message || 'Não foi possível carregar o conteúdo oficial.'; start.disabled = true; });
     } catch (error) { status.textContent = error.message; start.disabled = true; }
   }
+  const CERTIFICATE_VALIDATION_URL = 'https://trilhas.eumaisempresa.com.br/vida/validar-certificado.html';
+  const CERTIFICATE_LEGAL_FOOTER = 'Certificado emitido nos termos do art. 42 da Lei nº 9.394/1996 (LDB)';
+  const CERTIFICATE_SIGNATURE = 'Bruno Vieira · Administrador · CRA-ES 28692 · registro em 22/09/2020';
+
+  function buildCertificateModel(course, printedName, result) {
+    const name = typeof printedName === 'string' ? printedName.trim() : '';
+    const issuedAt = typeof result?.issuedAt === 'string' ? result.issuedAt.trim() : '';
+    const code = typeof result?.verificationCode === 'string' ? result.verificationCode.trim() : '';
+    const modules = Array.isArray(course?.modules) ? course.modules.map((module) => ({
+      number: module?.number,
+      title: typeof module?.title === 'string' ? module.title.trim() : '',
+      description: typeof module?.outcome === 'string' ? module.outcome.trim() : '',
+    })) : [];
+    const validModules = modules.length > 0 && modules.every((module) => Number.isInteger(module.number) && module.title && module.description);
+    if (!name || !course || typeof course.course_id !== 'string' || !course.course_id.trim() || typeof course.title !== 'string' || !course.title.trim() || typeof course.front !== 'undefined' && typeof course.front !== 'string' || !Number.isFinite(Number(course.estimated_workload_hours)) || Number(course.estimated_workload_hours) <= 0 || !issuedAt || !Number.isFinite(Date.parse(issuedAt)) || !code || !validModules) return null;
+    return {
+      front: 'EU+ Vida',
+      name,
+      course: course.title.trim(),
+      track: 'Trilha EU+ Vida',
+      hours: Number(course.estimated_workload_hours),
+      date: issuedAt,
+      modules,
+      code,
+      validationUrl: CERTIFICATE_VALIDATION_URL,
+      signature: CERTIFICATE_SIGNATURE,
+      legalFooter: CERTIFICATE_LEGAL_FOOTER,
+      notice: 'Este certificado registra a conclusão da formação nesta trilha. Não é diploma, não confere grau acadêmico e não substitui habilitação profissional ou certificação regulada.',
+    };
+  }
+
+  function certificateModelElement(model) {
+    const paper = el('section', 'certificate-paper certificate-issued print-document');
+    const watermark = el('div', 'certificate-watermark');
+    watermark.setAttribute('aria-hidden', 'true');
+    watermark.append(el('span', 'watermark-eu', 'EU'), el('span', 'watermark-plus', '+'));
+    const logo = el('div', 'certificate-mark', 'EU+');
+    logo.setAttribute('aria-label', 'Logo EU+');
+    paper.append(watermark, logo, el('p', 'certificate-title', 'Certificado de Formação'), el('p', 'certificate-track', model.front), el('h2', 'certificate-name', model.name), el('p', 'certificate-course', model.course));
+    const details = el('div', 'certificate-verification');
+    [['Frente', model.front], ['Trilha', model.track], ['Carga horária estimada', `${model.hours} horas`], ['Data de emissão', model.date]].forEach(([label, value]) => { const item = document.createElement('div'); item.append(el('strong', '', label), el('br'), el('span', '', value)); details.appendChild(item); });
+    paper.appendChild(details);
+    const learning = el('section', 'learning-record certificate-learning');
+    learning.append(el('h2', '', 'Registro de aprendizagem'), el('p', '', 'A formação percorreu os seguintes módulos e objetivos de aprendizagem:'));
+    const list = el('div', 'learning-list');
+    model.modules.forEach((module) => { const row = el('article', 'learning-row certificate-learning-item'); row.append(el('span', 'learning-number', String(module.number)), el('div', '', '')); row.lastElementChild.append(el('h3', '', module.title), el('p', '', module.description)); list.appendChild(row); });
+    learning.appendChild(list);
+    const note = el('p', 'certificate-footnote learning-note', model.notice); learning.appendChild(note);
+    const verification = el('div', 'certificate-verification');
+    const codeItem = document.createElement('div'); codeItem.append(el('strong', '', 'Código de validação'), el('br'), el('span', '', model.code));
+    const linkItem = document.createElement('div'); const validation = el('a', '', model.validationUrl); validation.href = model.validationUrl; validation.target = '_blank'; validation.rel = 'noopener noreferrer'; linkItem.append(el('strong', '', 'Validação pública'), el('br'), validation); verification.append(codeItem, linkItem); learning.appendChild(verification);
+    const signature = el('div', 'certificate-signature');
+    const signatureImage = document.createElement('img'); signatureImage.className = 'signature-image'; signatureImage.src = 'assets/bruno-vieira-signature.png'; signatureImage.alt = 'Assinatura de Bruno Vieira'; signatureImage.onerror = () => signatureImage.remove();
+    signature.append(signatureImage, el('strong', '', 'Bruno Vieira'), el('span', '', 'Administrador · CRA-ES 28692'), el('span', '', 'Registro em 22/09/2020')); learning.appendChild(signature);
+    learning.append(el('p', 'certificate-legal', model.legalFooter), contributionInvitation());
+    paper.appendChild(learning);
+    return paper;
+  }
+
   function renderCertificate(course) {
     const page = document.createElement('div');
     const wrap = el('div', 'certificate-wrap');
@@ -884,6 +943,7 @@
       }).then(() => { requireCurrentIssueContext(); return loadStatus(requireCurrentIssueContext); }).then((remote) => {
         requireCurrentIssueContext();
         if (!officialAssessmentPassed(remote)) throw new Error('Status oficial não atende aos requisitos de emissão.');
+        if (!buildCertificateModel(course, input.value, { issuedAt: new Date().toISOString(), verificationCode: 'pending' })) throw new Error('Dados insuficientes para montar o Certificado de Formação; emissão bloqueada antes da RPC.');
         return client.issueCourseCertificate(course.course_id, input.value.trim(), true);
       }).then((result) => {
         requireCurrentIssueContext();
@@ -898,10 +958,12 @@
           delivered = true;
         }
         requireCurrentIssueContext();
+        const model = buildCertificateModel(course, result.printedName, result);
+        if (!model) throw new Error('Dados insuficientes para montar o Certificado de Formação; nada será exibido como emitido.');
         const targetWrap = delivered ? document.querySelector('.certificate-wrap') : wrap;
         const targetNav = targetWrap && targetWrap.querySelector('.actions-row');
         const targetStatus = targetWrap && targetWrap.querySelector('.panel.no-print [role="status"]');
-        issuedPanel = el('section', 'certificate-paper certificate-issued print-document'); issuedPanel.append(el('p', 'certificate-title', 'Certificado de conclusão'), el('h2', 'certificate-name', result.printedName), el('p', 'certificate-course', course.title), el('p', 'certificate-print-line certificate-code', `Código de verificação: ${result.verificationCode}`), el('p', 'certificate-date certificate-print-line', `Emitido em: ${result.issuedAt}`)); if (targetWrap && targetNav) targetWrap.insertBefore(issuedPanel, targetNav); if (targetStatus) targetStatus.textContent = 'Certificado emitido pelo serviço oficial.';
+        issuedPanel = certificateModelElement(model); if (targetWrap && targetNav) targetWrap.insertBefore(issuedPanel, targetNav); if (targetStatus) targetStatus.textContent = 'Certificado de Formação emitido pelo serviço oficial.';
       }).catch((error) => { if (!error || error.stale !== true) status.textContent = error.message || 'Emissão bloqueada.'; }).finally(() => { updateIssueButtonState(); });
     });
     issue.disabled = true;
