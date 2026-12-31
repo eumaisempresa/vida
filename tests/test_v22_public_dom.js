@@ -18,6 +18,8 @@ function mock() {
     getLearningState() { calls.push(['mfGetLearningState', token]); return Promise.resolve(state ? { found: true, revision, state } : { found: false, revision: 0 }); },
     saveLearningState(next, expected) { calls.push(['mfSaveLearningState', expected, next]); state = next; revision = expected + 1; return Promise.resolve({ saved: true, revision }); },
     setConsentPreferences(save, news) { calls.push(['mfSetConsentPreferences', save, news]); return Promise.resolve({ saved: true }); },
+    setCertificateConsent(consent) { calls.push(['mfSetCertificateConsent', consent]); return Promise.resolve({ saved: true, certificateConsent: consent }); },
+    setCertificateDisplayConsent(consent) { calls.push(['mfSetCertificateDisplayConsent', consent]); return Promise.resolve({ saved: true, certificateDisplayConsent: consent, revocationTokens: [] }); },
     dispose() {},
   };
 }
@@ -63,4 +65,31 @@ test('curso permanece aberto sem client e sem pré-requisito de Book ou quiz', (
   const dom = new JSDOM('<section id="root"></section>'); const local = { value: structuredClone(empty) };
   const m = ui.mount({ root: dom.window.document.querySelector('#root'), client: { isEnabled: false }, getState: () => local.value });
   assert.match(m.panel.textContent, /Estude livremente/); assert.equal(m.panel.querySelector('[data-action=register]').hidden, false); m.destroy(); dom.window.close();
+});
+
+
+test('cadastro exibe quatro escolhas opcionais desmarcadas e repete somente consentimento de certificado falho', async () => {
+  const calls = []; let failDisplay = true;
+  const client = mock();
+  client.setCertificateConsent = (consent) => { calls.push(['mfSetCertificateConsent', consent]); return Promise.resolve({ saved: true, certificateConsent: consent }); };
+  client.setCertificateDisplayConsent = (consent) => {
+    calls.push(['mfSetCertificateDisplayConsent', consent]);
+    if (failDisplay) return Promise.reject(new Error('falha display'));
+    return Promise.resolve({ saved: true, certificateDisplayConsent: consent, revocationTokens: [] });
+  };
+  const local = { value: structuredClone(empty) }; const { dom, mounted } = mount(client, local); const p = mounted.panel;
+  p.querySelector('[data-action=register]').click();
+  const form = p.querySelector('[data-registration]');
+  assert.equal(form.querySelector('[name=saveProgress]').checked, false);
+  assert.equal(form.querySelector('[name=certificateIssueConsent]').checked, false);
+  assert.equal(form.querySelector('[name=certificateDisplayConsent]').checked, false);
+  assert.equal(form.querySelector('[name=news]').checked, false);
+  for (const [name, value] of [['email','pessoa@example.com'],['firstName','Pessoa'],['currentRole','Analista'],['desiredRole','Gestora'],['code','123456']]) form.elements[name].value = value;
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
+  assert.deepEqual(calls, [['mfSetCertificateConsent', false], ['mfSetCertificateDisplayConsent', false]]);
+  assert.match(p.querySelector('[data-status]').textContent, /repetir somente a chamada pendente/);
+  failDisplay = false; p.querySelector('[data-action=retry-certificate-consents]').click(); await tick();
+  assert.deepEqual(calls, [['mfSetCertificateConsent', false], ['mfSetCertificateDisplayConsent', false], ['mfSetCertificateDisplayConsent', false]]);
+  assert.match(p.querySelector('[data-certificate-status]').textContent, /confirmados pelo servidor/);
+  mounted.destroy(); dom.window.close();
 });

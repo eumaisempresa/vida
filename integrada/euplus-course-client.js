@@ -318,7 +318,6 @@
       return optIn;
     }
     function setSessionToken(token, state) {
-      requireOptIn();
       sessionGeneration += 1;
       transport.cancelPending(new Error('Identidade alterada.'));
       sessionToken = cleanString(token, 240);
@@ -371,9 +370,13 @@
       return call('mfSaveCourseProgress', Object.assign(base, { progress: whitelistProgress(progress) }));
     }
     function getCourseProgress(courseId) { return call('mfGetCourseProgress', coursePayload(courseId)); }
+    function certificateCall(action, consent) {
+      if (!sessionToken) return Promise.reject(new Error('Sessão cadastrada necessária para consentimento de certificado.'));
+      return transport.request(action, { sessionToken, consent });
+    }
     function setCertificateConsent(consent) {
       if (consent !== true && consent !== false) return Promise.reject(new Error('Consentimento de certificado deve ser explícito.'));
-      return call('mfSetCertificateConsent', { sessionToken, consent }).then((result) => {
+      return certificateCall('mfSetCertificateConsent', consent).then((result) => {
         exactSavedConsent(result, 'certificateConsent', consent);
         if (accountState && result) accountState = Object.assign({}, accountState, { certificateConsent: consent, certificateIssueConsent: consent });
         return result;
@@ -381,7 +384,7 @@
     }
     function setCertificateDisplayConsent(consent) {
       if (consent !== true && consent !== false) return Promise.reject(new Error('Consentimento de exibição deve ser explícito.'));
-      return call('mfSetCertificateDisplayConsent', { sessionToken, consent }).then((result) => {
+      return certificateCall('mfSetCertificateDisplayConsent', consent).then((result) => {
         exactSavedConsent(result, 'certificateDisplayConsent', consent);
         if (!Array.isArray(result.revocationTokens)) throw new Error('Resposta de exibição sem tokens de revogação.');
         if (accountState && result) accountState = Object.assign({}, accountState, { certificateDisplayConsent: consent });
