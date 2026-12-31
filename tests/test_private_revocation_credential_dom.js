@@ -36,8 +36,22 @@ test('DOM: credencial entregue fica em memória, fora do progresso/exportação 
     Array.from(window.document.querySelectorAll('button')).find((button) => button.textContent === 'Revogar exibição pública').click(); await tick();
     assert.equal(received, TOKEN); assert.match(window.document.body.textContent, /Exibição pública revogada/);
     window.EUPlusFrontStagingBridge.clearLearningState();
-    assert.match(window.document.body.textContent, new RegExp(TOKEN));
+    assert.doesNotMatch(window.document.body.textContent, new RegExp(TOKEN));
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: TOKEN }), false);
     assert.equal(JSON.stringify(window.EUPlusFrontStagingBridge.getLearningState()).includes(TOKEN), false);
+  } finally { dom.window.close(); }
+});
+test('DOM: troca de conta limpa a credencial anterior e rejeita resposta atrasada', async () => {
+  const dom = await load(); const { window } = dom; const tokenA = 'b'.repeat(64); const tokenB = 'c'.repeat(64);
+  try {
+    window.dispatchEvent(new window.CustomEvent('euplus:access-mode-changed', { detail: { frontId: 'vida', mode: 'account', identityKey: 'a@example.com' } }));
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: tokenA, accountIdentity: 'a@example.com' }), true);
+    assert.match(window.document.body.textContent, new RegExp(tokenA));
+    window.dispatchEvent(new window.CustomEvent('euplus:access-mode-changed', { detail: { frontId: 'vida', mode: 'account', identityKey: 'b@example.com' } }));
+    assert.doesNotMatch(window.document.body.textContent, new RegExp(tokenA));
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: tokenA, accountIdentity: 'a@example.com' }), false);
+    assert.equal(window.EUPlusCertificateDelivery.receiveIssueResult({ issued: true, displayRevocationToken: tokenB, accountIdentity: 'b@example.com' }), true);
+    assert.match(window.document.body.textContent, new RegExp(tokenB));
   } finally { dom.window.close(); }
 });
 test('DOM: flag false mantém painel privado disponível, sem chamar emissão', async () => {

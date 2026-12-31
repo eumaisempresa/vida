@@ -36,6 +36,9 @@
       eventTarget: root,
       onAccessModeChanged: function (detail) {
         root.dispatchEvent(new CustomEvent('euplus:access-mode-changed', { detail: detail }));
+      },
+      onSyncStatusChanged: function (detail) {
+        root.dispatchEvent(new CustomEvent('euplus:sync-status-changed', { detail: detail }));
       }
     });
   }

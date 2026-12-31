@@ -19,6 +19,8 @@
   let courses = [];
   let accessMode = 'temporary';
   let accountIdentity = null;
+  let syncStatus = 'unconfirmed';
+  let acceptIssuedCredentials = true;
   // Credenciais privadas ficam somente em memória; nunca entram no progresso, exportação, URL ou logs.
   let privateRevocationCredentials = [];
   let state = emptyState();
@@ -29,12 +31,21 @@
     return { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {}, quizRevision: 2 };
   }
 
+  function bookPersistenceMessage() {
+    if (accessMode !== 'account') return 'Esta conta não está ativa nesta tela. As respostas ficam somente nesta sessão e podem ser perdidas ao recarregar ou fechar.';
+    if (syncStatus === 'confirmed') return 'Conta autenticada: o andamento foi sincronizado e o último salvamento foi confirmado pelo serviço.';
+    if (syncStatus === 'pending') return 'Conta autenticada: salvamento em andamento; a confirmação do serviço ainda não chegou.';
+    if (syncStatus === 'error') return 'Conta autenticada, mas o último salvamento não foi confirmado. As respostas podem ser perdidas ao recarregar ou fechar.';
+    return 'Conta autenticada, mas o salvamento em conta ainda não foi confirmado. As respostas podem ser perdidas ao recarregar ou fechar.';
+  }
+
   function persist(message) {
     if (typeof recordCompletionDates === 'function') recordCompletionDates();
     if (accessMode === 'account') {
       // Progresso de conta só é persistido pelo servidor após consentimento e confirmação.
       // A chave histórica local não é associada a uma identidade verificada: não ler nem gravar nela.
-      saveStatus.textContent = message || 'Andamento atualizado neste navegador; o salvamento em conta não está confirmado.';
+      if (!message) syncStatus = 'pending';
+      saveStatus.textContent = message || bookPersistenceMessage();
     } else {
       saveStatus.textContent = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
     }
@@ -111,7 +122,16 @@
     const revoke = actionButton('Revogar exibição pública', 'button button-secondary', () => { const token = input.value.trim(); if (!validRevocationCredential(token)) { status.textContent = 'Informe uma credencial privada válida de 64 caracteres hexadecimais.'; input.focus(); return; } const handler = window.EUPlusCertificateRevocationClient; const fn = handler && (handler.revokeByToken || handler.revokeCertificateDisplayByToken); if (typeof fn !== 'function') { status.textContent = 'A integração de revogação está indisponível; a credencial não foi enviada.'; return; } revoke.disabled = true; Promise.resolve(fn.call(handler, token)).then((result) => { status.textContent = result && result.revoked === true ? 'Exibição pública revogada.' : 'A credencial não foi aceita; nada foi alterado.'; }).catch(() => { status.textContent = 'Não foi possível revogar agora; a credencial não foi registrada nesta página.'; }).finally(() => { revoke.disabled = false; }); });
     section.append(reveal, label, input, revoke, status); return section;
   }
-  function receiveIssuedCertificate(result) { const token = issuedRevocationCredential(result); if (!token || privateRevocationCredentials.includes(token)) return false; privateRevocationCredentials = [...privateRevocationCredentials, token]; if (location.hash.startsWith('#certificado/')) render(); return true; }
+  function receiveIssuedCertificate(result) {
+    const source = result && typeof result === 'object' ? result : {};
+    const deliveredIdentity = source.accountIdentity || source.identityKey;
+    if (!acceptIssuedCredentials || (deliveredIdentity && deliveredIdentity !== accountIdentity)) return false;
+    const token = issuedRevocationCredential(result);
+    if (!token || privateRevocationCredentials.includes(token)) return false;
+    privateRevocationCredentials = [...privateRevocationCredentials, token];
+    if (location.hash.startsWith('#certificado/')) render();
+    return true;
+  }
 
   function contributionInvitation() {
     const section = el('section', 'contribution-panel no-print');
@@ -543,7 +563,7 @@
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
-    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('span', 'optional-badge', 'OPCIONAL · não é requisito de certificado'), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Elas ficam apenas enquanto esta página está aberta e podem ser perdidas ao recarregar ou fechar. Você também pode imprimir ou salvar o Book em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('span', 'optional-badge', 'OPCIONAL · não é requisito de certificado'), el('p', '', `Este caderno reúne suas respostas dos sete módulos. ${bookPersistenceMessage()} Você também pode imprimir ou salvar o Book em PDF.`));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -651,6 +671,18 @@
       if (!client || client.isEnabled !== true || !client.getSessionToken?.()) throw new Error('Cadastre-se e mantenha uma sessão autenticada para acessar a prova oficial.');
       return client;
     }
+    function officialAssessmentPassed(result) {
+      const finalAssessment = result && result.finalAssessment;
+      return result && result.courseId === course.course_id
+        && result.eligible === true
+        && finalAssessment && finalAssessment.submitted === true
+        && finalAssessment.complete === true
+        && finalAssessment.passed === true
+        && typeof finalAssessment.score === 'number'
+        && Number.isFinite(finalAssessment.score)
+        && finalAssessment.score >= EUPlusProgress.ASSESSMENT_PASS_PERCENT
+        && finalAssessment.score <= 100;
+    }
     function officialAnswersAreComplete() {
       if (!definition) return false;
       const answer = panel.querySelector(`#assessment-${course.course_id}`).value.trim();
@@ -757,16 +789,17 @@
     questions.addEventListener('change', updateSubmitState);
     updateSubmitState();
     updateLocalFinishState();
-    if (courseProgress(course).assessment) {
-      const invitation = contributionInvitation();
-      panel.appendChild(invitation);
-    }
     wrap.appendChild(panel); page.appendChild(wrap); setMain(page);
     try {
       const client = authenticatedClient();
       if (typeof client.getFinalAssessment !== 'function') throw new Error('Cliente sem rota de conteúdo oficial.');
       status.textContent = 'Consultando o conteúdo oficial…';
       Promise.resolve(client.getFinalAssessment(course.course_id)).then(setOfficialContent).catch((error) => { status.textContent = error.message || 'Não foi possível carregar o conteúdo oficial.'; start.disabled = true; });
+      if (typeof client.getCourseCertificationStatus === 'function') {
+        Promise.resolve(client.getCourseCertificationStatus(course.course_id)).then((result) => {
+          if (officialAssessmentPassed(result) && !panel.querySelector('.contribution-panel')) panel.appendChild(contributionInvitation());
+        }).catch(() => {});
+      }
     } catch (error) { status.textContent = error.message; start.disabled = true; }
   }
   function renderCertificate(course) {
@@ -952,6 +985,8 @@
   const clearButton = document.getElementById('clear-data');
   function clearLearningState(reason) {
     state = emptyState();
+    privateRevocationCredentials = [];
+    acceptIssuedCredentials = false;
     if (reason) saveStatus.textContent = reason;
     render();
     dispatchLearningChange('identity-clear', true);
@@ -1054,19 +1089,30 @@
     if (accessMode === 'account' && nextMode !== 'account') {
       clearLearningState('A sessão da conta foi encerrada; o estado local foi limpo.');
       accountIdentity = null;
+      syncStatus = 'unconfirmed';
     } else if (nextMode === 'account' && accountIdentity && nextIdentity && accountIdentity !== nextIdentity) {
       clearLearningState('A conta ativa mudou; o estado anterior foi removido.');
+      syncStatus = 'unconfirmed';
     }
-    if (nextMode === 'account') accountIdentity = nextIdentity || accountIdentity;
+    if (nextMode === 'account') { accountIdentity = nextIdentity || accountIdentity; syncStatus = 'pending'; acceptIssuedCredentials = true; }
     accessMode = nextMode;
     updateAccountControls();
     // clearLearningState() may render while the previous mode is still active.
     // Render again after committing the new mode so logout/expiration cannot leave
     // a previously visible Book (or any other learning screen) in the main area.
     render();
-    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = 'Andamento local pronto; confirmação do salvamento em conta pendente.';
+    if (accessMode === 'account' && detail.isNewAccount === true) saveStatus.textContent = bookPersistenceMessage();
     if (accessMode === 'temporary') saveStatus.textContent = 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
     loadCurriculum();
+  });
+  window.addEventListener('euplus:sync-status-changed', (event) => {
+    const detail = event.detail || {};
+    if (accessMode !== 'account') return;
+    if (detail.status === 'confirmed') syncStatus = 'confirmed';
+    else if (detail.status === 'pending') syncStatus = 'pending';
+    else if (detail.status === 'error') syncStatus = 'error';
+    saveStatus.textContent = bookPersistenceMessage();
+    if (location.hash.startsWith('#book/')) render();
   });
   updateAccountControls();
   render();

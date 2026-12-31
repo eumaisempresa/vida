@@ -19,9 +19,11 @@ class ContributionInvitationTests(unittest.TestCase):
     def test_official_copy_is_exact_and_appears_once_in_source(self):
         self.assertEqual(1, self.app.count(OFFICIAL))
 
-    def test_invitation_is_shown_after_a_passed_mini_exam(self):
-        self.assertIn('if (courseProgress(course).assessment)', self.app)
-        self.assertIn('panel.appendChild(invitation)', self.app)
+    def test_invitation_is_shown_only_after_official_approval(self):
+        self.assertIn('function officialAssessmentPassed(result)', self.app)
+        self.assertIn('getCourseCertificationStatus(course.course_id)', self.app)
+        self.assertIn('if (officialAssessmentPassed(result)', self.app)
+        self.assertNotIn('if (courseProgress(course).assessment)', self.app)
 
     def test_certificate_requires_consent_and_stays_blocked_without_validation_backend(self):
         self.assertIn('Aceito expressamente os Termos do certificado e autorizo a emissão', self.app)
