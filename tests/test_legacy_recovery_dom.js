@@ -31,6 +31,9 @@ test('recuperação legada montada em jsdom reage ao signalMode sem ReferenceErr
     replaceState: () => true,
   });
   const root = mounted.root;
+  assert.equal(root.querySelector('[data-open]').hidden, false, 'aluno novo vê apenas a entrada opcional da recuperação');
+  assert.equal(root.querySelector('.euplus-legacy-recovery').hidden, true, 'detalhes legados ficam recolhidos por padrão');
+  root.querySelector('[data-open]').click();
   const consent = root.querySelector('[data-consent]');
   const read = root.querySelector('[data-read]');
 

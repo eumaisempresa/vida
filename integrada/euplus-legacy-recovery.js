@@ -103,7 +103,7 @@
     const opts = options || {}; const root = opts.root || (typeof document !== 'undefined' && document.querySelector('[data-euplus-legacy-recovery]'));
     if (!root) throw new Error('Elemento raiz da recuperação não encontrado.');
     const recovery = createLegacyRecovery(opts);
-    root.innerHTML = `<section class="euplus-legacy-recovery" aria-labelledby="euplus-legacy-title">
+    root.innerHTML = `<button type="button" data-open class="legacy-recovery-opener">Já estudou em uma versão anterior? Recuperar cópia local</button><section class="euplus-legacy-recovery" aria-labelledby="euplus-legacy-title" hidden>
       <h2 id="euplus-legacy-title">Recuperar andamento desta frente</h2>
       <p>Esta ferramenta só lê a cópia local após sua confirmação. Não envia nada e não lê outras frentes.</p>
       <label><input type="checkbox" data-consent> Confirmo que esta cópia é minha e quero lê-la neste dispositivo.</label>
@@ -117,9 +117,12 @@
       <button type="button" data-confirm-replace hidden>Confirmar substituição</button>
     </section>`;
     const $ = (selector) => root.querySelector(selector);
+    const panel = root.querySelector('.euplus-legacy-recovery');
+    const opener = $('[data-open]');
     const consent = $('[data-consent]'), readButton = $('[data-read]'), status = $('[data-status]'), actions = $('[data-actions]'), warning = $('[data-warning]'), confirmReplace = $('[data-confirm-replace]');
     function hideForMode() { root.hidden = !isTemporary(opts.getMode); if (root.hidden) resetUI(false); }
-    function resetUI(showMessage) { recovery.reset(); consent.checked = false; readButton.disabled = true; actions.hidden = true; warning.hidden = true; confirmReplace.hidden = true; status.textContent = showMessage ? 'Cancelado. A cópia lida foi descartada; nenhuma substituição foi feita.' : ''; }
+    function resetUI(showMessage) { recovery.reset(); consent.checked = false; readButton.disabled = true; actions.hidden = true; warning.hidden = true; confirmReplace.hidden = true; panel.hidden = true; opener.hidden = false; status.textContent = showMessage ? 'Cancelado. A cópia lida foi descartada; nenhuma substituição foi feita.' : ''; }
+    opener.addEventListener('click', () => { panel.hidden = false; opener.hidden = true; consent.focus(); });
     function setMode() { hideForMode(); }
     consent.addEventListener('change', () => { readButton.disabled = !consent.checked; });
     $('[data-cancel]').addEventListener('click', () => resetUI(true));

@@ -63,9 +63,9 @@ test('DOM: gate fechado deixa a prova e o certificado sem RPC', async () => {
   await show(dom, `#prova/${courseId}`);
   dom.window.document.querySelector('.official-assessment button.button-primary').click();
   await show(dom, `#certificado/${courseId}`);
-  dom.window.document.querySelector(`#certificate-consent-${courseId}`).click();
-  dom.window.document.querySelector(`#certificate-name-${courseId}`).value = 'Pessoa Exemplo';
-  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  assert.equal(dom.window.document.querySelector('.certificate-wrap > .panel.no-print').hidden, true);
+  assert.equal(dom.window.document.querySelector('.certificate-wrap .certificate-disabled-notice').getAttribute('role'), 'status');
+  assert.match(dom.window.document.querySelector('.certificate-wrap').textContent, /formulário de certificado está indisponível/i);
   await tick();
   assert.deepEqual(calls, []);
   dom.window.close();
@@ -104,6 +104,7 @@ test('DOM: início com formato diferente do contrato não abre a tentativa', asy
 test('DOM: certificado usa status submetido, consentimentos remotos separados e aceita replay/link sem exibi-los', async () => {
   const calls = []; const dom = setup(true, makeClient(calls));
   await show(dom, `#certificado/${courseId}`);
+  assert.equal(dom.window.document.querySelector(`#certificate-name-${courseId}`).required, true);
   assert.ok(calls.map((entry) => entry[0]).every((kind) => kind === 'status'));
   const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
   const displayConsent = dom.window.document.querySelector(`#certificate-public-consent-${courseId}`);

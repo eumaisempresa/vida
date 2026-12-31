@@ -244,7 +244,7 @@
     const finishedCourses = courses.filter((course) => courseProgress(course).complete).length;
     const stat = el('aside', 'hero-stat');
     stat.setAttribute('aria-label', 'Resumo da jornada');
-    stat.append(el('strong', '', '10'), el('span', '', 'cursos para cultivar clareza pessoal, desenvolvimento e rotinas sustentáveis'), el('small', '', `${finishedCourses} de 10 cursos com requisitos do certificado concluídos · ${totalPassed} de ${totalModules} testes aprovados`));
+    stat.append(el('strong', '', '10'), el('span', '', 'cursos para cultivar clareza pessoal, desenvolvimento e rotinas sustentáveis'), el('small', '', `${finishedCourses} de 10 cursos com mini-prova local concluída · ${totalPassed} de ${totalModules} testes respondidos corretamente`));
     inner.append(heroCopy, stat);
     hero.appendChild(inner);
     page.appendChild(hero);
@@ -268,9 +268,14 @@
       top.append(el('span', 'course-number', `CURSO ${String(index + 1).padStart(2, '0')} · ${course.modules.length} MÓDULOS`), el('span', 'pill', progress.complete ? 'Concluído' : `${progress.modules}/${progress.total} testes`));
       card.append(top, el('h3', '', course.title), el('p', '', course.summary));
       const mini = el('div', 'progress-mini');
-      const activityStatus = progress.complete ? 'Atividades concluídas. O certificado ainda não está disponível para emissão.' : `${progress.books}/7 atividades do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'}`;
+      const activityStatus = progress.complete ? 'Mini-prova local concluída. Book e quizzes continuam opcionais.' : `${progress.books}/7 registros do Book · mini-prova ${progress.assessment ? 'concluída' : 'pendente'} (atividades opcionais)`;
       mini.append(progressBar(Math.round(progress.modules / progress.total * 100), `Progresso em ${course.title}`), el('p', 'progress-label', activityStatus));
-      card.append(mini, link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary'));
+      const courseLink = link(progress.complete ? 'Revisar curso' : 'Abrir curso →', `#curso/${course.course_id}`, 'button button-secondary');
+      card.append(mini, courseLink);
+      card.tabIndex = 0;
+      card.setAttribute('role', 'link');
+      card.addEventListener('click', (event) => { if (!event.target.closest('a,button,input,textarea')) window.location.hash = `#curso/${course.course_id}`; });
+      card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.location.hash = `#curso/${course.course_id}`; } });
       grid.appendChild(card);
     });
     content.appendChild(grid);
@@ -312,7 +317,12 @@
       card.append(el('span', 'module-index', passed ? '✓' : String(module.number)));
       const info = document.createElement('div');
       info.append(el('h3', '', module.title), el('p', '', module.outcome));
-      card.append(info, link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary'));
+      const moduleLink = link(passed ? 'Revisar módulo' : 'Abrir módulo →', `#curso/${course.course_id}/modulo/${module.number}`, 'button button-secondary');
+      card.append(info, moduleLink);
+      card.tabIndex = 0;
+      card.setAttribute('role', 'link');
+      card.addEventListener('click', (event) => { if (!event.target.closest('a,button,input,textarea')) window.location.hash = `#curso/${course.course_id}/modulo/${module.number}`; });
+      card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.location.hash = `#curso/${course.course_id}/modulo/${module.number}`; } });
       list.appendChild(card);
     });
     wrap.appendChild(list);
@@ -518,7 +528,7 @@
     const page = document.createElement('div');
     const heading = el('section', 'page-heading');
     heading.classList.add('no-print');
-    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Elas ficam apenas enquanto esta página está aberta e podem ser perdidas ao recarregar ou fechar. Você também pode imprimir ou salvar o Book em PDF.'));
+    heading.append(el('p', 'eyebrow', `EU+ VIDA · BOOK DO CURSO`), el('h1', '', course.title), el('span', 'optional-badge', 'OPCIONAL · não é requisito de certificado'), el('p', '', 'Este caderno reúne suas respostas dos sete módulos. Elas ficam apenas enquanto esta página está aberta e podem ser perdidas ao recarregar ou fechar. Você também pode imprimir ou salvar o Book em PDF.'));
     const actions = el('div', 'heading-actions no-print');
     actions.append(actionButton('Imprimir / salvar em PDF', 'button button-primary', () => window.print()), link('Voltar ao curso', `#curso/${course.course_id}`));
     heading.appendChild(actions);
@@ -694,7 +704,7 @@
     req.append(el('h2', '', 'Status oficial'), el('p', 'status-line', 'O status do curso será consultado no serviço remoto quando a emissão estiver habilitada. A conclusão local nunca é usada como prova.'));
     const form = el('section', 'panel no-print');
     const label = el('label', 'field-label', 'Nome completo impresso');
-    const input = el('input', 'text-input'); input.type = 'text'; input.id = `certificate-name-${course.course_id}`; input.autocomplete = 'name'; label.htmlFor = input.id;
+    const input = el('input', 'text-input'); input.type = 'text'; input.id = `certificate-name-${course.course_id}`; input.autocomplete = 'name'; input.required = true; input.setAttribute('aria-required', 'true'); label.htmlFor = input.id;
     const issueConsentLabel = el('label', 'euplus-consent-check'); const issueConsent = document.createElement('input'); issueConsent.type = 'checkbox'; issueConsent.id = `certificate-consent-${course.course_id}`; issueConsent.checked = false;
     issueConsentLabel.append(issueConsent, el('span', '', 'Aceito expressamente os Termos do certificado e autorizo a emissão e o registro interno com meu nome, curso, data e status. Este aceite é obrigatório e não autoriza exibição pública.'));
     const publicConsentLabel = el('label', 'euplus-consent-check'); const publicConsent = document.createElement('input'); publicConsent.type = 'checkbox'; publicConsent.id = `certificate-public-consent-${course.course_id}`; publicConsent.checked = false;
@@ -761,7 +771,13 @@
         issuedPanel = el('section', 'certificate-issued print-document'); issuedPanel.append(el('h2', '', 'Certificado emitido oficialmente'), el('p', 'certificate-print-line', `Nome: ${result.printedName}`), el('p', 'certificate-print-line', `Código de verificação: ${result.verificationCode}`), el('p', 'certificate-print-line', `Emitido em: ${result.issuedAt}`)); wrap.insertBefore(issuedPanel, nav); status.textContent = 'Certificado emitido pelo serviço oficial.';
       }).catch((error) => { status.textContent = error.message || 'Emissão bloqueada.'; }).finally(() => { issue.disabled = false; });
     });
-    form.append(label, input, issueConsentLabel, publicConsentLabel, el('p', 'field-help', 'A emissão exige consentimento separado e confirmado no servidor. A exibição pública é opcional, começa desmarcada e não é requisito. Nenhuma escolha é persistida localmente ou tratada como sucesso. nenhum certificado, código, registro permanente ou dado público será criado sem confirmação remota. A prova oficial, persistência independente dos consentimentos nem status de certificação não são confirmados enquanto a flag permanecer desligada. Books, quizzes e atividades permanecem abertos e opcionais; não são exigidos para o certificado. Nenhum progresso ou conclusão local substitui o status oficial.'), issue, status);
+    form.append(label, input, issueConsentLabel, publicConsentLabel, el('p', 'field-help', 'A emissão exige consentimento separado e confirmado no servidor. A exibição pública é opcional, começa desmarcada e não é requisito. Nenhuma escolha é persistida localmente ou tratada como sucesso. nenhum certificado, código, registro permanente ou dado público será criado sem confirmação remota. Books, quizzes e atividades permanecem abertos e opcionais; não são exigidos para o certificado. Nenhum progresso ou conclusão local substitui o status oficial.'), issue, status);
+    if (!certificateEnabled) {
+      form.hidden = true;
+      const disabledNotice = el('p', 'empty-note certificate-disabled-notice', 'O formulário de certificado está indisponível enquanto o serviço de certificação estiver desligado. Você pode continuar estudando livremente; Books, quizzes e autoavaliação permanecem abertos e opcionais, não são requisitos para o certificado. A prova oficial, persistência independente dos consentimentos nem status de certificação são confirmados enquanto a flag permanecer desligada.');
+      disabledNotice.setAttribute('role', 'status');
+      req.appendChild(disabledNotice);
+    }
     const nav = el('div', 'actions-row no-print'); nav.append(link('Voltar ao curso', `#curso/${course.course_id}`), link('Voltar à trilha de formação', '#trilha'));
     wrap.append(heading, req, form, nav); page.appendChild(wrap); setMain(page);
     if (certificateEnabled) loadStatus().then(() => { status.textContent = 'Status oficial consultado; revise os consentimentos antes de solicitar.'; }).catch((error) => { status.textContent = error.message; });
