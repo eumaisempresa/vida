@@ -16,7 +16,7 @@
       consent: false,
       certificateEnabled: root.EUPlusMF_CERTIFICATE_ENABLED === true
     });
-    if (typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
+    if (root.location && root.location.origin === root.EUPlusMF_SITE_ORIGIN && typeof client.getFinalAvailabilityReadOnly === 'function') root.EUPlusFinalAvailabilityClient = Object.freeze({ getFinalAvailabilityReadOnly: function (courseId) { return client.getFinalAvailabilityReadOnly(courseId); } });
     // A referência é volátil: logout/opt-out invalida o token no próprio cliente.
     root.EUPlusActiveCourseClient = client;
     root.EUPlusSyncUI.mount({

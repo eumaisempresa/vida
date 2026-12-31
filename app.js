@@ -580,7 +580,9 @@
       Promise.resolve(client.getFinalAvailabilityReadOnly(course.course_id)).then((result) => {
         status.textContent = result && result.available === true
           ? 'Disponibilidade da prova final confirmada pela ponte.'
-          : 'A prova final não está disponível para consulta neste curso.';
+          : result && result.available === false
+            ? 'A prova final não está disponível para consulta neste curso.'
+            : 'Não foi possível confirmar a disponibilidade da prova final agora.';
       }).catch(() => {
         status.textContent = 'Não foi possível confirmar a disponibilidade da prova final agora.';
       });

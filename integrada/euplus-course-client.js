@@ -394,7 +394,7 @@
       if (!validCourse(cleanCourseId)) return Promise.reject(new Error('courseId obrigatório.'));
       if (finalAvailabilityRequests.has(cleanCourseId)) return finalAvailabilityRequests.get(cleanCourseId);
       const request = transport.request('mfGetFinalAvailabilityReadOnly', { frontId: cleanString(settings.frontId, 40).toLowerCase(), courseId: cleanCourseId })
-        .catch((error) => { finalAvailabilityRequests.delete(cleanCourseId); throw error; });
+        .finally(() => { finalAvailabilityRequests.delete(cleanCourseId); });
       finalAvailabilityRequests.set(cleanCourseId, request);
       return request;
     }
