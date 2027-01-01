@@ -30,7 +30,7 @@ class ContributionInvitationTests(unittest.TestCase):
         self.assertIn('não autoriza exibição pública', self.app)
         self.assertIn('Autorizo separadamente a exibição pública opcional', self.app)
         self.assertIn('issueConsent.checked = false', self.app)
-        self.assertIn('emissão de certificado depende do status oficial aprovado e de consentimento explícito', self.app)
+        self.assertIn('a emissão depende do status oficial aprovado e de consentimento explícito', self.app)
         self.assertIn('nenhum certificado, código, registro permanente ou dado público será criado', self.app)
 
     def test_contribution_and_sharing_have_equal_visual_weight(self):

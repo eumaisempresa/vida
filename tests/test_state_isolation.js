@@ -32,7 +32,10 @@ test('app expõe limpeza síncrona e não depende de reload para apagar estado',
 
 test('logout e expiração invalidam sem depender do reload', () => {
   const ui = fs.readFileSync(path.join(__dirname, '..', 'integrada', 'euplus-sync-ui.js'), 'utf8');
-  assert.match(ui, /c\.optOut\(\); client\.setOptIn\(false\)/);
+  assert.match(ui, /c\.optOut\(\);sessionNonce\+\+;consentRequestNonce\+\+;setConsentPreferencePending\(false\);client\.setOptIn\(false\);client\.clearSession\(\)/);
+  assert.match(ui, /if\(requestNonce!==sessionNonce\)return;activated\(result,requestNonce\)/);
+  assert.match(ui, /current!==requested\).*solicit/);
+  assert.match(ui, /if\(requestNonce!==sessionNonce\)return;activated\(result,requestNonce\)/);
   assert.match(ui, /if\(o\.clearState\)o\.clearState\(/);
   assert.doesNotMatch(ui, /signalMode\('locked'/);
   assert.doesNotMatch(ui, /store\.clear\(\)/);

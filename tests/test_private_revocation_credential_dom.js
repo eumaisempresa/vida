@@ -56,5 +56,5 @@ test('DOM: troca de conta limpa a credencial anterior e rejeita resposta atrasad
 });
 test('DOM: flag false mantém painel privado disponível, sem chamar emissão', async () => {
   const dom = await load();
-  try { assert.ok(dom.window.document.querySelector('.private-credential-panel')); assert.equal(dom.window.document.querySelector('.certificate-disabled-notice').getAttribute('role'), 'status'); assert.equal(dom.window.document.querySelector('.certificate-wrap > .panel.no-print').hidden, true); } finally { dom.window.close(); }
+  try { assert.ok(dom.window.document.querySelector('.private-credential-panel')); assert.equal(dom.window.document.querySelector('.certificate-disabled-notice').getAttribute('role'), 'status'); assert.equal(dom.window.document.querySelector('.certificate-wrap > .panel.no-print').hidden, false); } finally { dom.window.close(); }
 });

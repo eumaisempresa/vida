@@ -7,6 +7,13 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const tick = () => new Promise((resolve) => setImmediate(resolve));
+async function waitFor(predicate, limit = 30) {
+  for (let index = 0; index < limit; index += 1) {
+    if (predicate()) return true;
+    await tick();
+  }
+  return predicate();
+}
 const courseId = 'curso-01';
 const state = { modules: {}, books: {}, assessments: {}, certificates: {}, profile: {}, journey: {} };
 const DISPLAY_TOKEN = 'd'.repeat(64);
@@ -34,6 +41,7 @@ function makeClient(calls, overrides = {}) {
     isEnabled: true,
     isOptedIn: () => true,
     getSessionToken: () => 'session-private',
+    getFinalAvailabilityReadOnly: async (id) => { calls.push(['availability', id]); return overrides.availability || { available: true, frontId: 'vida', courseId: id }; },
     getFinalAssessment: async (id) => { calls.push(['content', id]); return overrides.content || { available: true, frontId: 'vida', courseId: id, mode: 'legacy_written', title: 'Prova oficial', challenge: 'Desafio oficial', deliverable: 'Evidência', rubric: ['a', 'b', 'c'], minTextChars: 150, minJustificationChars: 80 }; },
     startFinalAssessment: async (id) => { calls.push(['start', id]); return overrides.start || { started: true, attemptToken: 'attempt-private', expiresAt: '2099-01-01T00:00:00Z', mode: 'legacy_written', minTextChars: 150, minJustificationChars: 80 }; },
     submitFinalAssessment: async (token, data, id) => { calls.push(['submit', token, data, id]); return overrides.submit || { submitted: true, replayed: false, score: 85, passed: true, feedback: 'Aprovada.', status: { submitted: true, complete: true, passed: true, score: 85 } }; },
@@ -54,8 +62,8 @@ async function show(dom, hash) {
 
 function fillOfficialAssessment(dom) {
   const doc = dom.window.document;
-  const answer = doc.querySelector(`#assessment-${courseId}`);
-  const justification = doc.querySelector(`#assessment-justification-${courseId}`);
+  const answer = doc.querySelector(`#assessment-official-${courseId}`);
+  const justification = doc.querySelector(`#assessment-official-justification-${courseId}`);
   answer.value = 'x'.repeat(160); answer.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   justification.value = 'y'.repeat(90); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   doc.querySelectorAll('.rubric input[type="checkbox"]').forEach((input) => { input.checked = true; input.dispatchEvent(new dom.window.Event('change', { bubbles: true })); });
@@ -71,8 +79,8 @@ test('DOM: envio e autoavaliação começam desabilitados e só habilitam com m�
   assert.equal(start.disabled, false);
   assert.equal(submit.disabled, true);
   assert.equal(local.disabled, true);
-  const answer = dom.window.document.querySelector(`#assessment-${courseId}`);
-  const justification = dom.window.document.querySelector(`#assessment-justification-${courseId}`);
+  const answer = dom.window.document.querySelector(`#assessment-local-${courseId}`);
+  const justification = dom.window.document.querySelector(`#assessment-local-justification-${courseId}`);
   answer.value = 'x'.repeat(150); answer.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   assert.equal(local.disabled, true);
   justification.value = 'y'.repeat(80); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
@@ -81,6 +89,16 @@ test('DOM: envio e autoavaliação começam desabilitados e só habilitam com m�
   dom.window.close();
 });
 
+test('DOM: mini-prova local vazia permanece separada e não é exigida para iniciar a tentativa', async () => {
+  const dom = setup(true, makeClient([]));
+  await show(dom, `#prova/${courseId}`);
+  const doc = dom.window.document;
+  assert.equal(doc.querySelector(`#assessment-local-${courseId}`).value, '');
+  assert.equal(doc.querySelector(`#assessment-official-${courseId}`).value, '');
+  assert.equal(doc.querySelector('button.button-secondary').disabled, true);
+  assert.equal(Array.from(doc.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial').disabled, false);
+  dom.window.close();
+});
 test('DOM: envio oficial só habilita após tentativa, textos e rubrica preenchidos', async () => {
   const calls = []; const dom = setup(true, makeClient(calls));
   await show(dom, `#prova/${courseId}`);
@@ -90,8 +108,8 @@ test('DOM: envio oficial só habilita após tentativa, textos e rubrica preenchi
   assert.equal(submit.disabled, true);
   start.click(); await tick();
   assert.equal(submit.disabled, true);
-  const answer = dom.window.document.querySelector(`#assessment-${courseId}`);
-  const justification = dom.window.document.querySelector(`#assessment-justification-${courseId}`);
+  const answer = dom.window.document.querySelector(`#assessment-official-${courseId}`);
+  const justification = dom.window.document.querySelector(`#assessment-official-justification-${courseId}`);
   answer.value = 'x'.repeat(150); answer.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   justification.value = 'y'.repeat(80); justification.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   assert.equal(submit.disabled, false);
@@ -110,9 +128,9 @@ test('DOM: flag de certificado fechada não bloqueia a prova, mas mantém emiss�
   assert.ok(calls.some((entry) => entry[0] === 'content'));
   assert.ok(calls.some((entry) => entry[0] === 'start'));
   await show(dom, `#certificado/${courseId}`);
-  assert.equal(dom.window.document.querySelector('.certificate-wrap > .panel.no-print').hidden, true);
+  assert.equal(dom.window.document.querySelector('.certificate-wrap > .panel.no-print').hidden, false);
   assert.equal(dom.window.document.querySelector('.certificate-wrap .certificate-disabled-notice').getAttribute('role'), 'status');
-  assert.match(dom.window.document.querySelector('.certificate-wrap').textContent, /formulário de certificado está indisponível/i);
+  assert.match(dom.window.document.querySelector('.certificate-wrap').textContent, /Emissão indisponível/i);
   await tick();
   assert.equal(calls.some((entry) => entry[0] === 'issue' || entry[0] === 'status'), false);
   dom.window.close();
@@ -123,6 +141,7 @@ test('DOM: prova oficial usa start legacy_written, payload de três scores e tok
   await show(dom, `#prova/${courseId}`);
   const official = dom.window.document.querySelector('.assessment-card');
   Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Iniciar tentativa oficial').click(); await tick();
+  assert.equal(calls.filter((entry) => entry[0] === 'availability').length >= 1, true);
   assert.equal(calls.filter((entry) => entry[0] === 'content').length >= 1, true);
   assert.equal(calls.at(-1)[0], 'start');
   for (let index = 0; index < 20 && Array.from(official.querySelectorAll('button')).find((button) => button.textContent === 'Enviar tentativa oficial').hidden; index += 1) await tick();
@@ -158,7 +177,11 @@ test('DOM: certificado usa status submetido, consentimentos remotos separados e 
   const displayConsent = dom.window.document.querySelector(`#certificate-public-consent-${courseId}`);
   issueConsent.click(); displayConsent.click();
   const name = dom.window.document.querySelector(`#certificate-name-${courseId}`); name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  const issue = dom.window.document.querySelector('.certificate-wrap button.button-primary');
+  assert.equal(await waitFor(() => issue.disabled === false), true, 'emissão só habilita depois de os dois consentimentos serem confirmados');
+  assert.ok(calls.some((entry) => entry[0] === 'issue-consent' && entry[1] === true));
+  assert.ok(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true));
+  issue.click();
   await tick(); await tick(); await tick(); await tick();
   assert.ok(calls.some((entry) => entry[0] === 'status'));
   assert.ok(calls.some((entry) => entry[0] === 'issue-consent' && entry[1] === true));
@@ -182,7 +205,10 @@ test('DOM: emissão privada sem token público funciona com o consentimento de d
   const issueConsent = dom.window.document.querySelector(`#certificate-consent-${courseId}`);
   issueConsent.click();
   const name = dom.window.document.querySelector(`#certificate-name-${courseId}`); name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  const issue = dom.window.document.querySelector('.certificate-wrap button.button-primary');
+  assert.equal(await waitFor(() => issue.disabled === false), true, 'emissão privada exige confirmação remota do aceite, não do display');
+  assert.equal(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true), false);
+  issue.click();
   await tick(); await tick(); await tick();
   assert.equal(calls.some((entry) => entry[0] === 'issue'), true);
   assert.equal(calls.some((entry) => entry[0] === 'display-consent' && entry[1] === true), false);
@@ -274,7 +300,9 @@ test('DOM: entrega de credencial em emissão pendente sobrevive ao render e docu
   consent.click();
   const name = dom.window.document.querySelector(`#certificate-name-${courseId}`);
   name.value = 'Pessoa Exemplo'; name.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
-  dom.window.document.querySelector('.certificate-wrap button.button-primary').click();
+  const issue = dom.window.document.querySelector('.certificate-wrap button.button-primary');
+  assert.equal(await waitFor(() => issue.disabled === false), true, 'entrega de credencial só começa após o aceite persistido');
+  issue.click();
   await tick(); await tick(); await tick(); await tick(); await tick();
   const issued = dom.window.document.querySelector('.certificate-issued');
   assert.ok(issued);

@@ -17,7 +17,7 @@ function mock(overrides = {}) {
     confirmEmailCode: async (email, code) => { calls.push(['confirmEmailCode', email, code]); return { signedIn: true, sessionToken: 'session', state: { email, emailVerified: true, saveProgressConsent: true, newsConsent: false } }; },
     getLearningState: async () => state ? { found: true, revision, state } : { found: false, revision: 0 },
     saveLearningState: async (next, expected) => { calls.push(['saveLearningState', expected, next]); state = structuredClone(next); revision = expected + 1; return { saved: true, revision }; },
-    setConsentPreferences: async (save, news) => { calls.push(['setConsentPreferences', save, news]); return { saved: true }; },
+    setConsentPreferences: async (save, news) => { calls.push(['setConsentPreferences', save, news]); return { saved: true, saveProgressConsent: save, newsConsent: news }; },
     ...overrides,
   };
 }
@@ -30,7 +30,7 @@ function setup(client, local = structuredClone(empty), extra = {}) {
 async function register(panel, dom, save = true) {
   panel.querySelector('[data-action=register]').click();
   const f = panel.querySelector('[data-registration]');
-  f.elements.email.value = 'Pessoa@Example.com'; f.elements.firstName.value = 'Pessoa'; f.elements.currentRole.value = 'Analista'; f.elements.desiredRole.value = 'Gestora'; f.elements.code.value = '123456'; f.elements.saveProgress.checked = save;
+  f.elements.email.value = 'Pessoa@Example.com'; f.elements.email.dispatchEvent(new dom.window.Event('input', { bubbles: true })); f.querySelector('[data-action=request-registration]').click(); await tick(); f.elements.firstName.value = 'Pessoa'; f.elements.currentRole.value = 'Analista'; f.elements.desiredRole.value = 'Gestora'; f.elements.code.value = '123456'; f.elements.saveProgress.checked = save;
   f.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
 }
 
@@ -71,4 +71,53 @@ test('callback tardio após logout não altera estado local nem reativa conta', 
 
 test('cadastro sem autorização mantém sessão local e autorização posterior é explícita', async () => {
   const client = mock(); const x = setup(client); await register(x.mounted.panel, x.dom, false); assert.equal(client.calls.some((c) => c[0] === 'saveLearningState'), false); assert.equal(x.mounted.coordinator.isOptedIn(), false); const p = x.mounted.panel; p.querySelector('[data-save]').checked = true; p.querySelector('[data-news]').checked = false; p.querySelector('[data-action=save-consents]').click(); await tick(); assert.equal(x.mounted.coordinator.isOptedIn(), true); assert.equal(client.calls.some((c) => c[0] === 'setConsentPreferences' && c[1] === true && c[2] === false), true); assert.equal(client.calls.some((c) => c[0] === 'saveLearningState'), true); x.mounted.destroy(); x.dom.window.close();
+});
+
+test('callback tardio de cadastro após logout não chama setSessionToken nem reativa conta', async () => {
+  let release;
+  const client = mock({ registerAccount: () => new Promise((resolve) => { release = resolve; }) });
+  const x = setup(client); const p = x.mounted.panel;
+  p.querySelector('[data-action=register]').click();
+  const f = p.querySelector('[data-registration]');
+  f.elements.email.value = 'a@example.com'; f.elements.email.dispatchEvent(new x.dom.window.Event('input', { bubbles: true }));
+  p.querySelector('[data-action=request-registration]').click(); await tick();
+  f.elements.firstName.value = 'Ana'; f.elements.currentRole.value = 'Analista'; f.elements.desiredRole.value = 'Gestora'; f.elements.code.value = '123456';
+  f.dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  p.querySelector('[data-action=logout]').click();
+  release({ registered: true, sessionToken: 'late', state: { email: 'a@example.com', saveProgressConsent: true } }); await tick();
+  assert.equal(p.querySelector('[data-account]').hidden, true);
+  assert.equal(client.calls.some((c) => c[0] === 'setSessionToken'), false);
+  x.mounted.destroy(); x.dom.window.close();
+});
+
+test('callback tardio de login A não reativa depois da troca para B', async () => {
+  let releaseA; const client = mock({
+    confirmEmailCode: (email) => email === 'a@example.com' ? new Promise((resolve) => { releaseA = resolve; }) : Promise.resolve({ signedIn: true, sessionToken: 'B', state: { email: 'b@example.com', saveProgressConsent: false } }),
+  });
+  const x = setup(client); const p = x.mounted.panel;
+  p.querySelector('[data-action=login]').click(); const f = p.querySelector('[data-login]');
+  f.elements.email.value = 'a@example.com'; p.querySelector('[data-action=request-login]').click(); await tick(); f.elements.code.value = '111111'; f.dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  p.querySelector('[data-action=logout]').click(); p.querySelector('[data-action=login]').click(); f.elements.email.value = 'b@example.com'; p.querySelector('[data-action=request-login]').click(); await tick(); f.elements.code.value = '222222'; f.dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
+  releaseA({ signedIn: true, sessionToken: 'A-late', state: { email: 'a@example.com', saveProgressConsent: true } }); await tick();
+  assert.equal(p.querySelector('[data-account-label]').textContent, 'Conta ativa: b@example.com');
+  assert.deepEqual(client.calls.filter((c) => c[0] === 'setSessionToken'), [['setSessionToken', 'B']]);
+  x.mounted.destroy(); x.dom.window.close();
+});
+
+test('login recusa confirmar OTP com e-mail diferente do e-mail solicitado', async () => {
+  const client = mock(); const x = setup(client); const p = x.mounted.panel;
+  p.querySelector('[data-action=login]').click(); const f = p.querySelector('[data-login]');
+  f.elements.email.value = 'a@example.com'; p.querySelector('[data-action=request-login]').click(); await tick();
+  f.elements.email.value = 'b@example.com'; f.elements.code.value = '123456'; f.dispatchEvent(new x.dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
+  assert.equal(client.calls.some((c) => c[0] === 'confirmEmailCode'), false);
+  assert.match(p.querySelector('[data-status]').textContent, /código pertence ao e-mail/i);
+  x.mounted.destroy(); x.dom.window.close();
+});
+
+test('sessão com saveConsent falso mostra andamento local não sincronizado', async () => {
+  const client = mock({ registerAccount: async (email, code, profile, save, news) => ({ registered: true, sessionToken: 'local-only', state: { ...profile, saveProgressConsent: false, newsConsent: news } }) });
+  const x = setup(client); await register(x.mounted.panel, x.dom, false);
+  assert.equal(client.calls.some((c) => c[0] === 'setOptIn' && c[1] === false), true);
+  assert.match(x.mounted.panel.querySelector('[data-status]').textContent, /progresso continua somente nesta sessão/i);
+  x.mounted.destroy(); x.dom.window.close();
 });

@@ -75,7 +75,7 @@ test('integração pública real: curso/Book, autosave, restauração, consentim
   assert.equal(calls.length, 0);
   root.querySelector('[data-action="register"]').click();
   const form = root.querySelector('[data-registration]');
-  form.elements.email.value = 'a@example.com'; form.elements.firstName.value = 'Ana'; form.elements.currentRole.value = 'Analista'; form.elements.desiredRole.value = 'Gestora'; form.elements.code.value = '123456'; form.elements.saveProgress.checked = true;
+  form.elements.email.value = 'a@example.com'; form.elements.email.dispatchEvent(new dom.window.Event('input', { bubbles: true })); form.querySelector('[data-action=request-registration]').click(); await tick(); form.elements.firstName.value = 'Ana'; form.elements.currentRole.value = 'Analista'; form.elements.desiredRole.value = 'Gestora'; form.elements.code.value = '123456'; form.elements.saveProgress.checked = true;
   form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
   assert.equal(calls.length >= 1, true);
   assert.equal(root.querySelector('[data-account]').hidden, false);

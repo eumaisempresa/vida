@@ -17,7 +17,7 @@ function mock() {
     confirmEmailCode(email, code) { calls.push(['mfConfirmEmailCode', { email, code }]); return Promise.resolve({ signedIn: true, sessionToken: 's-login', state: { email, emailVerified: true, saveProgressConsent: true, newsConsent: false }, expiresAt: '2099-01-01T00:00:00Z' }); },
     getLearningState() { calls.push(['mfGetLearningState', token]); return Promise.resolve(state ? { found: true, revision, state } : { found: false, revision: 0 }); },
     saveLearningState(next, expected) { calls.push(['mfSaveLearningState', expected, next]); state = next; revision = expected + 1; return Promise.resolve({ saved: true, revision }); },
-    setConsentPreferences(save, news) { calls.push(['mfSetConsentPreferences', save, news]); return Promise.resolve({ saved: true }); },
+    setConsentPreferences(save, news) { calls.push(['mfSetConsentPreferences', save, news]); return Promise.resolve({ saved: true, saveProgressConsent: save, newsConsent: news }); },
     setCertificateConsent(consent) { calls.push(['mfSetCertificateConsent', consent]); return Promise.resolve({ saved: true, certificateConsent: consent }); },
     setCertificateDisplayConsent(consent) { calls.push(['mfSetCertificateDisplayConsent', consent]); return Promise.resolve({ saved: true, certificateDisplayConsent: consent, revocationTokens: [] }); },
     dispose() {},
@@ -33,12 +33,14 @@ test('V22 DOM: cadastro true e false, login/restauração, preferências separad
   const client = mock(); const local = { value: structuredClone(empty) }; const { dom, mounted } = mount(client, local); const p = mounted.panel;
   p.querySelector('[data-action=register]').click();
   p.querySelector('[data-registration] input[name=email]').value = 'Pessoa@Example.com';
+  p.querySelector('[data-registration] input[name=email]').dispatchEvent(new dom.window.Event('input', { bubbles: true }));
   p.querySelector('[data-action=request-registration]').click(); await tick();
   for (const [name, value] of [['firstName','Pessoa'],['currentRole','Analista'],['desiredRole','Gestora'],['code','123456']]) p.querySelector(`[data-registration] [name=${name}]`).value = value;
   p.querySelector('[data-registration]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
   assert.equal(client.calls.some((x) => x[0] === 'mfRegisterAccount' && x[4] === false && x[5] === false), true);
   p.querySelector('[data-action=logout]').click();
   p.querySelector('[data-action=register]').click(); p.querySelector('[data-registration] input[name=email]').value = 'Pessoa@Example.com';
+  p.querySelector('[data-registration] input[name=email]').dispatchEvent(new dom.window.Event('input', { bubbles: true })); p.querySelector('[data-action=request-registration]').click(); await tick();
   p.querySelector('[data-registration] input[name=saveProgress]').checked = true; p.querySelector('[data-registration] input[name=news]').checked = false; p.querySelector('[data-registration] input[name=code]').value = '654321';
   p.querySelector('[data-registration]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick(); await tick();
   assert.equal(client.calls.some((x) => x[0] === 'mfRegisterAccount' && x[4] === true && x[5] === false), true);
@@ -84,7 +86,8 @@ test('cadastro não autoaceita; controles autenticados enviam escolhas explícit
   assert.equal(form.querySelector('[name=certificateIssueConsent]').checked, false);
   assert.equal(form.querySelector('[name=certificateDisplayConsent]').checked, false);
   assert.equal(form.querySelector('[name=news]').checked, false);
-  for (const [name, value] of [['email','pessoa@example.com'],['firstName','Pessoa'],['currentRole','Analista'],['desiredRole','Gestora'],['code','123456']]) form.elements[name].value = value;
+  form.elements.email.value = 'pessoa@example.com'; form.elements.email.dispatchEvent(new dom.window.Event('input', { bubbles: true })); form.querySelector('[data-action=request-registration]').click(); await tick();
+  for (const [name, value] of [['firstName','Pessoa'],['currentRole','Analista'],['desiredRole','Gestora'],['code','123456']]) form.elements[name].value = value;
   form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
   assert.deepEqual(calls, []);
   const issue = p.querySelector('[data-certificate-issue]'); const display = p.querySelector('[data-certificate-display]');
@@ -110,6 +113,7 @@ test('login mostra os dois controles com o estado remoto e não faz RPC de conse
   const local = { value: structuredClone(empty) }; const { dom, mounted } = mount(client, local); const p = mounted.panel;
   p.querySelector('[data-action=login]').click();
   p.querySelector('[data-login] input[name=email]').value = 'existente@example.com';
+  p.querySelector('[data-action=request-login]').click(); await tick();
   p.querySelector('[data-login] input[name=code]').value = '111111';
   p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true })); await tick();
   const issue = p.querySelector('[data-certificate-issue]'); const display = p.querySelector('[data-certificate-display]');
@@ -120,5 +124,140 @@ test('login mostra os dois controles com o estado remoto e não faz RPC de conse
   assert.deepEqual(calls.filter((call) => call[0].includes('Certificate')), [
     ['mfSetCertificateConsent', false], ['mfSetCertificateDisplayConsent', false],
   ]);
+  mounted.destroy(); dom.window.close();
+});
+
+test('consentimento de salvamento emite estado confirmado para opt-in e opt-out, mas não para falha', async () => {
+  const client = mock();
+  const local = { value: structuredClone(empty) };
+  const { dom, mounted } = mount(client, local);
+  const events = [];
+  dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+  const p = mounted.panel;
+  p.querySelector('[data-action=login]').click();
+  p.querySelector('[data-login] input[name=email]').value = 'pessoa@example.com';
+  p.querySelector('[data-login] input[name=code]').value = '111111';
+  p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
+  p.querySelector('[data-save]').checked = true;
+  p.querySelector('[data-action=save-consents]').click();
+  await tick();
+  assert.equal(events.at(-1).saveProgressConsent, true);
+  p.querySelector('[data-save]').checked = false;
+  p.querySelector('[data-action=save-consents]').click();
+  await tick();
+  assert.equal(events.at(-1).saveProgressConsent, false);
+  client.setConsentPreferences = () => Promise.reject(new Error('falha consentimento'));
+  p.querySelector('[data-save]').checked = true;
+  p.querySelector('[data-action=save-consents]').click();
+  await tick();
+  assert.equal(events.length, 2);
+  assert.match(p.querySelector('[data-status]').textContent, /falha consentimento/);
+  mounted.destroy(); dom.window.close();
+});
+
+test('consentimento Vida rejeita saved:false e valores divergentes sem evento positivo ou sincronização', async () => {
+  const client = mock();
+  const local = { value: structuredClone(empty) };
+  const { dom, mounted } = mount(client, local);
+  const events = [];
+  dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+  const p = mounted.panel;
+  p.querySelector('[data-action=login]').click();
+  p.querySelector('[data-login] input[name=email]').value = 'pessoa@example.com';
+  p.querySelector('[data-action=request-login]').click();
+  await tick();
+  p.querySelector('[data-login] input[name=code]').value = '111111';
+  p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick(); await tick();
+  p.querySelector('[data-save]').checked = false;
+  await tick();
+  const readsBefore = client.calls.filter((call) => call[0] === 'mfGetLearningState').length;
+  const writesBefore = client.calls.filter((call) => call[0] === 'mfSaveLearningState').length;
+
+  client.setConsentPreferences = (save, news) => {
+    client.calls.push(['mfSetConsentPreferences', save, news]);
+    return Promise.resolve({ saved: false, saveProgressConsent: save, newsConsent: news });
+  };
+  p.querySelector('[data-action=save-consents]').click(); await tick();
+  assert.equal(events.length, 0);
+  assert.equal(mounted.coordinator.isOptedIn(), true, 'a resposta negativa não deve aplicar opt-out escolhido');
+  assert.equal(client.calls.filter((call) => call[0] === 'mfGetLearningState').length, readsBefore);
+  assert.equal(client.calls.filter((call) => call[0] === 'mfSaveLearningState').length, writesBefore);
+  assert.match(p.querySelector('[data-status]').textContent, /não salvas/i);
+
+  client.setConsentPreferences = (save, news) => {
+    client.calls.push(['mfSetConsentPreferences', save, news]);
+    return Promise.resolve({ saved: true, saveProgressConsent: save, newsConsent: !news });
+  };
+  p.querySelector('[data-action=save-consents]').click(); await tick();
+  assert.equal(events.length, 0);
+  assert.equal(client.calls.filter((call) => call[0] === 'mfGetLearningState').length, readsBefore);
+  assert.equal(client.calls.filter((call) => call[0] === 'mfSaveLearningState').length, writesBefore);
+  assert.match(p.querySelector('[data-status]').textContent, /não salvas/i);
+  mounted.destroy(); dom.window.close();
+});
+
+test('preferências Vida não permitem dois envios concorrentes nem mudança do valor pendente', async () => {
+  const client = mock();
+  let resolvePreferences;
+  client.setConsentPreferences = (save, news) => {
+    client.calls.push(['mfSetConsentPreferences', save, news]);
+    return new Promise((resolve) => { resolvePreferences = resolve; });
+  };
+  const local = { value: structuredClone(empty) };
+  const { dom, mounted } = mount(client, local);
+  const events = [];
+  dom.window.addEventListener('euplus:account-consent-changed', (event) => events.push(event.detail));
+  const p = mounted.panel;
+  p.querySelector('[data-action=login]').click();
+  p.querySelector('[data-login] input[name=email]').value = 'pessoa@example.com';
+  p.querySelector('[data-action=request-login]').click(); await tick();
+  p.querySelector('[data-login] input[name=code]').value = '111111';
+  p.querySelector('[data-login]').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick(); await tick();
+
+  const save = p.querySelector('[data-save]');
+  const news = p.querySelector('[data-news]');
+  const submit = p.querySelector('[data-action=save-consents]');
+  save.checked = false;
+  submit.click();
+  assert.equal(save.disabled, true);
+  assert.equal(news.disabled, true);
+  assert.equal(submit.disabled, true);
+  submit.click();
+  assert.equal(client.calls.filter((call) => call[0] === 'mfSetConsentPreferences').length, 1);
+
+  resolvePreferences({ saved: true, saveProgressConsent: false, newsConsent: false });
+  await tick(); await tick();
+  assert.equal(save.disabled, false);
+  assert.equal(news.disabled, false);
+  assert.equal(submit.disabled, false);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].saveProgressConsent, false);
+  assert.equal(mounted.coordinator.isOptedIn(), false);
+  mounted.destroy(); dom.window.close();
+});
+
+test('OTP de cadastro pendente só pode concluir com o mesmo e-mail solicitado', async () => {
+  const client = mock();
+  const local = { value: structuredClone(empty) };
+  const { dom, mounted } = mount(client, local);
+  const p = mounted.panel;
+  p.querySelector('[data-action=register]').click();
+  const form = p.querySelector('[data-registration]');
+  form.elements.email.value = 'primeiro@example.com';
+  form.elements.email.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+  form.querySelector('[data-action=request-registration]').click();
+  await tick();
+  form.elements.email.value = 'outro@example.com';
+  form.elements.firstName.value = 'Pessoa';
+  form.elements.currentRole.value = 'Analista';
+  form.elements.desiredRole.value = 'Gestora';
+  form.elements.code.value = '123456';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await tick();
+  assert.equal(client.calls.some((entry) => entry[0] === 'mfRegisterAccount'), false);
+  assert.match(p.querySelector('[data-status]').textContent, /mesmo e-mail/);
   mounted.destroy(); dom.window.close();
 });

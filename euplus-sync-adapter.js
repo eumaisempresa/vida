@@ -39,6 +39,9 @@
       },
       onSyncStatusChanged: function (detail) {
         root.dispatchEvent(new CustomEvent('euplus:sync-status-changed', { detail: detail }));
+      },
+      onConsentChanged: function (detail) {
+        root.dispatchEvent(new CustomEvent('euplus:account-consent-changed', { detail: detail }));
       }
     });
   }

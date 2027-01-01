@@ -43,7 +43,7 @@ class AccessPolicyTests(unittest.TestCase):
         self.assertIn("Aceite expressamente os Termos do certificado", self.app)
         self.assertIn("pelo menos ${EUPlusProgress.ASSESSMENT_PASS_PERCENT}%", self.app)
         self.assertIn("Books, quizzes e atividades permanecem abertos e opcionais", self.app)
-        self.assertIn("emissão de certificado depende do status oficial aprovado e de consentimento explícito", self.app)
+        self.assertIn("a emissão depende do status oficial aprovado e de consentimento explícito", self.app)
         self.assertIn("nenhum certificado, código, registro permanente ou dado público será criado", self.app)
         self.assertIn("EUPlusMF_CERTIFICATE_ENABLED = true", self.config)
         self.assertNotIn("window.print()", self.app[self.app.index("function renderCertificate"):self.app.index("function renderVolume")])

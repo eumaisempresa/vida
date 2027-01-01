@@ -5,10 +5,10 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const VERSION = '20261231-sync-assessment-2';
-const ADAPTER_VERSION = '20261231-book-sync-contribution-1';
+const ADAPTER_VERSION = '20270101-p0-session-consent-1';
 const CLIENT_VERSION = '20261231-private-revocation-1';
-const UI_VERSION = '20261231-book-sync-contribution-1';
-const CERTIFICATE_VERSION = '20261231-certificate-issuance-5';
+const UI_VERSION = '20270101-p0-session-consent-1';
+const CERTIFICATE_VERSION = '20270101-p0-assessment-consent-1';
 const INDEX = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 const expectedResources = [
@@ -22,8 +22,8 @@ const expectedResources = [
 test('app.js e a configuração da ponte usam o cache-buster da emissão de certificado', () => {
   assert.match(INDEX, new RegExp(`src="app\\.js\\?v=${CERTIFICATE_VERSION}"`));
   assert.match(INDEX, new RegExp(`src="euplus-mf-config\\.js\\?v=${CERTIFICATE_VERSION}"`));
-  assert.doesNotMatch(INDEX, /src="app\.js\?v=(?!20261231-certificate-issuance-5)[^" ]+"/);
-  assert.doesNotMatch(INDEX, /src="euplus-mf-config\.js\?v=(?!20261231-certificate-issuance-5)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="app\.js\?v=(?!20270101-p0-assessment-consent-1)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="euplus-mf-config\.js\?v=(?!20270101-p0-assessment-consent-1)[^" ]+"/);
 });
 
 test('página principal referencia recursos alterados com a versão de sincronização atual', () => {
@@ -54,7 +54,7 @@ test('cliente real de cadastro usa cache-buster próprio da ponte de código', (
 
 test('UI de ativação usa cache-buster próprio da correção de sessão', () => {
   assert.match(INDEX, new RegExp(`src="integrada/euplus-sync-ui\\.js\\?v=${UI_VERSION}"`));
-  assert.doesNotMatch(INDEX, /src="integrada\/euplus-sync-ui\.js\?v=(?!20261231-book-sync-contribution-1)[^" ]+"/);
+  assert.doesNotMatch(INDEX, /src="integrada\/euplus-sync-ui\.js\?v=(?!20270101-p0-session-consent-1)[^" ]+"/);
 });
 
 test('progress.js permanece sem cache-buster até ser alterado', () => {

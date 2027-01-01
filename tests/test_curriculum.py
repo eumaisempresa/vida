@@ -126,7 +126,7 @@ class VidaCurriculumTests(unittest.TestCase):
         self.assertIn("não autoriza exibição pública", app)
         self.assertIn("Autorizo separadamente a exibição pública opcional", app)
         self.assertIn("issueConsent.checked = false", app)
-        self.assertIn("emissão de certificado depende do status oficial aprovado e de consentimento explícito", app)
+        self.assertIn("a emissão depende do status oficial aprovado e de consentimento explícito", app)
         self.assertIn("BOOK_MIN_CHARS = 80", progress)
         self.assertIn("ASSESSMENT_MIN_CHARS = 150", progress)
         self.assertIn("ASSESSMENT_JUSTIFICATION_MIN_CHARS = 80", progress)
@@ -160,7 +160,11 @@ class VidaCurriculumTests(unittest.TestCase):
     def test_pages_workflow_runs_tests_before_deployment(self):
         workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
         self.assertIn("python3 -m unittest discover -s tests -v", workflow)
-        self.assertIn("node --test tests/test_progress.js", workflow)
+        self.assertIn("actions/setup-node@v4", workflow)
+        self.assertIn("jsdom@22.1.0", workflow)
+        self.assertIn("node --test tests/*.js", workflow)
+        self.assertIn("find . -type f -name '*.js'", workflow)
+        self.assertIn("git diff --check", workflow)
         self.assertIn("needs: test", workflow)
         self.assertIn("actions/deploy-pages@v4", workflow)
 

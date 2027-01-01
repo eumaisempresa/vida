@@ -57,6 +57,106 @@ test('métodos legacy de perfil e aprendizado exigem escolha explícita', async 
   instance.dispose();
 });
 
+function fakeBridge() {
+  const messages = [];
+  let listener;
+  const responseFrame = { length: 0, postMessage() {} };
+  const hostWindow = {
+    location: { href: 'https://trilhas.eumaisempresa.com.br/vida/' },
+    addEventListener(type, callback) { if (type === 'message') listener = callback; },
+    removeEventListener() {},
+  };
+  const document = {
+    createElement() {
+      const frame = { contentWindow: { length: 1, frames: [responseFrame] }, style: {}, parentNode: null, setAttribute() {} };
+      responseFrame.postMessage = (message, origin) => messages.push({ message, origin });
+      return frame;
+    },
+    body: { appendChild(frame) {
+      frame.parentNode = this;
+      queueMicrotask(() => listener({ origin: 'https://bridge.test', source: responseFrame, data: { channel: 'euplus-course-v1', type: 'ready' } }));
+    }, removeChild(frame) { frame.parentNode = null; } },
+    documentElement: { appendChild() {} },
+  };
+  return {
+    messages,
+    hostWindow,
+    document,
+    respond(result) {
+      const item = messages.shift();
+      assert.ok(item, 'requisição aguardando resposta simulada');
+      listener({ origin: item.origin, source: responseFrame, data: { channel: 'euplus-course-v1', type: 'response', requestId: item.message.requestId, ok: true, result } });
+    },
+  };
+}
+
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+
+test('cliente rejeita consentimento sem saved:true ou sem os dois valores exatos', async () => {
+  const bridge = fakeBridge();
+  const instance = client.createClient({
+    enabled: true,
+    bridgeUrl: 'https://script.google.com/macros/s/read-only-test/exec',
+    bridgeOrigin: 'https://bridge.test',
+    frontId: 'vida',
+    window: bridge.hostWindow,
+    document: bridge.document,
+    consent: false,
+  });
+  instance.setSessionToken('session-test', { email: 'aluna@example.com', saveProgressConsent: false, newsConsent: false });
+  try {
+    const denied = instance.setConsentPreferences(true, false);
+    await tick();
+    bridge.respond({ saved: false, saveProgressConsent: true, newsConsent: false });
+    await assert.rejects(denied, /Preferências não confirmadas/);
+    assert.equal(instance.isOptedIn(), false);
+    assert.equal(instance.getAccountState().saveProgressConsent, false);
+
+    const mismatch = instance.setConsentPreferences(true, false);
+    await tick();
+    bridge.respond({ saved: true, saveProgressConsent: true, newsConsent: true });
+    await assert.rejects(mismatch, /Preferências não confirmadas/);
+    assert.equal(instance.isOptedIn(), false);
+    assert.equal(instance.getAccountState().saveProgressConsent, false);
+
+    const confirmed = instance.setConsentPreferences(true, false);
+    await tick();
+    bridge.respond({ saved: true, saveProgressConsent: true, newsConsent: false });
+    await confirmed;
+    assert.equal(instance.isOptedIn(), true);
+    assert.equal(instance.getAccountState().newsConsent, false);
+  } finally {
+    instance.dispose();
+  }
+});
+
+test('resposta de consentimento após troca de conta é rejeitada como stale e não altera a nova sessão', async () => {
+  const bridge = fakeBridge();
+  const instance = client.createClient({
+    enabled: true,
+    bridgeUrl: 'https://script.google.com/macros/s/read-only-test/exec',
+    bridgeOrigin: 'https://bridge.test',
+    frontId: 'vida',
+    window: bridge.hostWindow,
+    document: bridge.document,
+    consent: false,
+  });
+  instance.setSessionToken('session-old', { email: 'antiga@example.com', saveProgressConsent: false, newsConsent: false });
+  try {
+    const pending = instance.setConsentPreferences(true, false);
+    await tick();
+    bridge.respond({ saved: true, saveProgressConsent: true, newsConsent: false });
+    instance.setSessionToken('session-new', { email: 'nova@example.com', saveProgressConsent: false, newsConsent: true });
+    await assert.rejects(pending, (error) => error.code === 'STALE_SESSION' && error.stale === true);
+    assert.equal(instance.getAccountState().email, 'nova@example.com');
+    assert.equal(instance.getAccountState().saveProgressConsent, false);
+    assert.equal(instance.getAccountState().newsConsent, true);
+    assert.equal(instance.isOptedIn(), false);
+  } finally {
+    instance.dispose();
+  }
+});
+
 test('cliente de validação não envia consentimento implícito e certificado mantém gate', () => {
   const source = fs.readFileSync(path.join(__dirname, '..', 'validacao/euplus-course-client.js'), 'utf8');
   assert.doesNotMatch(source, /mfSaveStudentProfile', \{ sessionToken, frontId: settings\.frontId, profile: clean, consent: true \}/);
