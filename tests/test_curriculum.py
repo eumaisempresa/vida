@@ -40,6 +40,10 @@ class VidaCurriculumTests(unittest.TestCase):
         self.assertIn("sete sessões de aproximadamente 50–60 minutos", readme)
         self.assertIn("A soma para os dez cursos é 68h20–90h", readme)
 
+    def test_public_catalog_card_links_do_not_use_browser_default_underline(self):
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertRegex(styles, r"\.public-course-link\s*\{[^}]*text-decoration:\s*none\s*;")
+
     def test_lessons_are_substantive_and_books_require_written_evidence(self):
         for course in self.manifest:
             for number in range(1, 8):

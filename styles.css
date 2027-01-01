@@ -168,7 +168,7 @@
 .quiz-options legend{display:block;width:100%;max-width:100%;margin:0 0 1rem;padding:0;overflow-wrap:anywhere;word-break:break-word;}
 
 /* Correção visual: o link do cartão deve ocupar a largura do item, não sua largura intrínseca. */
-.public-course-link{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.35rem .6rem;align-items:start;width:100%;min-width:0;grid-column:1 / -1;}
+.public-course-link{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.35rem .6rem;align-items:start;width:100%;min-width:0;grid-column:1 / -1;text-decoration:none;}
 .course-card,.module-card{cursor:pointer}
 .course-card:focus-visible,.module-card:focus-visible{outline:3px solid #8a672d;outline-offset:3px}
 .optional-badge{display:inline-flex;align-items:center;width:max-content;margin:.35rem 0 .15rem;padding:.3rem .65rem;border:1px solid #8a672d;border-radius:999px;background:#fff8e8;color:#5b4217;font-size:.75rem;font-weight:800;letter-spacing:.04em}
