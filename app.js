@@ -254,8 +254,15 @@
 
   function setMain(content) {
     app.replaceChildren(content);
-    if (['#euplus-sync-root', '#acesso'].includes(location.hash)) document.getElementById('euplus-sync-root')?.scrollIntoView({ block: 'start', behavior: 'instant' });
-    else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (['#euplus-sync-root', '#acesso'].includes(location.hash)) {
+      const accessRoot = document.getElementById('euplus-sync-root');
+      if (accessRoot) {
+        accessRoot.scrollIntoView({ block: 'start', behavior: 'instant' });
+        accessRoot.setAttribute('tabindex', '-1');
+        accessRoot.focus({ preventScroll: true });
+        return;
+      }
+    } else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
     app.focus({ preventScroll: true });
   }
