@@ -25,6 +25,7 @@
   // Credenciais privadas ficam somente em memória; nunca entram no progresso, exportação, URL ou logs.
   let privateRevocationCredentials = [];
   let state = emptyState();
+  let pendingRouteFocusHash = location.hash && location.hash !== '#trilha' ? location.hash : null;
 
   const CONTRIBUTION_MESSAGE = 'Você recebeu aqui conteúdo de qualidade, do tipo que normalmente custaria alto. Nós disponibilizamos para você crescer, com o EU+ ao seu lado, sem colocar preço no valor do seu desenvolvimento. Se a gratidão pelo que aprendeu te move, faça uma contribuição voluntária pelo link. E compartilhe e divulgue nossas trilhas de formação, para que outras pessoas também recebam.';
 
@@ -260,11 +261,21 @@
         accessRoot.scrollIntoView({ block: 'start', behavior: 'instant' });
         accessRoot.setAttribute('tabindex', '-1');
         accessRoot.focus({ preventScroll: true });
+        pendingRouteFocusHash = null;
         return;
       }
-    } else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (!content.classList.contains('loading-panel')) {
+        app.focus({ preventScroll: true });
+        pendingRouteFocusHash = null;
+      }
+      return;
+    }
+    if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
-    app.focus({ preventScroll: true });
+    if (pendingRouteFocusHash === location.hash && !content.classList.contains('loading-panel')) {
+      app.focus({ preventScroll: true });
+      pendingRouteFocusHash = null;
+    }
   }
 
   function renderHome() {
@@ -1156,6 +1167,7 @@
   });
   window.addEventListener('hashchange', () => {
     if (saveStatus.textContent.includes('Teste aprovado')) saveStatus.textContent = accessMode === 'account' ? bookPersistenceMessage() : 'Seu progresso ainda não está sendo salvo na sua conta. Se fechar ou recarregar esta página, as respostas podem se perder.';
+    pendingRouteFocusHash = location.hash;
     render();
   });
   let curriculumLoading = false;
