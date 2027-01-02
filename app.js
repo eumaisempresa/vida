@@ -254,7 +254,7 @@
 
   function setMain(content) {
     app.replaceChildren(content);
-    if (location.hash === '#euplus-sync-root') document.getElementById('euplus-sync-root')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (['#euplus-sync-root', '#acesso'].includes(location.hash)) document.getElementById('euplus-sync-root')?.scrollIntoView({ block: 'start', behavior: 'instant' });
     else if (location.hash && location.hash !== '#trilha') app.scrollIntoView({ block: 'start', behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
     app.focus({ preventScroll: true });
@@ -1061,7 +1061,7 @@
   function render() {
   // Acesso e cadastro é uma âncora da página, não uma rota de curso.
   // Preserve a home enquanto o navegador rola até o painel, sem 404.
-  if (location.hash === '#euplus-sync-root') {
+  if (['#euplus-sync-root', '#acesso'].includes(location.hash)) {
     if (courses.length) renderHome();
     return;
   }
